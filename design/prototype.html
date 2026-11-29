@@ -168,6 +168,11 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .slist li.lock .sn{color:#5A606A}.srow .more{font-size:13px;color:var(--main);font-weight:700;white-space:nowrap}
 .sopen{padding:0 14px 10px}
 .calc{margin:2px 0 8px 34px;padding:10px 12px;border-radius:12px;background:var(--main-soft);display:flex;flex-direction:column;gap:2px}.calc b{color:var(--main);font-size:15px}.calc .tbtn{align-self:flex-start;font-weight:700}
+.crit{margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.55}.crit li{margin:4px 0}.crit b{color:var(--main);margin-right:4px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp caption{caption-side:top;text-align:left;font-size:13px;color:var(--sub);padding:0 0 6px}
+.cmp th,.cmp td{padding:8px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}.cmp thead th{border-top:0;background:var(--main-soft);color:var(--main)}
+.cmp tbody th{font-weight:700;color:var(--sub);white-space:nowrap;width:26%}.cmp td{word-break:keep-all}.cmp tbody td:nth-child(2){white-space:nowrap}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -298,13 +303,22 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="topbar"><a class="back" href="#" onclick="return goRoad()">← 로드맵</a><span>1단계 · 파킹통장 알아보기</span></div>
   <h1 class="t">파킹통장 알아보기</h1>
   <div class="card"><h2 class="st" style="margin:0 0 4px"><span class="term" onclick="term('파킹통장')">파킹통장</span>이란?</h2><p class="b" style="margin:0">주차장에 차를 잠깐 세워 두듯, 돈을 잠깐 넣어 두어도 이자를 주는 통장이에요. 언제든 꺼낼 수 있어요.</p><p class="s" style="margin:6px 0 0"><b>주의</b> 이자가 적금보다 낮을 수 있어요.</p></div>
+  <div class="card">
+    <h2 class="st" style="margin:0 0 8px">이렇게 골라요</h2>
+    <ol class="crit"><li><b>금리</b> 1년에 몇 %의 이자를 주는지 봐요.</li><li><b>우대 조건</b> 높은 금리를 받으려면 채워야 하는 조건(예: 월급 받는 통장으로 쓰기)이 있는지 봐요.</li><li><b>예금자 보호</b> 은행이 어려워져도 1억 원까지 돌려받을 수 있는 통장인지 봐요.</li></ol>
+    <table class="cmp"><caption>비교 예시 (이해를 돕기 위한 가상 숫자예요)</caption>
+      <thead><tr><th></th><th>A 통장</th><th>B 통장</th></tr></thead>
+      <tbody><tr><th>금리</th><td>연 2.0%</td><td>기본 1.0%<br>최대 3.0%</td></tr><tr><th>우대 조건</th><td>없음</td><td>월급을 받는 통장으로 쓰면</td></tr><tr><th>예금자 보호</th><td>돼요</td><td>돼요</td></tr></tbody>
+    </table>
+    <p class="b" style="margin:8px 0 0">B의 조건을 못 채우면 1.0%예요. <b>내가 채울 수 있는 조건인지</b> 먼저 확인해요.</p>
+    <p class="s" style="margin:6px 0 0">실제 상품은 쓰고 있는 은행 앱이나 금융감독원 '금융상품 한눈에'에서 비교할 수 있어요. 차근차근은 특정 은행이나 상품을 추천하지 않아요.</p>
+  </div>
   <h2 class="st" style="margin:6px 0 8px">비상금 소액 옮겨 보기</h2>
   <div class="info"><b>은행 앱에서 이렇게 해 보세요</b><br>① 쓰고 있는 은행 앱을 열어요<br>② 이자를 주는 입출금 통장(<span class="term" onclick="term('파킹통장')">파킹통장</span>)을 골라요<br>③ 부담 없는 금액을 옮겨 보세요</div>
   <div class="ph">화면 순서 그림 자리</div>
   <div class="warn"><b>소액이라 부담 없어요.</b> 언제든 다시 꺼낼 수 있어요.</div>
-  <div class="info">차근차근은 특정 은행이나 상품을 추천하지 않아요.</div>
   <div class="grow"></div>
-  <a class="btn" href="#" onclick="return done32()">다 했어요</a>
+  <div class="stickbar"><a class="btn" href="#" onclick="return done32()">다 했어요</a></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
