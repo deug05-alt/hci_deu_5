@@ -40,6 +40,9 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
 .fic.y{background:#FFF1CC}
 .fic svg{width:20px;height:20px;fill:none;stroke:#2A5199;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fic.y svg{stroke:#B7790A}
+.card.pick{padding:0}.card.pick a.whole{padding:14px 16px;border-radius:var(--radius)}.card.pick a.whole:active{background:var(--main-soft)}
+.card.pick .st{display:flex;justify-content:space-between;align-items:center}.go-arrow{color:var(--main);font-size:22px;line-height:1}
+.fit{margin:0;padding:8px 10px;border-radius:8px;background:var(--main-soft);font-size:13px;line-height:1.5;color:var(--text)}.fit b{color:var(--main);margin-right:4px}
 .legal{margin:16px -20px 0;padding:12px 20px 16px;background:var(--gray);text-align:center;font-size:13px;color:var(--sub)}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 24px;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:14px;font-family:inherit;cursor:pointer;color:var(--text)}.chips button.on{border-color:var(--main);background:var(--main);color:#fff;font-weight:700}
@@ -93,14 +96,13 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
   <div class="info">회원가입 없이 바로 시작 · 상품 판매 없음</div>
   <div class="info">기록은 이 기기에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우면 사라져요.</div>
   <div class="grow"></div>
-  <a class="btn" href="#2.1" onclick="return newStart()">처음 시작하기</a>
-  <a class="btn sub" id="s1_0cont" href="#" onclick="return contStart()" style="margin-top:10px">이어서 하기</a>
+  <a class="btn" id="s1_0road" href="#2.1" onclick="return roadStart()">나에게 맞는 로드맵 만들기</a>
+  <a class="btn sub" href="#5.0" style="margin-top:10px">궁금한 재테크 바로 알아보기</a>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 <script>
 function hasRecord(){return !!(st.a.money&&st.a.fear&&st.a.income)}
-function newStart(){if(!hasRecord())return true;location.hash="#2.1";location.reload();return false}
-function contStart(){if(!hasRecord()){toast("아직 저장된 기록이 없어요. '처음 시작하기'를 눌러 주세요");return false}location.hash="#"+roadFor();return false}
+function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();return false}
 </script>
 </section>
 <section class="screen" id="2.1" data-name="진단 1 여유자금">
@@ -351,6 +353,20 @@ function contStart(){if(!hasRecord()){toast("아직 저장된 기록이 없어�
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
+<section class="screen" id="5.0" data-name="궁금한 재테크 고르기">
+<div class="wrap">
+  <div class="topbar"><a class="back" href="#1.0">← 처음으로</a><span></span></div>
+  <h1 class="t">어떤 재테크가 궁금하세요?</h1>
+  <p class="s" style="margin:0 0 14px">하나를 누르면 자세한 설명을 볼 수 있어요.</p>
+  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='parking'"><h2 class="st">파킹통장 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">언제든 꺼내 쓸 수 있고, 잠깐 넣어 두어도 이자를 주는 통장</p><p class="fit"><b>이런 분께 잘 맞아요</b> 비상금을 두고 싶은 분</p></a></div>
+  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='deposit'"><h2 class="st">예금 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">모아 둔 돈을 한 번에 맡기고, 정한 기간이 끝나면 이자와 함께 돌려받는 상품</p><p class="fit"><b>이런 분께 잘 맞아요</b> 이미 모은 돈을 안전하게 불리고 싶은 분</p></a></div>
+  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='savings'"><h2 class="st">적금 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">매달 돈을 넣어 정한 기간 동안 목돈을 만드는 상품</p><p class="fit"><b>이런 분께 잘 맞아요</b> 꾸준히 모으는 습관을 만들고 싶은 분</p></a></div>
+  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='isa'"><h2 class="st">ISA <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">여러 금융 상품을 한 계좌에 담고, 세금 혜택을 받는 계좌</p><p class="fit"><b>이런 분께 잘 맞아요</b> 세금을 아끼면서 모으고 싶은 분</p></a></div>
+  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='stock'"><h2 class="st">소액 주식 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">적은 돈으로 회사의 주식을 조금씩 사 보는 것. 값이 오르내려요</p><p class="fit"><b>이런 분께 잘 맞아요</b> 잃어도 괜찮은 금액 안에서 투자를 경험해 보고 싶은 분</p></a></div>
+  <a class="btn sub" href="#2.1" onclick="return roadStart()" style="margin-top:6px">잘 모르겠다면, 나에게 맞는 로드맵 만들기</a>
+  <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
+</div>
+</section>
 <!-- 화면 끝 -->
 </div>
 <div id="toast"></div>
@@ -454,7 +470,7 @@ function save44(){const o=document.querySelector('[data-q=rule] .on');if(!o)retu
  st.rule=o.dataset.v==="own"?$("own44").value.trim():o.textContent;st.cur=5;toast("저장됐어요");return goRoad()}
 function demo44(err){const b=document.querySelector('[data-q=rule] [data-v=own]');pick(b);$("own44").style.display="block";$("own44").value="";$("err44").style.display="none";if(err)save44()}
 function roadFor(){return A("money","5_20")==="u5"?"3.0a":(A("fear","mid")==="high"?"3.0b":"3.0")}
-function on10(){}
+function on10(){document.getElementById("s1_0road").textContent=hasRecord()?"내 로드맵 이어서 보기":"나에게 맞는 로드맵 만들기"}
 const GLOSS=["원금","이자","파킹통장","적금","ISA","주식"];
 function on24(){$("gloss24").innerHTML=GLOSS.map((t,i)=>'<button class="opt" style="display:block" onclick="gl('+i+',this)"><span style="display:flex;justify-content:space-between;align-items:center;min-height:28px"><b>'+t+'</b><span class="mk">▾</span></span><span class="gd" style="display:none;font-weight:400"><span style="display:block;margin-top:6px">'+TERMS[t].d+'</span><span class="s" style="display:block;margin-top:4px">'+TERMS[t].e.replace(/<[^>]+>/g,"")+'</span></span></button>').join("")}
 function gl(i,b){const d=b.querySelector(".gd"),open=d.style.display==="none";d.style.display=open?"block":"none";b.querySelector(".mk").textContent=open?"▴":"▾";b.classList.toggle("on",open)}
