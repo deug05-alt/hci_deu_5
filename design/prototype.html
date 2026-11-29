@@ -79,11 +79,15 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
   <div class="info">회원가입 없이 바로 시작 · 상품 판매 없음</div>
   <div class="info">기록은 이 기기에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우면 사라져요.</div>
   <div class="grow"></div>
-  <a class="btn" id="s1_0go" href="#2.1">시작하기</a>
-  <div class="alt"><button onclick="s1_0(false)">처음 방문 보기</button><button onclick="s1_0(true,'3.0')">기록 있음: 기본</button><button onclick="s1_0(true,'3.0a')">기록 있음: 여유자금 적음</button><button onclick="s1_0(true,'3.0b')">기록 있음: 불안 큼</button></div>
+  <a class="btn" href="#2.1" onclick="return newStart()">처음 시작하기</a>
+  <a class="btn sub" id="s1_0cont" href="#" onclick="return contStart()" style="margin-top:10px">이어서 하기</a>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
-<script>function s1_0(r,road,quiet){const b=document.getElementById("s1_0go");if(r&&road)st.road=road;b.textContent=r?"이어서 하기":"시작하기";b.href=r?"#"+(road||st.road):"#2.1";if(!quiet)toast(r?"기록이 있을 때 모습이에요 (로드맵 "+(road||st.road)+")":"처음 방문 모습이에요")}</script>
+<script>
+function hasRecord(){return !!(st.a.money&&st.a.fear&&st.a.income)}
+function newStart(){if(!hasRecord())return true;location.hash="#2.1";location.reload();return false}
+function contStart(){if(!hasRecord()){toast("아직 저장된 기록이 없어요. '처음 시작하기'를 눌러 주세요");return false}location.hash="#"+roadFor();return false}
+</script>
 </section>
 <section class="screen" id="2.1" data-name="진단 1 여유자금">
 <div class="wrap">
@@ -436,7 +440,7 @@ function save44(){const o=document.querySelector('[data-q=rule] .on');if(!o)retu
  st.rule=o.dataset.v==="own"?$("own44").value.trim():o.textContent;st.cur=5;toast("저장됐어요");return goRoad()}
 function demo44(err){const b=document.querySelector('[data-q=rule] [data-v=own]');pick(b);$("own44").style.display="block";$("own44").value="";$("err44").style.display="none";if(err)save44()}
 function roadFor(){return A("money","5_20")==="u5"?"3.0a":(A("fear","mid")==="high"?"3.0b":"3.0")}
-function on10(){const done=st.a.money&&st.a.fear&&st.a.income;s1_0(!!done,done?roadFor():null,true)}
+function on10(){}
 const GLOSS=["원금","이자","파킹통장","적금","ISA","주식"];
 function on24(){$("gloss24").innerHTML=GLOSS.map((t,i)=>'<button class="opt" style="display:block" onclick="gl('+i+',this)"><span style="display:flex;justify-content:space-between;align-items:center;min-height:28px"><b>'+t+'</b><span class="mk">▾</span></span><span class="gd" style="display:none;font-weight:400"><span style="display:block;margin-top:6px">'+TERMS[t].d+'</span><span class="s" style="display:block;margin-top:4px">'+TERMS[t].e.replace(/<[^>]+>/g,"")+'</span></span></button>').join("")}
 function gl(i,b){const d=b.querySelector(".gd"),open=d.style.display==="none";d.style.display=open?"block":"none";b.querySelector(".mk").textContent=open?"▴":"▾";b.classList.toggle("on",open)}
