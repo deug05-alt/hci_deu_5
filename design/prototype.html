@@ -42,6 +42,9 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
 .tpill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff}
 .type.t1{background:#EAF1FD}.type.t1 .tpill{background:var(--main)}
 .type.t2{background:#FFF4D6}.type.t2 .tpill{background:#7A5A00}.type.t2 .btn{background:#F2B705;color:#1D1D1F}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:inherit}
+.cardhead .st{font-size:17px;font-weight:700;margin:0}.cardhead>.s{white-space:nowrap}
+.card.done{border-color:var(--line)}
 .legal{margin:16px -20px 0;padding:12px 20px 16px;background:var(--gray);text-align:center;font-size:13px;color:var(--sub)}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 24px;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:14px;font-family:inherit;cursor:pointer;color:var(--text)}.chips button.on{border-color:var(--main);background:var(--main);color:#fff;font-weight:700}
@@ -298,13 +301,13 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="warn" id="flex33"><b>먼저 알아 두세요</b><br>금액을 자유롭게 넣는 유형(자유적금 등)도 있어요. 상품마다 조건이 다르니 확인해 보세요. 납입이 부담되면 중도 해지할 수 있지만 이자 혜택이 줄 수 있어요.</div>
   <div class="card now">
     <h2 class="st">체크리스트 <span class="tag">진행 중</span></h2>
-    <button class="opt" style="display:block" data-k="s2i0" onclick="tick(this)"><span class="mk">☐</span> <span class="term" onclick="event.stopPropagation();term('적금')">적금</span>이 뭔지, 파킹통장과 뭐가 다른지 알아보기</button>
-    <button class="opt" style="display:block" data-k="s2i1" onclick="tick(this)"><span class="mk">☐</span> 부담 없이 납입할 금액 정하기</button>
+    <div class="item" data-k="s2i0"><span class="cb mk" aria-hidden="true"></span><span><span class="term" onclick="term('적금')">적금</span>이 뭔지, 파킹통장과 뭐가 다른지 알아보기 <span class="s">(눌러서 읽으면 체크돼요)</span></span></div>
+    <div class="item" data-k="s2i1"><span class="cb mk" aria-hidden="true"></span><span>부담 없이 납입할 금액 정하기 <span class="s">(아래에 금액을 적으면 체크돼요)</span></span></div>
     <div class="info" id="amt33" style="margin:0"></div>
-    <div class="inline" style="padding-left:0;margin-top:8px">납입 금액: 월 <input id="pay33" inputmode="numeric" oninput="st.pay=this.value" style="width:110px"> 원</div>
+    <div class="inline" style="padding-left:0;margin-top:8px">납입 금액: 월 <input id="pay33" inputmode="numeric" oninput="st.pay=this.value;mark33()" style="width:110px"> 원</div>
   </div>
   <div class="grow"></div>
-  <a class="btn" id="go33" aria-disabled="true" href="#" onclick="st.cur=Math.max(st.cur,3);toast('2단계를 마쳤어요');return goRoad()">다 했어요</a>
+  <a class="btn" id="go33" href="#" onclick="return done33()">다 했어요</a>
   <div class="alt"><button onclick="st.a.income='stable';on33()">수입이 일정할 때 보기</button><button onclick="st.a.income='vary';on33()">수입이 달라질 때 보기</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
@@ -320,7 +323,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <p class="s" style="margin:0 0 10px">ISA는 한 사람당 하나만 만들 수 있어요. 2026년 11월 기준 조건이에요.</p>
   <div class="warn"><b>주의</b> ISA에 담는 상품에 따라 원금이 줄 수 있어요.</div>
   <div class="grow"></div>
-  <a class="btn" id="go34" aria-disabled="true" href="#" onclick="st.cur=Math.max(st.cur,4);toast('3단계를 마쳤어요');return goRoad()">다 했어요</a>
+  <a class="btn" id="go34" aria-disabled="true" href="#" onclick="return done34()">다 했어요</a>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -380,7 +383,7 @@ L.innerHTML=S.map(s=>`<a href="#${s.id}">${s.id} ${s.dataset.name||""}</a>`).joi
 document.getElementById("idx").onclick=()=>L.classList.toggle("on");
 function toast(m){T.textContent=m;T.classList.add("on");clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),1600)}
 /* 화면 공통 동작 (상태는 이 페이지 안에서만 기억해요) */
-const st={a:{money:null,fear:null,income:null},cur:0,checked:new Set(),limit:null,pending:null,mode:"set",road:"3.0",prev:null,term:"파킹통장"};
+const st={a:{money:null,fear:null,income:null},cur:0,checked:new Set(),flow:{in:"",out:""},open:{},limit:null,pending:null,mode:"set",road:"3.0",prev:null,term:"파킹통장"};
 const BASE={u5:25000,"5_20":125000,"20_50":350000,o50:500000};
 const FEAR={high:.5,mid:.5,ok:1};
 const INC={stable:.5,vary:.25,none:.1};
@@ -393,32 +396,52 @@ const sumLine=()=>[LBL.money[A("money","5_20")],LBL.fear[A("fear","mid")],LBL.in
 
 function pick(b){const g=b.parentElement;g.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(g.dataset.q in st.a)st.a[g.dataset.q]=b.dataset.v;const n=b.closest(".screen").querySelector("[data-next]");if(n)n.removeAttribute("aria-disabled")}
 function toRoad(){const r=roadFor();st.pay="";st.cur=0;st.checked.clear();st.limit=null;st.shown=false;st.save="";st.rule="";resetDetail();location.hash="#"+r;return false}
-function resetDetail(){document.querySelectorAll("[data-k]").forEach(b=>{b.classList.remove("on");b.querySelector(".mk").textContent="☐"});$("go33").setAttribute("aria-disabled","true");document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".cnote").forEach(n=>n.style.display="none");$("go34").setAttribute("aria-disabled","true");const a=$("agree42");a.classList.remove("on");a.textContent="☐ 위 내용을 읽고 이해했어요";$("go42").setAttribute("aria-disabled","true");$("amt43").value="";document.querySelectorAll("[data-q=rule] .opt,[data-q=fear2] .opt").forEach(b=>b.classList.remove("on"));document.querySelectorAll("#\\34 \\.4 [data-next],#\\34 \\.5 [data-next]").forEach(b=>b.setAttribute("aria-disabled","true"))}
+function resetDetail(){st.flow={in:"",out:""};st.open={};document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".cnote").forEach(n=>n.style.display="none");$("go34").setAttribute("aria-disabled","true");const a=$("agree42");a.classList.remove("on");a.textContent="☐ 위 내용을 읽고 이해했어요";$("go42").setAttribute("aria-disabled","true");$("amt43").value="";document.querySelectorAll("[data-q=rule] .opt,[data-q=fear2] .opt").forEach(b=>b.classList.remove("on"));document.querySelectorAll("#\\34 \\.4 [data-next],#\\34 \\.5 [data-next]").forEach(b=>b.setAttribute("aria-disabled","true"))}
 function goRoad(){location.hash="#"+st.road;return false}
 function goBack(){location.hash="#"+(st.prev||st.road);return false}
-function term(n){st.term=n;location.hash="#3.1"}
+const TERM_ITEM={"파킹통장":"s1i0","적금":"s2i0"};
+function term(n){st.term=n;const k=TERM_ITEM[n];if(k&&!st.checked.has(k)){st.checked.add(k);if(k==="s1i0")advance()}location.hash="#3.1"}
 
 /* 로드맵 */
 const STG=[
  {name:"내 돈 흐름 살펴보기",items:[{k:"s0i0",t:"내 한 달 돈 흐름 적어 보기",inp:"flow"},{k:"s0i1",t:"매달 모을 금액 정하기",inp:"save"}]},
  {name:"파킹통장 알아보기",items:[{k:"s1i0",t:'<span class="term" onclick="term(\'파킹통장\')">파킹통장</span>이 뭔지 알아보기'},{k:"s1i1",t:"비상금 소액 옮겨 보기",go:"3.2"}]},
  {name:"적금 알아보기",card:"3.3"},{name:"ISA 알아보기",card:"3.4"},{name:"소액 주식 준비하기",card:"4.1"}];
+const num=v=>Number(String(v||"").replace(/[^0-9]/g,""));
+const man=v=>{const n=num(v);return n>=10000&&n%10000===0?(n/10000).toLocaleString("ko-KR")+"만 원":n.toLocaleString("ko-KR")+"원"};
+function autoCheck(){if(num(st.flow.in)>0&&num(st.flow.out)>0)st.checked.add("s0i0");else st.checked.delete("s0i0");if(num(st.save)>0)st.checked.add("s0i1");else st.checked.delete("s0i1")}
+function cbHtml(on){return '<span class="cb'+(on?" on":"")+'" aria-hidden="true">'+(on?"✓":"")+"</span>"}
+function stageBody(i){let h="";STG[i].items.forEach(it=>{const on=st.checked.has(it.k);
+  h+='<div class="item" data-ck="'+it.k+'">'+cbHtml(on)+"<span>"+(it.go?'<a href="#'+it.go+'" style="color:inherit">'+it.t+"</a>":it.t)+"</span>"+(it.go?'<a class="go" href="#'+it.go+'">화면 순서 보기 ›</a>':"")+"</div>";
+  if(it.inp==="flow")h+='<div class="inline"><span style="width:72px">들어오는 돈</span><input inputmode="numeric" placeholder="원" value="'+st.flow.in+'" oninput="flowIn(\'in\',this.value)" onchange="flowDone()"></div><div class="inline"><span style="width:72px">나가는 돈</span><input inputmode="numeric" placeholder="원" value="'+st.flow.out+'" oninput="flowIn(\'out\',this.value)" onchange="flowDone()"></div>';
+  if(it.inp==="save")h+='<div class="inline">월 <input inputmode="numeric" placeholder="원" value="'+(st.save||"")+'" oninput="flowIn(\'save\',this.value)" onchange="flowDone()"> 원</div>';
+  if(it.k==="s1i0")h+='<p class="s" style="padding-left:34px;margin:-6px 0 6px">밑줄 친 말을 눌러 읽으면 체크돼요.</p>';
+  if(it.k==="s1i1")h+='<p class="s" style="padding-left:34px;margin:-6px 0 6px">화면 순서를 보고 \'다 했어요\'를 누르면 체크돼요.</p>'});
+ return h}
+function sum0(){const p=[];if(num(st.flow.in))p.push("들어오는 돈 "+man(st.flow.in));if(num(st.flow.out))p.push("나가는 돈 "+man(st.flow.out));p.push("매달 모을 금액 "+(num(st.save)?man(st.save):"아직 정하지 않았어요"));return p.join(" · ")}
+function doneSum(i){if(i===0)return sum0();if(i===1)return "파킹통장 알아보기, 비상금 옮겨 보기";if(i===2)return "적금 납입 금액 월 "+man(st.pay||document.getElementById("pay33").value);if(i===3)return "ISA 가입 조건 확인";return "손실 한도 "+won(st.limit||recLimit())}
+const REVISIT={2:"3.3",3:"3.4",4:"4.1"};
 function renderRoad(el,max){
  let h='<h1 class="t">내 시작 로드맵</h1><p class="s" style="margin:0 0 12px">'+sumLine()+"</p>";
  for(let i=0;i<=max;i++){const s=STG[i],lbl=i+"단계 · "+s.name;
-  if(i<st.cur){h+='<div class="card done"><h2 class="st" style="margin:0">'+lbl+' <span class="tag">완료</span></h2></div>';continue}
-  if(i>st.cur){h+='<div class="card lock" role="button" onclick="toast(\'앞 단계 항목을 모두 체크하면 열려요\')" style="cursor:pointer"><h2 class="st" style="margin:0">'+lbl+(i===4?' <span class="tag gray">시작 전 한도 설정</span>':"")+'</h2><p class="s" style="margin:4px 0 0">앞 단계를 마치면 열려요</p></div>';continue}
+  if(i<st.cur){const open=!!st.open[i];
+   if(s.items){h+='<div class="card done"><button class="cardhead" onclick="toggleOpen('+i+')" aria-expanded="'+open+'"><span class="st">'+lbl+' <span class="tag">완료</span></span><span class="s">'+(open?"접기 ▴":"다시 보기 ▾")+'</span></button><p class="s" style="margin:4px 0 0">'+doneSum(i)+"</p>"+(open?'<div style="margin-top:8px">'+stageBody(i)+"</div>":"")+"</div>"}
+   else h+='<div class="card done"><a class="whole" href="#'+REVISIT[i]+'" onclick="st.mode=\''+(i===4?"change":"set")+'\';st.rev41='+(i===4)+'"><span class="cardhead"><span class="st">'+lbl+' <span class="tag">완료</span></span><span class="s">다시 보기 ›</span></span><p class="s" style="margin:4px 0 0">'+doneSum(i)+"</p></a></div>";
+   continue}
+  if(i>st.cur){h+='<div class="card lock" role="button" onclick="toast(\'앞 단계를 마치면 열려요\')" style="cursor:pointer"><h2 class="st" style="margin:0">'+lbl+(i===4?' <span class="tag gray">시작 전 한도 설정</span>':"")+'</h2><p class="s" style="margin:4px 0 0">앞 단계를 마치면 열려요</p></div>';continue}
   if(s.card){h+='<div class="card now"><a class="whole" href="#'+s.card+'" onclick="st.mode=\'set\'"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2><p class="s" style="margin:0">눌러서 시작해요 ›</p></a>'+(i<4?'<button class="tbtn" onclick="already('+i+')">이미 했어요 (이 단계 전체 체크)</button>':"")+"</div>";continue}
-  h+='<div class="card now"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2>';
-  s.items.forEach(it=>{const on=st.checked.has(it.k);
-   h+='<div class="item"><span class="cb'+(on?" on":"")+'" role="checkbox" aria-checked="'+on+'" onclick="toggle(\''+it.k+'\')">'+(on?"✓":"")+"</span><span>"+it.t+"</span>"+(it.go?'<a class="go" href="#'+it.go+'">화면 순서 보기 ›</a>':"")+"</div>";
-   if(it.inp==="flow")h+='<div class="inline"><span style="width:72px">들어오는 돈</span><input inputmode="numeric" placeholder="원"></div><div class="inline"><span style="width:72px">나가는 돈</span><input inputmode="numeric" placeholder="원"></div>';
-   if(it.inp==="save")h+='<div class="inline">월 <input inputmode="numeric" placeholder="원" value="'+(st.save||"")+'" oninput="st.save=this.value"> 원 (펼쳐서 바로 적어요)</div>';});
+  h+='<div class="card now"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2>'+stageBody(i);
   h+='<button class="tbtn" onclick="already('+i+')">이미 했어요 (이 단계 전체 체크)</button></div>';}
  if(st.cur>max)h+='<div class="info"><b>'+(max===4?"모든 단계를 마쳤어요.":"지금 할 수 있는 단계를 모두 마쳤어요.")+"</b></div>";
  if(max<4)h+='<div class="info">나머지 단계는 상황이 바뀌면 열어 드릴게요.</div>';
- h+='<p class="s">체크를 모두 마치면 다음 단계가 열려요. 진행 상황은 이 기기에만 저장돼요.</p><a class="btn sub" href="#2.1" onclick="toast(\'진단을 다시 시작해요\')">상황이 바뀌었어요</a>';
+ h+='<p class="s">할 일을 하면 저절로 체크되고, 다 마치면 다음 단계가 열려요. 마친 단계는 눌러서 다시 보거나 고칠 수 있어요. 진행 상황은 이 기기에만 저장돼요.</p><a class="btn sub" href="#2.1" onclick="toast(\'진단을 다시 시작해요\')">상황이 바뀌었어요</a>';
  el.innerHTML=h}
+function toggleOpen(i){st.open[i]=!st.open[i];renderRoads()}
+let flowT;
+function flowIn(k,v){if(k==="save")st.save=v;else st.flow[k]=v;autoCheck();
+ document.querySelectorAll(".screen.on [data-ck]").forEach(r=>{const on=st.checked.has(r.dataset.ck),c=r.querySelector(".cb");c.classList.toggle("on",on);c.textContent=on?"✓":""});
+ clearTimeout(flowT);flowT=setTimeout(flowDone,1500)}
+function flowDone(){clearTimeout(flowT);autoCheck();if(st.cur===0&&STG[0].items.every(it=>st.checked.has(it.k))){advance();renderRoads()}}
 function renderRoads(){document.querySelectorAll(".road").forEach(el=>renderRoad(el,+el.dataset.max));const r=document.querySelector(".screen.on .road");if(r&&st.cur>+r.dataset.max&&!st.shown){st.shown=true;setTimeout(()=>{location.hash="#3.5"},400)}}
 const MAX={"3.0":4,"3.0a":2,"3.0b":3};
 function on35(){const max=MAX[st.road]||4,cur=Math.min(st.cur,max+1);
@@ -432,9 +455,8 @@ function on35(){const max=MAX[st.road]||4,cur=Math.min(st.cur,max+1);
  $("rule35").innerHTML=max===4?'<div class="warn"><b>내가 정한 하락 대응 규칙</b><br>'+(st.rule||"정해 둔 손실 한도에 닿으면 더 사지 않아요")+"</div>":""}
 function setCur(n){st.cur=n;st.shown=true;renderRoads()}
 function advance(){const s=STG[st.cur];if(s&&s.items&&s.items.every(it=>st.checked.has(it.k))){st.cur++;toast("다음 단계가 열렸어요")}}
-function toggle(k){st.checked.has(k)?st.checked.delete(k):st.checked.add(k);advance();renderRoads()}
-function already(i){const s=STG[i];if(s.items)s.items.forEach(it=>st.checked.add(it.k));st.cur=Math.max(st.cur,i+1);toast(i+"단계를 한 번에 체크했어요");renderRoads()}
-function doneItem(k){st.checked.add(k);toast("체크했어요");advance();return goRoad()}
+function already(i){const s=STG[i];if(s.items)s.items.forEach(it=>st.checked.add(it.k));if(i===2)["s2i0","s2i1"].forEach(k=>st.checked.add(k));st.cur=Math.max(st.cur,i+1);toast(i+"단계를 한 번에 체크했어요");renderRoads()}
+function doneItem(k){const was=st.cur;st.checked.add(k);if(st.cur===1)advance();if(st.cur===was)toast("체크했어요");return goRoad()}
 
 /* 용어 사전 */
 const TERMS={
@@ -454,10 +476,10 @@ function on41(){updateLimitText();const r=$("limitRange");r.value=st.limit;limit
  const m=A("money","5_20"),f=A("fear","mid");
  $("limitWhy").textContent=st.mode==="change"?"지금 한도는 "+won(st.limit)+"이에요. 내리면 바로 적용되고, 올리면 한 번 더 확인해요.":"모을 수 있는 금액("+LBL.money[m]+")과 불안 정도를 기준으로 추천한 값이에요("+BASE[m]/10000+"만 원 × "+FEAR[f]*100+"%). 직접 바꿀 수 있어요."}
 function limitInput(){$("limitVal").textContent=won($("limitRange").value)}
-function limitNext(){const v=+$("limitRange").value;
+function limitNext(){st.rev41=false;const v=+$("limitRange").value;
  if(st.mode==="change"){if(v<st.limit){st.limit=v;toast("한도를 낮췄어요");location.hash="#4.3"}else if(v>st.limit){st.pending=v;location.hash="#4.5"}else location.hash="#4.3"}
  else{st.limit=v;location.hash="#4.2"}return false}
-function limitBack(){location.hash=st.mode==="change"?"#4.3":"#"+st.road;return false}
+function limitBack(){location.hash=st.mode==="change"&&!st.rev41?"#4.3":"#"+st.road;st.rev41=false;return false}
 function on43(){updateLimitText();$("quick43").innerHTML=[30000,st.limit].filter((v,i,a)=>v<=st.limit&&a.indexOf(v)===i).map(v=>'<button class="opt" onclick="setAmt('+v+')">'+won(v)+"</button>").join("");check43()}
 function setAmt(n){$("amt43").value=n;check43()}
 function check43(){const v=+String($("amt43").value).replace(/[^0-9]/g,"");const over=v>st.limit;$("over43").style.display=over?"block":"none";$("go43").setAttribute("aria-disabled",!(v>0&&!over))}
@@ -465,7 +487,10 @@ function on45(){updateLimitText();if(!st.pending||st.pending<=st.limit)st.pendin
 
 /* 2단계, 3단계 상세 */
 function on33(){const m=A("money","5_20"),inc=A("income","stable");$("sum33").textContent=sumLine();$("flex33").style.display=inc==="stable"?"none":"block";
- $("amt33").textContent="제안 금액: 월 "+won(floor1(BASE[m]*INC[inc]))+" (모을 수 있는 금액의 기준값 "+BASE[m]/10000+"만 원"+(inc==="stable"?"":", 수입이 달라서 낮게 제안해요")+"). 아래 칸에서 직접 바꿀 수 있어요.";$("pay33").value=st.pay||floor1(BASE[m]*INC[inc])}
+ $("amt33").textContent="제안 금액: 월 "+won(floor1(BASE[m]*INC[inc]))+" (모을 수 있는 금액의 기준값 "+BASE[m]/10000+"만 원"+(inc==="stable"?"":", 수입이 달라서 낮게 제안해요")+"). 아래 칸에서 직접 바꿀 수 있어요.";$("pay33").value=st.pay||floor1(BASE[m]*INC[inc]);mark33()}
+function mark33(){document.querySelectorAll("#\\33 \\.3 [data-k]").forEach(r=>{const k=r.dataset.k;if(k==="s2i1"&&num($("pay33").value)>0&&document.activeElement===$("pay33"))st.checked.add(k);const on=st.checked.has(k),c=r.querySelector(".cb");c.classList.toggle("on",on);c.textContent=on?"✓":""})}
+function done33(){if(!(num($("pay33").value)>0)){toast("납입 금액을 적어 주세요");$("pay33").focus();return false}st.pay=$("pay33").value;st.checked.add("s2i0");st.checked.add("s2i1");const first=st.cur<=2;st.cur=Math.max(st.cur,3);toast(first?"2단계를 마쳤어요":"고친 내용을 저장했어요");return goRoad()}
+function done34(){const first=st.cur<=3;st.cur=Math.max(st.cur,4);toast(first?"3단계를 마쳤어요":"고친 내용을 저장했어요");return goRoad()}
 function tick(b){b.classList.toggle("on");b.querySelector(".mk").textContent=b.classList.contains("on")?"☑":"☐";const all=[...b.closest(".card").querySelectorAll("[data-k]")].every(x=>x.classList.contains("on"));$("go33").setAttribute("aria-disabled",!all)}
 function chip(b){const g=b.parentElement;g.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");g.parentElement.querySelector(".cnote").style.display=b.textContent==="해당돼요"?"none":"block";const ok=[...$("3.4").querySelectorAll(".chips")].every(c=>c.querySelector(".on"));$("go34").setAttribute("aria-disabled",!ok)}
 
