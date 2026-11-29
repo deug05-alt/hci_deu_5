@@ -3,9 +3,9 @@
 <style>
 :root{--main:#2B4C7E;--main-soft:#E8EDF5;--accent:#F2B705;--accent-soft:#FFF6D9;--bg:#ffffff;--gray:#F3F5F9;--text:#1D1D1F;--sub:#55555C;--line:#D5DAE2;--radius:12px}
 *{box-sizing:border-box}body{margin:0;background:#eceef1;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--text)}
-.device{width:390px;max-width:100%;min-height:780px;margin:24px auto;background:var(--bg);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;position:relative}
+.device{width:390px;max-width:100%;min-height:780px;margin:24px auto;background:var(--bg);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:clip;position:relative}
 .screen{display:none;min-height:780px}.screen.on{display:block}
-#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
+#toast{position:fixed;z-index:50;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
 #idx{position:fixed;right:16px;top:16px;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 #list{position:fixed;right:16px;top:56px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:none;max-height:70vh;overflow:auto;min-width:200px}#list.on{display:block}#list a{display:block;padding:6px 8px;color:var(--text);text-decoration:none;font-size:14px;border-radius:8px}#list a:hover{background:#f2f2f5}
 /* 공통 부품 스타일은 여기 아래에 */
@@ -130,6 +130,19 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
  #idx,#list{display:none}
  body.dev #idx{display:block;top:auto;bottom:12px;right:12px;opacity:.9}body.dev #list.on{display:block;top:auto;bottom:56px}
 }
+/* 2026-11-29 모바일 점검: 아래 고정 버튼, 접기, 작은 재테크 카드 */
+.stickbar{position:sticky;bottom:0;z-index:5;margin:8px -20px 0;padding:14px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(246,248,252,0),var(--bg) 30%)}
+.stickbar .btn{margin:0}
+@media (max-width:500px){.stickbar{margin:8px -16px 0;padding-left:16px;padding-right:16px}}
+.fold-h{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.fold-h .st{font-size:17px;font-weight:700}.fold-h .fi{font-size:13px;color:var(--main);font-weight:700;white-space:nowrap}
+.fold.closed .fold-b{display:none}.card.fold .fold-b{margin-top:2px}
+.item a{display:inline-flex;align-items:center;min-height:44px}
+.pick2{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px 14px;margin-bottom:10px;border-radius:16px;background:#fff;text-decoration:none;color:var(--text);box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06)}
+.pick2:active{background:var(--main-soft)}
+.pic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--main-soft);display:inline-flex;align-items:center;justify-content:center}.pic.y{background:var(--accent-soft)}
+.pic svg{width:24px;height:24px;fill:none;stroke:var(--main);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.pic.y svg{stroke:#8A6400}
+.ptxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ptxt b{font-size:16px}.pd{font-size:14px;line-height:1.45;color:var(--text)}.pf{font-size:13px;color:var(--main);font-weight:700}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -235,7 +248,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="3.0" data-name="맞춤 로드맵">
 <div class="wrap"><div class="road" data-max="4"></div>
-  <div class="alt"><button onclick="setCur(0)">0단계 진행 중</button><button onclick="setCur(1)">1단계 진행 중</button><button onclick="setCur(2)">2단계가 열린 모습</button><button onclick="setCur(3)">3단계가 열린 모습</button><button onclick="setCur(4)">4단계가 열린 모습</button><button onclick="setCur(5)">다 마친 모습</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -283,7 +295,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="info" id="limitWhy" style="margin-top:12px"></div>
   <div class="grow"></div>
   <a class="btn" href="#" onclick="return limitNext()">다음</a>
-  <div class="alt"><button onclick="st.mode='set';on41()">처음 설정할 때 보기</button><button onclick="st.mode='change';on41()">한도 바꾸기로 들어왔을 때 보기</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -314,7 +325,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div style="text-align:right"><a class="tbtn" href="#4.1" onclick="st.mode='change'">한도 바꾸기</a></div>
   <div class="grow"></div>
   <a class="btn" id="go43" aria-disabled="true" href="#4.4">다음</a>
-  <div class="alt"><button onclick="setAmt(st.limit+40000)">한도 초과 입력 보기</button><button onclick="setAmt(Math.round(st.limit/2/10000)*10000||10000)">한도 안 입력 보기</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -334,7 +344,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="info">내가 정한 규칙이에요. 차근차근은 사고팔 시점을 알려 주지 않아요.</div>
   <div class="grow"></div>
   <a class="btn" data-next aria-disabled="true" href="#" onclick="return save44()">내 규칙으로 저장</a>
-  <div class="alt"><button onclick="demo44(true)">직접 규칙을 비운 채 저장해 보기</button><button onclick="demo44(false)">정상 모습</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -357,7 +366,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="3.0a" data-name="로드맵: 여유자금 5만 원 미만">
 <div class="wrap"><div class="road" data-max="2"></div>
-  <div class="alt"><button onclick="setCur(0)">0단계부터 보기</button><button onclick="setCur(3)">0~2단계를 다 마친 모습</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -377,7 +385,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   </div>
   <div class="grow"></div>
   <a class="btn" id="go33" href="#" onclick="return done33()">다 했어요</a>
-  <div class="alt"><button onclick="st.a.income='stable';on33()">수입이 일정할 때 보기</button><button onclick="st.a.income='vary';on33()">수입이 달라질 때 보기</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -387,19 +394,18 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="topbar"><a class="back" href="#" onclick="return goRoad()">← 로드맵</a><span>3단계 · ISA 알아보기</span></div>
   <h1 class="t"><span class="term" onclick="term('ISA')">ISA</span>는 세금 혜택이<br>있는 계좌예요</h1>
   <div class="info"><b>내가 써도 되는지 확인해요</b><br>조건마다 하나씩 골라 주세요.</div>
-  <div class="card"><h2 class="st">조건 1. 만 19세 이상이고 국내에 살고 있어요</h2><p class="s" style="margin:0 0 4px">만 15~19세는 지난해 일해서 번 소득(근로소득)이 있으면 가능해요.</p><div class="chips" data-c="c1"><button onclick="chip(this)">해당돼요</button><button onclick="chip(this)">아니에요</button><button onclick="chip(this)">잘 모르겠어요</button></div><p class="s cnote" style="display:none;margin:8px 0 0">실제로 가입할 수 있는지는 금융회사에서 확인해요.</p></div>
-  <div class="card"><h2 class="st">조건 2. 최근 3년 동안 이자·배당으로 1년에 2,000만 원 넘게 번 적이 없어요</h2><p class="s" style="margin:0 0 4px">이 금액을 넘으면 세금을 따로 계산하는데(금융소득종합과세), 그런 해가 있었다면 가입할 수 없어요.</p><div class="chips" data-c="c2"><button onclick="chip(this)">해당돼요</button><button onclick="chip(this)">아니에요</button><button onclick="chip(this)">잘 모르겠어요</button></div><p class="s cnote" style="display:none;margin:8px 0 0">실제로 가입할 수 있는지는 금융회사에서 확인해요.</p></div>
+  <div class="card fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">조건 1. 만 19세 이상이고 국내에 살고 있어요</span><span class="fi">접기 ▴</span></button><div class="fold-b"><p class="s" style="margin:0 0 4px">만 15~19세는 지난해 일해서 번 소득(근로소득)이 있으면 가능해요.</p><div class="chips" data-c="c1"><button onclick="chip(this)">해당돼요</button><button onclick="chip(this)">아니에요</button><button onclick="chip(this)">잘 모르겠어요</button></div><p class="s cnote" style="display:none;margin:8px 0 0">실제로 가입할 수 있는지는 금융회사에서 확인해요.</p></div></div>
+  <div class="card fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">조건 2. 최근 3년 동안 이자·배당으로 1년에 2,000만 원 넘게 번 적이 없어요</span><span class="fi">접기 ▴</span></button><div class="fold-b"><p class="s" style="margin:0 0 4px">이 금액을 넘으면 세금을 따로 계산하는데(금융소득종합과세), 그런 해가 있었다면 가입할 수 없어요.</p><div class="chips" data-c="c2"><button onclick="chip(this)">해당돼요</button><button onclick="chip(this)">아니에요</button><button onclick="chip(this)">잘 모르겠어요</button></div><p class="s cnote" style="display:none;margin:8px 0 0">실제로 가입할 수 있는지는 금융회사에서 확인해요.</p></div></div>
   <p class="s" style="margin:0 0 10px">ISA는 한 사람당 하나만 만들 수 있어요. 2026년 11월 기준 조건이에요.</p>
   <div class="warn"><b>주의</b> ISA에 담는 상품에 따라 원금이 줄 수 있어요.</div>
   <div class="grow"></div>
-  <a class="btn" id="go34" aria-disabled="true" href="#" onclick="return done34()">다 했어요</a>
+  <div class="stickbar"><a class="btn" id="go34" aria-disabled="true" href="#" onclick="return done34()">다 했어요</a></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
 
 <section class="screen" id="3.0b" data-name="로드맵: 손실 불안이 큰 경우">
 <div class="wrap"><div class="road" data-max="3"></div>
-  <div class="alt"><button onclick="setCur(1)">1단계 진행 중 보기</button><button onclick="setCur(4)">0~3단계를 다 마친 모습</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -407,14 +413,11 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <div class="wrap">
   <div class="topbar"><span>결과</span><span id="road35"></span></div>
   <h1 class="t" id="title35">모든 단계를 마쳤어요</h1>
-  <h2 class="st" style="margin-top:6px">해낸 것</h2>
-  <div class="card" id="done35"></div>
-  <h2 class="st" style="margin-top:6px">앞으로 필요한 것</h2>
-  <div class="info" id="next35"></div>
+  <div class="fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">해낸 것</span><span class="fi">접기 ▴</span></button><div class="fold-b"><div class="card" id="done35"></div></div></div>
+  <div class="fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">앞으로 필요한 것</span><span class="fi">접기 ▴</span></button><div class="fold-b"><div class="info" id="next35"></div></div></div>
   <div id="rule35"></div>
   <div class="grow"></div>
-  <a class="btn" href="#" onclick="return goRoad()">내 로드맵 보기</a>
-  <div class="alt"><button onclick="st.road='3.0';st.cur=5;on35()">모든 단계를 마친 모습</button><button onclick="st.road='3.0a';st.cur=3;on35()">여유자금이 적어 0~2단계를 마친 모습</button></div>
+  <div class="stickbar"><a class="btn" href="#" onclick="return goRoad()">내 로드맵 보기</a></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -422,10 +425,10 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <div class="wrap">
   <div class="topbar"><a class="back" href="#2.3">← 이전 질문</a><a class="tbtn" href="#" onclick="return glossDone()">건너뛰기</a></div>
   <h1 class="t">로드맵을 보기 전에<br>알아 두면 좋은 말 6개</h1>
-  <p class="s" style="margin:0 0 14px">쉬운 설명을 한 번 읽어 보세요. 이미 알면 건너뛰어도 돼요.</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px"><p class="s" style="margin:0">쉬운 설명을 한 번 읽어 보세요. 이미 알면 건너뛰어도 돼요.</p><button class="tbtn" id="foldAll24" onclick="foldAll('gloss24',this)" style="white-space:nowrap">모두 접기</button></div>
   <div id="gloss24"></div>
   <div class="grow"></div>
-  <a class="btn" href="#" onclick="return glossDone()">내 로드맵 보기</a>
+  <div class="stickbar"><a class="btn" href="#" onclick="return glossDone()">내 로드맵 보기</a></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -434,11 +437,11 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="topbar"><a class="back" href="#1.0">← 처음으로</a><span></span></div>
   <h1 class="t">어떤 재테크가 궁금하세요?</h1>
   <p class="s" style="margin:0 0 14px">하나를 누르면 자세한 설명을 볼 수 있어요.</p>
-  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='parking'"><h2 class="st">파킹통장 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">언제든 꺼내 쓸 수 있고, 잠깐 넣어 두어도 이자를 주는 통장</p><p class="fit"><b>이런 분께 잘 맞아요</b> 비상금을 두고 싶은 분</p></a></div>
-  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='deposit'"><h2 class="st">예금 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">모아 둔 돈을 한 번에 맡기고, 정한 기간이 끝나면 이자와 함께 돌려받는 상품</p><p class="fit"><b>이런 분께 잘 맞아요</b> 이미 모은 돈을 안전하게 불리고 싶은 분</p></a></div>
-  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='savings'"><h2 class="st">적금 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">매달 돈을 넣어 정한 기간 동안 목돈을 만드는 상품</p><p class="fit"><b>이런 분께 잘 맞아요</b> 꾸준히 모으는 습관을 만들고 싶은 분</p></a></div>
-  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='isa'"><h2 class="st">ISA <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">여러 금융 상품을 한 계좌에 담고, 세금 혜택을 받는 계좌</p><p class="fit"><b>이런 분께 잘 맞아요</b> 세금을 아끼면서 모으고 싶은 분</p></a></div>
-  <div class="card pick"><a class="whole" href="#5.1" onclick="st.pick='stock'"><h2 class="st">소액 주식 <span class="go-arrow" aria-hidden="true">›</span></h2><p class="b" style="margin:0 0 8px">적은 돈으로 회사의 주식을 조금씩 사 보는 것. 값이 오르내려요</p><p class="fit"><b>이런 분께 잘 맞아요</b> 잃어도 괜찮은 금액 안에서 투자를 경험해 보고 싶은 분</p></a></div>
+  <a class="pick2" href="#5.1" onclick="st.pick='parking'"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><span class="ptxt"><b>파킹통장</b><span class="pd">언제든 꺼내 쓰는 이자 주는 통장</span><span class="pf">이런 분께 · 비상금을 두고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
+  <a class="pick2" href="#5.1" onclick="st.pick='deposit'"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 19h18"/></svg></span><span class="ptxt"><b>예금</b><span class="pd">모은 돈을 맡기고 기간 끝에 이자 받기</span><span class="pf">이런 분께 · 목돈을 안전하게 불리고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
+  <a class="pick2" href="#5.1" onclick="st.pick='savings'"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 14h2M13 14h2"/></svg></span><span class="ptxt"><b>적금</b><span class="pd">매달 조금씩 넣어 목돈 만들기</span><span class="pf">이런 분께 · 모으는 습관을 만들고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
+  <a class="pick2" href="#5.1" onclick="st.pick='isa'"><span class="pic y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 14.5l5-5M9.6 9.6h.01M14.4 14.4h.01"/></svg></span><span class="ptxt"><b>ISA</b><span class="pd">세금 혜택을 받는 계좌</span><span class="pf">이런 분께 · 세금을 아끼며 모으고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
+  <a class="pick2" href="#5.1" onclick="st.pick='stock'"><span class="pic y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M15 7h3v3"/></svg></span><span class="ptxt"><b>소액 주식</b><span class="pd">값이 오르내리는 주식을 적은 돈으로</span><span class="pf">이런 분께 · 투자를 조금씩 경험하고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
   <a class="btn sub" href="#2.1" onclick="return roadStart()" style="margin-top:6px">잘 모르겠다면, 나에게 맞는 로드맵 만들기</a>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
@@ -580,7 +583,9 @@ function demo44(err){const b=document.querySelector('[data-q=rule] [data-v=own]'
 function roadFor(){return A("money","5_20")==="u5"?"3.0a":(A("fear","mid")==="high"?"3.0b":"3.0")}
 function on10(){document.getElementById("s1_0road").textContent=hasRecord()?"내 로드맵 이어서 보기 →":"맞춤 로드맵 시작하기 →"}
 const GLOSS=["원금","이자","파킹통장","적금","ISA","주식"];
-function on24(){$("gloss24").innerHTML=GLOSS.map(t=>'<div class="card"><h2 class="st" style="margin:0 0 4px">'+t+'</h2><p class="b" style="margin:0">'+TERMS[t].d+'</p><p class="s" style="margin:6px 0 0">'+TERMS[t].e+'</p></div>').join("")}
+function on24(){$("gloss24").innerHTML=GLOSS.map(t=>'<div class="card fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">'+t+'</span><span class="fi">접기 ▴</span></button><div class="fold-b"><p class="b" style="margin:0">'+TERMS[t].d+'</p><p class="s" style="margin:6px 0 0">'+TERMS[t].e+'</p></div></div>').join("");const b=$("foldAll24");if(b)b.textContent="모두 접기"}
+function fold(b){const f=b.closest(".fold"),c=f.classList.toggle("closed");b.setAttribute("aria-expanded",!c);b.querySelector(".fi").textContent=c?"펼치기 ▾":"접기 ▴"}
+function foldAll(id,btn){const fs=[...$(id).querySelectorAll(".fold")],close=fs.some(f=>!f.classList.contains("closed"));fs.forEach(f=>{if(f.classList.contains("closed")!==close)fold(f.querySelector(".fold-h"))});btn.textContent=close?"모두 펼치기":"모두 접기"}
 function afterDiag(){if(!st.gloss){location.hash="#2.4";return false}return toRoad()}
 function glossDone(){st.gloss=true;return toRoad()}
 const ON={"2.4":on24,"1.0":on10,"3.0":renderRoads,"3.0a":renderRoads,"3.0b":renderRoads,"3.1":on31,"4.1":on41,"4.2":updateLimitText,"4.3":on43,"4.5":on45,"3.3":on33,"3.5":on35};
