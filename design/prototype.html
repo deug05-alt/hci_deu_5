@@ -173,6 +173,8 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .cmp caption{caption-side:top;text-align:left;font-size:13px;color:var(--sub);padding:0 0 6px}
 .cmp th,.cmp td{padding:8px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}.cmp thead th{border-top:0;background:var(--main-soft);color:var(--main)}
 .cmp tbody th{font-weight:700;color:var(--sub);white-space:nowrap;width:26%}.cmp td{word-break:keep-all}.cmp tbody td:nth-child(2){white-space:nowrap}
+.cmp3 thead th{text-align:center;padding:8px 4px;font-size:13px}.cmp3 thead .pic{display:flex;margin:0 auto 4px;width:32px;height:32px;border-radius:10px}.cmp3 thead .pic svg{width:18px;height:18px}
+.cmp3 td{text-align:center;padding:8px 4px}.cmp3 td.hi{background:var(--accent-soft);font-weight:700}.cmp3 tbody th{width:22%;font-size:13px}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -416,15 +418,33 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <h1 class="t">적금 알아보기</h1>
   <p class="s" id="sum33"></p>
   <div class="warn" id="flex33"><b>먼저 알아 두세요</b><br>금액을 자유롭게 넣는 유형(자유적금 등)도 있어요. 상품마다 조건이 다르니 확인해 보세요. 납입이 부담되면 중도 해지할 수 있지만 이자 혜택이 줄 수 있어요.</div>
+  <div class="card">
+    <h2 class="st" style="margin:0 0 10px">파킹통장 · 예금 · 적금, 뭐가 달라요?</h2>
+    <table class="cmp cmp3"><thead><tr><th></th><th><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span>파킹통장</th><th><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 19h18"/></svg></span>예금</th><th><span class="pic y"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 14h2M13 14h2"/></svg></span>적금</th></tr></thead>
+    <tbody><tr><th>넣는 방법</th><td>아무 때나</td><td>한 번에 목돈</td><td class="hi">매달 조금씩</td></tr>
+    <tr><th>꺼내기</th><td>언제든</td><td>기간 끝에</td><td class="hi">기간 끝에</td></tr>
+    <tr><th>이자</th><td>낮은 편</td><td>중간</td><td class="hi">더 높은 편</td></tr>
+    <tr><th>잘 맞는 돈</th><td>비상금</td><td>이미 모은 돈</td><td class="hi">새로 모을 돈</td></tr></tbody></table>
+    <p class="s" style="margin:8px 0 0">중간에 꺼내면(중도 해지) 예금·적금은 약속한 이자를 다 받지 못할 수 있어요.</p>
+  </div>
+  <div class="card">
+    <h2 class="st" style="margin:0 0 8px">적금, 이렇게 골라요</h2>
+    <ol class="crit"><li><b>기간</b> 6개월·1년처럼 끝까지 넣을 수 있는 기간인지 봐요.</li><li><b>금리와 우대 조건</b> 최고 금리를 받으려면 채워야 하는 조건(예: 자동이체, 카드 사용)을 내가 채울 수 있는지 봐요.</li><li><b>중도 해지 이율</b> 중간에 깰 때 받는 이자가 얼마인지 봐요.</li></ol>
+    <table class="cmp"><caption>비교 예시 (이해를 돕기 위한 가상 숫자예요)</caption>
+      <thead><tr><th></th><th>A 적금</th><th>B 적금</th></tr></thead>
+      <tbody><tr><th>넣는 방법</th><td>매달 같은 금액</td><td>매달 자유롭게<br>(자유적금)</td></tr><tr><th>금리</th><td>연 3.0%</td><td>기본 2.5%<br>최대 4.0%</td></tr><tr><th>우대 조건</th><td>없음</td><td>자동이체 + 카드 사용</td></tr><tr><th>중도 해지</th><td>연 0.5%</td><td>연 0.5%</td></tr></tbody>
+    </table>
+    <p class="s" style="margin:8px 0 0">실제 상품은 쓰고 있는 은행 앱이나 금융감독원 '금융상품 한눈에'에서 비교할 수 있어요. 차근차근은 특정 상품을 추천하지 않아요.</p>
+  </div>
   <div class="card now">
     <h2 class="st">체크리스트 <span class="tag">진행 중</span></h2>
-    <div class="item" data-k="s2i0"><span class="cb mk" aria-hidden="true"></span><span><span class="term" onclick="term('적금')">적금</span>이 뭔지, 파킹통장과 뭐가 다른지 알아보기 <span class="s">(눌러서 읽으면 체크돼요)</span></span></div>
+    <div class="item" data-k="s2i0"><span class="cb mk" aria-hidden="true"></span><span><span class="term" onclick="term('적금')">적금</span>이 뭔지, 파킹통장과 뭐가 다른지 알아보기 <span class="s">(위 비교표를 보고 이 단계를 마치면 체크돼요)</span></span></div>
     <div class="item" data-k="s2i1"><span class="cb mk" aria-hidden="true"></span><span>부담 없이 납입할 금액 정하기 <span class="s">(아래에 금액을 적으면 체크돼요)</span></span></div>
     <div class="info" id="amt33" style="margin:0"></div>
     <div class="inline" style="padding-left:0;margin-top:8px">납입 금액: 월 <input id="pay33" inputmode="numeric" oninput="st.pay=this.value;mark33()" style="width:110px"> 원</div>
   </div>
   <div class="grow"></div>
-  <a class="btn" id="go33" href="#" onclick="return done33()">다 했어요</a>
+  <div class="stickbar"><a class="btn" id="go33" href="#" onclick="return done33()">다 했어요</a></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -621,8 +641,10 @@ function check43(){const v=+String($("amt43").value).replace(/[^0-9]/g,"");const
 function on45(){updateLimitText();if(!st.pending||st.pending<=st.limit)st.pending=st.limit*2;$("chg45").textContent="손실 한도 변경 · "+won(st.limit)+" → "+won(st.pending);$("warn45").innerHTML="<b>한도를 올리면 잃을 수 있는 금액도 커져요.</b> 최대 "+won(st.pending)+"까지 줄어들 수 있어요."}
 
 /* 2단계, 3단계 상세 */
-function on33(){const m=A("money","5_20"),inc=A("income","stable");$("sum33").textContent=sumLine();$("flex33").style.display=inc==="stable"?"none":"block";
- $("amt33").textContent="제안 금액: 월 "+won(floor1(BASE[m]*INC[inc]))+" (모을 수 있는 금액의 기준값 "+BASE[m]/10000+"만 원"+(inc==="stable"?"":", 수입이 달라서 낮게 제안해요")+"). 아래 칸에서 직접 바꿀 수 있어요.";$("pay33").value=st.pay||floor1(BASE[m]*INC[inc]);mark33()}
+const PAY_RATE={stable:[.6,"40%는 파킹통장에 비상금으로 남기고"],vary:[.4,"수입이 줄어드는 달을 생각해 60%는 파킹통장에 남기고"],none:[.3,"정해진 수입이 없으니 70%는 파킹통장에 남기고"]};
+function payRec(){const m=A("money","5_20"),inc=A("income","stable"),sv=num(st.save);if(sv>0)return Math.max(10000,Math.floor(sv*PAY_RATE[inc][0]/10000)*10000);return floor1(BASE[m]*INC[inc])}
+function on33(){const m=A("money","5_20"),inc=A("income","stable"),sv=num(st.save),rec=payRec();$("sum33").textContent=sumLine();$("flex33").style.display=inc==="stable"?"none":"block";
+ $("amt33").innerHTML=sv>0?"<b>제안 금액: 월 "+man(rec)+"</b><br>0단계에서 정한 매달 모을 금액 "+man(sv)+" 중 "+PAY_RATE[inc][1]+", 월 "+man(rec)+"을 적금에 넣어 볼까요? 아래 칸에서 직접 바꿀 수 있어요.":"<b>제안 금액: 월 "+man(rec)+"</b><br>아직 매달 모을 금액을 정하지 않아서, 진단에서 고른 '"+LBL.money[m]+"'을 바탕으로 제안해요. 아래 칸에서 직접 바꿀 수 있어요.";$("pay33").value=st.pay||rec;mark33()}
 function mark33(){document.querySelectorAll("#\\33 \\.3 [data-k]").forEach(r=>{const k=r.dataset.k;if(k==="s2i1"&&num($("pay33").value)>0&&document.activeElement===$("pay33"))st.checked.add(k);const on=st.checked.has(k),c=r.querySelector(".cb");c.classList.toggle("on",on);c.textContent=on?"✓":""})}
 function done33(){if(!(num($("pay33").value)>0)){toast("납입 금액을 적어 주세요");$("pay33").focus();return false}st.pay=$("pay33").value;st.checked.add("s2i0");st.checked.add("s2i1");const first=st.cur<=2;st.cur=Math.max(st.cur,3);toast(first?"2단계를 마쳤어요":"고친 내용을 저장했어요");return goRoad()}
 function done34(){const first=st.cur<=3;st.cur=Math.max(st.cur,4);toast(first?"3단계를 마쳤어요":"고친 내용을 저장했어요");return goRoad()}
