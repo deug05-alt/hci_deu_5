@@ -112,7 +112,7 @@ h1.t{letter-spacing:-.3px}
 .snum{display:block;font-size:13px;font-weight:700;color:var(--main);margin-bottom:2px}
 .step.lock .snum{color:#6A707A}
 .nowhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.nowhead .st,.cardhead .st,.locked .st{font-size:17px;font-weight:700}
-.nowtag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;background:var(--accent-soft);color:#6B4F00;font-size:13px;font-weight:700;line-height:20px;vertical-align:1px}
+.nowtag{display:inline-block;margin-left:2px;padding:0 7px;border-radius:10px;background:var(--accent-soft);color:#6B4F00;font-size:13px;font-weight:700;line-height:20px;vertical-align:1px}
 .cardhead .more{font-size:13px;color:var(--main);font-weight:700;white-space:nowrap}
 .locked{padding:12px 4px;display:flex;flex-direction:column;gap:2px;cursor:pointer}.locked .st{color:#5A606A}
 .step.lock{cursor:pointer}
@@ -508,7 +508,7 @@ function renderRoad(el,max){
    else h+='<div class="card done"><a class="whole" href="#'+REVISIT[i]+'" onclick="st.mode=\''+(i===4?"change":"set")+'\';st.rev41='+(i===4)+'"><span class="cardhead"><span class="st">'+lbl+'</span><span class="more">다시 보기 ›</span></span><p class="s" style="margin:2px 0 0">'+doneSum(i)+"</p></a></div>";
    h+="</div></li>";continue}
   if(i>st.cur){h+='<li class="step lock" role="button" onclick="toast(\'앞 단계를 마치면 열려요\')"><span class="dot" aria-hidden="true">'+i+'</span><div class="sbody"><div class="locked"><span class="st">'+lbl+'</span><span class="s">앞 단계를 마치면 열려요'+(i===4?" · 시작 전에 손실 한도를 정해요":"")+"</span></div></div></li>";continue}
-  h+='<li class="step now"><span class="dot" aria-hidden="true">'+i+'</span><div class="sbody"><div class="card now"><div class="nowhead"><span class="st"><span class="snum">'+i+'단계<span class="nowtag">지금 할 일</span></span>'+name+'</span></div>';
+  h+='<li class="step now"><span class="dot" aria-hidden="true">'+i+'</span><div class="sbody"><div class="card now"><div class="nowhead"><span class="st"><span class="snum">'+i+'단계 <span class="nowtag">지금 할 일</span></span>'+name+'</span></div>';
   if(s.card)h+='<p class="b" style="margin:6px 0 14px">'+GODESC[i]+'</p><a class="btn" href="#'+s.card+'" onclick="st.mode=\'set\'">'+GOLBL[i]+' →</a>';
   else h+='<div style="margin-top:8px">'+stageBody(i)+"</div>";
   if(i<4)h+='<button class="tbtn skip" onclick="already('+i+')">이미 했다면 건너뛰기</button>';
