@@ -45,6 +45,7 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
 .cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:inherit}
 .cardhead .st{font-size:17px;font-weight:700;margin:0}.cardhead>.s{white-space:nowrap}
 .card.done{border-color:var(--line)}
+.tbtn.skip{display:flex;justify-content:center;width:100%;margin-top:6px;color:var(--sub);font-size:14px}
 .legal{margin:16px -20px 0;padding:12px 20px 16px;background:var(--gray);text-align:center;font-size:13px;color:var(--sub)}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 24px;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:14px;font-family:inherit;cursor:pointer;color:var(--text)}.chips button.on{border-color:var(--main);background:var(--main);color:#fff;font-weight:700}
@@ -421,6 +422,8 @@ function stageBody(i){let h="";STG[i].items.forEach(it=>{const on=st.checked.has
 function sum0(){const p=[];if(num(st.flow.in))p.push("들어오는 돈 "+man(st.flow.in));if(num(st.flow.out))p.push("나가는 돈 "+man(st.flow.out));p.push("매달 모을 금액 "+(num(st.save)?man(st.save):"아직 정하지 않았어요"));return p.join(" · ")}
 function doneSum(i){if(i===0)return sum0();if(i===1)return "파킹통장 알아보기, 비상금 옮겨 보기";if(i===2)return "적금 납입 금액 월 "+man(st.pay||document.getElementById("pay33").value);if(i===3)return "ISA 가입 조건 확인";return "손실 한도 "+won(st.limit||recLimit())}
 const REVISIT={2:"3.3",3:"3.4",4:"4.1"};
+const GOLBL={2:"적금 알아보러 가기",3:"ISA 알아보러 가기",4:"손실 한도 정하러 가기"};
+const GODESC={2:"적금이 뭔지 알아보고, 부담 없이 넣을 금액을 정해요.",3:"ISA가 뭔지 알아보고, 내가 가입할 수 있는지 확인해요.",4:"시작하기 전에 잃어도 괜찮은 금액부터 정해요."};
 function renderRoad(el,max){
  let h='<h1 class="t">내 시작 로드맵</h1><p class="s" style="margin:0 0 12px">'+sumLine()+"</p>";
  for(let i=0;i<=max;i++){const s=STG[i],lbl=i+"단계 · "+s.name;
@@ -429,9 +432,9 @@ function renderRoad(el,max){
    else h+='<div class="card done"><a class="whole" href="#'+REVISIT[i]+'" onclick="st.mode=\''+(i===4?"change":"set")+'\';st.rev41='+(i===4)+'"><span class="cardhead"><span class="st">'+lbl+' <span class="tag">완료</span></span><span class="s">다시 보기 ›</span></span><p class="s" style="margin:4px 0 0">'+doneSum(i)+"</p></a></div>";
    continue}
   if(i>st.cur){h+='<div class="card lock" role="button" onclick="toast(\'앞 단계를 마치면 열려요\')" style="cursor:pointer"><h2 class="st" style="margin:0">'+lbl+(i===4?' <span class="tag gray">시작 전 한도 설정</span>':"")+'</h2><p class="s" style="margin:4px 0 0">앞 단계를 마치면 열려요</p></div>';continue}
-  if(s.card){h+='<div class="card now"><a class="whole" href="#'+s.card+'" onclick="st.mode=\'set\'"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2><p class="s" style="margin:0">눌러서 시작해요 ›</p></a>'+(i<4?'<button class="tbtn" onclick="already('+i+')">이미 했어요 (이 단계 전체 체크)</button>':"")+"</div>";continue}
+  if(s.card){h+='<div class="card now"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2><p class="b" style="margin:0 0 12px">'+GODESC[i]+'</p><a class="btn" href="#'+s.card+'" onclick="st.mode=\'set\'">'+GOLBL[i]+' →</a>'+(i<4?'<button class="tbtn skip" onclick="already('+i+')">이미 했다면 건너뛰기</button>':"")+"</div>";continue}
   h+='<div class="card now"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2>'+stageBody(i);
-  h+='<button class="tbtn" onclick="already('+i+')">이미 했어요 (이 단계 전체 체크)</button></div>';}
+  h+='<button class="tbtn skip" onclick="already('+i+')">이미 했다면 건너뛰기</button></div>';}
  if(st.cur>max)h+='<div class="info"><b>'+(max===4?"모든 단계를 마쳤어요.":"지금 할 수 있는 단계를 모두 마쳤어요.")+"</b></div>";
  if(max<4)h+='<div class="info">나머지 단계는 상황이 바뀌면 열어 드릴게요.</div>';
  h+='<p class="s">할 일을 하면 저절로 체크되고, 다 마치면 다음 단계가 열려요. 마친 단계는 눌러서 다시 보거나 고칠 수 있어요. 진행 상황은 이 기기에만 저장돼요.</p><a class="btn sub" href="#2.1" onclick="toast(\'진단을 다시 시작해요\')">상황이 바뀌었어요</a>';
