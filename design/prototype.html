@@ -105,6 +105,20 @@ h1.t{letter-spacing:-.3px}
 .cardhead .more{font-size:13px;color:var(--main);font-weight:700;white-space:nowrap}
 .locked{padding:12px 4px;display:flex;flex-direction:column;gap:2px;cursor:pointer}.locked .st{color:#5A606A}
 .step.lock{cursor:pointer}
+/* 한글 줄바꿈: 낱말 중간에서 끊지 않기 */
+body{word-break:keep-all;overflow-wrap:break-word}
+.mascot{width:clamp(76px,26vw,112px)}
+h1.t{font-size:clamp(19px,5.8vw,22px)}
+.nowhead{flex-wrap:wrap}.nowhead .tag{order:-1;margin:0 0 4px}
+/* 모바일 웹: 휴대폰 화면 폭에 꽉 차게 (PC에서는 가운데 휴대폰 틀로 미리 보기) */
+@media (max-width:500px){
+ body{background:var(--bg)}
+ .device{width:100%;margin:0;border-radius:0;box-shadow:none;min-height:100vh;min-height:100dvh}
+ .screen,.wrap{min-height:100vh;min-height:100dvh}
+ .wrap{padding:16px 16px 0}.legal{margin:16px -16px 0}
+ #idx,#list{display:none}
+ body.dev #idx{display:block;top:auto;bottom:12px;right:12px;opacity:.9}body.dev #list.on{display:block;top:auto;bottom:56px}
+}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -425,6 +439,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 </div>
 <div id="toast"></div>
 <script>
+if(/dev/.test(location.search))document.body.classList.add("dev");
 const S=[...document.querySelectorAll(".screen")],L=document.getElementById("list"),T=document.getElementById("toast");
 L.innerHTML=S.map(s=>`<a href="#${s.id}">${s.id} ${s.dataset.name||""}</a>`).join("");
 document.getElementById("idx").onclick=()=>L.classList.toggle("on");
