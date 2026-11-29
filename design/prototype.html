@@ -57,6 +57,47 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
 .tag.gray{background:var(--gray);border:1px solid var(--line)}
 .alt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 0 4px}
 .alt button{font-size:12px;min-height:32px;padding:0 10px;border:1px dashed var(--line);background:#fff;border-radius:8px;color:var(--sub);cursor:pointer;font-family:inherit}
+/* 2026-11-29 전체 분위기: 깔끔하고 친근하고 가볍게 (로고 색) */
+:root{--main:#2A5199;--main-soft:#EEF4FE;--accent:#F2B705;--accent-soft:#FFF4D6;--bg:#F6F8FC;--gray:#EEF1F6;--line:#E1E7F0;--radius:14px}
+.device{background:var(--bg)}
+h1.t{letter-spacing:-.3px}
+.card{border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06)}
+.card.now{border:0;box-shadow:0 0 0 2px #C9DAF8,0 8px 22px rgba(42,81,153,.12)}
+.card.lock{background:var(--gray);border:0;box-shadow:none;color:var(--sub)}
+.opt{border:1.5px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(25,45,90,.04)}
+.opt.on{border-color:var(--main);background:var(--main-soft);box-shadow:none}
+.btn{border-radius:14px;box-shadow:0 6px 16px rgba(42,81,153,.20)}
+.btn.sub{background:#fff;border:1.5px solid #C9DAF8;box-shadow:none}
+.btn[aria-disabled="true"]{box-shadow:none}
+.info{background:var(--main-soft);border-radius:14px}
+.warn{background:var(--accent-soft);border-left:0;border-radius:14px}
+.tag{background:var(--accent-soft);color:#6B4F00;font-weight:700;padding:3px 10px}
+.tag.gray{background:#fff;border:1px solid var(--line);color:var(--sub)}
+.progress{background:#E3EAF5}
+.legal{background:transparent;border-top:1px solid var(--line)}
+.inline input,#pay33,#amt43{border-color:var(--line)!important;background:#fff;border-radius:10px}
+.alt button{border-color:#D3DAE6;background:transparent}
+.type{box-shadow:none}.type.t2 .btn{box-shadow:0 6px 16px rgba(242,183,5,.28)}
+/* 로드맵 단계 표시 */
+.rprog{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:18px;box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06)}
+.rprog-top{display:flex;align-items:baseline;gap:6px;font-size:15px}.rprog-top b{color:var(--main);font-size:17px}.rprog-top .s{margin-left:auto}
+.steps{list-style:none;margin:0 0 8px;padding:0;position:relative}
+.step{position:relative;display:flex;gap:12px;padding-bottom:14px}
+.step:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:#DCE4F1}
+.step.done:not(:last-child)::before{background:#9DBCEB}
+.dot{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:10px;position:relative;z-index:1}
+.step.done .dot{background:var(--main);color:#fff}
+.step.now .dot{background:#fff;color:var(--main);box-shadow:0 0 0 2px var(--main)}
+.step.lock .dot{background:var(--gray);color:#7A7F88}
+.sbody{flex:1;min-width:0}
+.sbody .card{margin:0}
+.snum{display:block;font-size:13px;font-weight:700;color:var(--main);margin-bottom:2px}
+.step.lock .snum{color:#6A707A}
+.nowhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.nowhead .st,.cardhead .st,.locked .st{font-size:17px;font-weight:700}
+.nowhead .tag{margin:2px 0 0;white-space:nowrap}
+.cardhead .more{font-size:13px;color:var(--main);font-weight:700;white-space:nowrap}
+.locked{padding:12px 4px;display:flex;flex-direction:column;gap:2px;cursor:pointer}.locked .st{color:#5A606A}
+.step.lock{cursor:pointer}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -425,19 +466,26 @@ const REVISIT={2:"3.3",3:"3.4",4:"4.1"};
 const GOLBL={2:"적금 알아보러 가기",3:"ISA 알아보러 가기",4:"손실 한도 정하러 가기"};
 const GODESC={2:"적금이 뭔지 알아보고, 부담 없이 넣을 금액을 정해요.",3:"ISA가 뭔지 알아보고, 내가 가입할 수 있는지 확인해요.",4:"시작하기 전에 잃어도 괜찮은 금액부터 정해요."};
 function renderRoad(el,max){
- let h='<h1 class="t">내 시작 로드맵</h1><p class="s" style="margin:0 0 12px">'+sumLine()+"</p>";
- for(let i=0;i<=max;i++){const s=STG[i],lbl=i+"단계 · "+s.name;
+ const total=max+1,doneN=Math.min(st.cur,total);
+ let h='<h1 class="t">내 시작 로드맵</h1><p class="s" style="margin:0 0 14px">'+sumLine()+'</p>';
+ h+='<div class="rprog"><div class="rprog-top"><b>'+doneN+' / '+total+'단계</b> 완료<span class="s">'+(doneN>=total?"모두 마쳤어요":"지금은 "+st.cur+"단계 차례예요")+'</span></div><div class="progress" style="margin:8px 0 0"><i style="width:'+Math.round(doneN/total*100)+'%"></i></div></div>';
+ h+='<ol class="steps">';
+ for(let i=0;i<=max;i++){const s=STG[i],name=s.name,lbl='<span class="snum">'+i+'단계</span>'+name;
   if(i<st.cur){const open=!!st.open[i];
-   if(s.items){h+='<div class="card done"><button class="cardhead" onclick="toggleOpen('+i+')" aria-expanded="'+open+'"><span class="st">'+lbl+' <span class="tag">완료</span></span><span class="s">'+(open?"접기 ▴":"다시 보기 ▾")+'</span></button><p class="s" style="margin:4px 0 0">'+doneSum(i)+"</p>"+(open?'<div style="margin-top:8px">'+stageBody(i)+"</div>":"")+"</div>"}
-   else h+='<div class="card done"><a class="whole" href="#'+REVISIT[i]+'" onclick="st.mode=\''+(i===4?"change":"set")+'\';st.rev41='+(i===4)+'"><span class="cardhead"><span class="st">'+lbl+' <span class="tag">완료</span></span><span class="s">다시 보기 ›</span></span><p class="s" style="margin:4px 0 0">'+doneSum(i)+"</p></a></div>";
-   continue}
-  if(i>st.cur){h+='<div class="card lock" role="button" onclick="toast(\'앞 단계를 마치면 열려요\')" style="cursor:pointer"><h2 class="st" style="margin:0">'+lbl+(i===4?' <span class="tag gray">시작 전 한도 설정</span>':"")+'</h2><p class="s" style="margin:4px 0 0">앞 단계를 마치면 열려요</p></div>';continue}
-  if(s.card){h+='<div class="card now"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2><p class="b" style="margin:0 0 12px">'+GODESC[i]+'</p><a class="btn" href="#'+s.card+'" onclick="st.mode=\'set\'">'+GOLBL[i]+' →</a>'+(i<4?'<button class="tbtn skip" onclick="already('+i+')">이미 했다면 건너뛰기</button>':"")+"</div>";continue}
-  h+='<div class="card now"><h2 class="st">'+lbl+' <span class="tag">진행 중</span></h2>'+stageBody(i);
-  h+='<button class="tbtn skip" onclick="already('+i+')">이미 했다면 건너뛰기</button></div>';}
+   h+='<li class="step done"><span class="dot" aria-hidden="true">✓</span><div class="sbody">';
+   if(s.items){h+='<div class="card done"><button class="cardhead" onclick="toggleOpen('+i+')" aria-expanded="'+open+'"><span class="st">'+lbl+'</span><span class="more">'+(open?"접기 ▴":"다시 보기 ▾")+'</span></button><p class="s" style="margin:2px 0 0">'+doneSum(i)+"</p>"+(open?'<div style="margin-top:10px">'+stageBody(i)+"</div>":"")+"</div>"}
+   else h+='<div class="card done"><a class="whole" href="#'+REVISIT[i]+'" onclick="st.mode=\''+(i===4?"change":"set")+'\';st.rev41='+(i===4)+'"><span class="cardhead"><span class="st">'+lbl+'</span><span class="more">다시 보기 ›</span></span><p class="s" style="margin:2px 0 0">'+doneSum(i)+"</p></a></div>";
+   h+="</div></li>";continue}
+  if(i>st.cur){h+='<li class="step lock" role="button" onclick="toast(\'앞 단계를 마치면 열려요\')"><span class="dot" aria-hidden="true">'+i+'</span><div class="sbody"><div class="locked"><span class="st">'+lbl+'</span><span class="s">앞 단계를 마치면 열려요'+(i===4?" · 시작 전에 손실 한도를 정해요":"")+"</span></div></div></li>";continue}
+  h+='<li class="step now"><span class="dot" aria-hidden="true">'+i+'</span><div class="sbody"><div class="card now"><div class="nowhead"><span class="st">'+lbl+'</span><span class="tag">지금 할 일</span></div>';
+  if(s.card)h+='<p class="b" style="margin:6px 0 14px">'+GODESC[i]+'</p><a class="btn" href="#'+s.card+'" onclick="st.mode=\'set\'">'+GOLBL[i]+' →</a>';
+  else h+='<div style="margin-top:8px">'+stageBody(i)+"</div>";
+  if(i<4)h+='<button class="tbtn skip" onclick="already('+i+')">이미 했다면 건너뛰기</button>';
+  h+="</div></div></li>"}
+ h+="</ol>";
  if(st.cur>max)h+='<div class="info"><b>'+(max===4?"모든 단계를 마쳤어요.":"지금 할 수 있는 단계를 모두 마쳤어요.")+"</b></div>";
  if(max<4)h+='<div class="info">나머지 단계는 상황이 바뀌면 열어 드릴게요.</div>';
- h+='<p class="s">할 일을 하면 저절로 체크되고, 다 마치면 다음 단계가 열려요. 마친 단계는 눌러서 다시 보거나 고칠 수 있어요. 진행 상황은 이 기기에만 저장돼요.</p><a class="btn sub" href="#2.1" onclick="toast(\'진단을 다시 시작해요\')">상황이 바뀌었어요</a>';
+ h+='<p class="s" style="margin:4px 0 12px">할 일을 하면 저절로 체크돼요. 마친 단계는 눌러서 다시 보거나 고칠 수 있어요. 진행 상황은 이 기기에만 저장돼요.</p><a class="btn sub" href="#2.1" onclick="toast(\'진단을 다시 시작해요\')">상황이 바뀌었어요</a>';
  el.innerHTML=h}
 function toggleOpen(i){st.open[i]=!st.open[i];renderRoads()}
 let flowT;
