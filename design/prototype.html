@@ -178,6 +178,13 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .taxcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tx{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--gray)}.tx.isa{background:var(--main-soft)}
 .txh{font-size:13px;font-weight:700;color:var(--sub)}.tx.isa .txh{color:var(--main)}.txv{font-size:15px;font-weight:700}.txa{font-size:13px;line-height:1.45;color:var(--text)}.tx.isa .txa{color:var(--main);font-weight:700}
 .res34{padding:12px 14px;border-radius:14px;margin:0 0 10px;font-size:14px;line-height:1.55}.res34.yes{background:#E8F5EC;color:#1E5E34}.res34.maybe{background:var(--main-soft);color:var(--main)}.res34.no{background:var(--accent-soft);color:#6B4F00}
+.typecard{position:relative;text-align:center;border-radius:20px;padding:18px 16px 16px;background:linear-gradient(160deg,#EAF1FD 0%,#FFF4D6 100%);box-shadow:0 8px 22px rgba(42,81,153,.12)}
+.tlabel{display:block;font-size:13px;font-weight:700;color:var(--main)}.tmc{display:block;height:104px;width:auto;margin:6px auto 4px}
+.tname{display:block;font-size:26px;font-weight:800;color:var(--main);letter-spacing:-.5px}.tdesc{margin:6px 0 10px;font-size:15px;line-height:1.5}
+.ttags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.ttags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:#fff;color:var(--main)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06);display:flex;flex-direction:column;gap:2px}
+.sl{font-size:13px;color:var(--sub)}.sv{font-size:17px;color:var(--text)}.sv a{font-size:14px;color:var(--main)}
+.prow{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;text-decoration:none;color:var(--text)}.prow+.prow{border-top:1px solid var(--line)}.prow .more{font-size:13px;color:var(--main);font-weight:700;white-space:nowrap}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -482,7 +489,11 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <section class="screen" id="3.5" data-name="로드맵 완료 결과">
 <div class="wrap">
   <div class="topbar"><span>결과</span><span id="road35"></span></div>
-  <h1 class="t" id="title35">모든 단계를 마쳤어요</h1>
+  <div class="typecard" id="type35"></div>
+  <h2 class="st" style="margin:16px 0 8px" id="title35">내 로드맵 결과</h2>
+  <div class="statgrid" id="stat35"></div>
+  <h2 class="st" style="margin:16px 0 8px">내 조건에 맞는 상품 예시</h2>
+  <div class="card" id="pick35"></div>
   <div class="fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">해낸 것</span><span class="fi">접기 ▴</span></button><div class="fold-b"><div class="card" id="done35"></div></div></div>
   <div class="fold"><button class="fold-h" onclick="fold(this)" aria-expanded="true"><span class="st">앞으로 필요한 것</span><span class="fi">접기 ▴</span></button><div class="fold-b"><div class="info" id="next35"></div></div></div>
   <div id="rule35"></div>
@@ -608,13 +619,25 @@ function flowIn(k,v){if(k==="save")st.save=v;else st.flow[k]=v;autoCheck();if(k!
 function flowDone(){clearTimeout(flowT);autoCheck();if(st.cur===0&&STG[0].items.every(it=>st.checked.has(it.k))){advance();renderRoads()}}
 function renderRoads(){document.querySelectorAll(".road").forEach(el=>renderRoad(el,+el.dataset.max));const r=document.querySelector(".screen.on .road");if(r&&st.cur>+r.dataset.max&&!st.shown){st.shown=true;setTimeout(()=>{location.hash="#3.5"},400)}}
 const MAX={"3.0":4,"3.0a":2,"3.0b":3};
-function on35(){const max=MAX[st.road]||4,cur=Math.min(st.cur,max+1);
- $("road35").textContent=sumLine();
- $("title35").textContent=max===4?"모든 단계를 마쳤어요":"지금 할 수 있는 단계를 모두 마쳤어요";
+const PICON={"parking": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M10 16V8h3a2.5 2.5 0 0 1 0 5h-3\"/>", "savings": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M4 10h16M9 3v4M15 3v4M9 14h2M13 14h2\"/>", "isa": "<path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/><path d=\"M9.5 14.5l5-5M9.6 9.6h.01M14.4 14.4h.01\"/>", "stock": "<path d=\"M4 19h16\"/><path d=\"M5 15l4-4 3 3 6-7\"/><path d=\"M15 7h3v3\"/>"};
+const TYPES={guard:["튼튼 지킴이형","원금을 지키면서 차근차근 모으는 게 나에게 맞아요.","coin"],step:["한 걸음씩 시작형","작은 금액이라도 모으는 습관을 만드는 게 먼저예요.","book"],flex:["유연한 저금통형","수입이 달라도 꾸준히, 유연하게 모아 가요.","laptop"],brave:["차근 도전형","안전하게 모은 뒤, 정한 한도 안에서 투자도 경험해 봐요.","coin"],bal:["균형 모으기형","모으기와 알아보기를 균형 있게 해 나가요.","book"]};
+function myType(){const f=A("fear","mid"),m=A("money","5_20"),inc=A("income","stable");return f==="high"?"guard":m==="u5"?"step":inc==="vary"?"flex":(f==="ok"&&inc==="stable")?"brave":"bal"}
+function on35(){const max=MAX[st.road]||4,cur=Math.min(st.cur,max+1),t=TYPES[myType()],sv=num(st.save),pay=num(st.pay||document.getElementById("pay33").value),inc=A("income","stable");
+ $("road35").textContent="";
+ $("type35").innerHTML='<span class="tlabel">나의 재테크 시작 유형</span><img class="tmc" src="'+MC[t[2]]+'" alt=""><b class="tname">'+t[0]+'</b><p class="tdesc">'+t[1]+'</p><div class="ttags">'+[LBL.money[A("money","5_20")],LBL.fear[A("fear","mid")],LBL.income[inc]].map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
+ $("title35").textContent=max===4?"내 로드맵 결과 · 모든 단계 완료":"내 로드맵 결과 · 지금 할 수 있는 단계 완료";
+ const st4=[["매달 모을 금액",sv?man(sv):'<a href="#" onclick="st.open[0]=true;return goRoad()">아직 정하지 않았어요 ›</a>'],["적금에 넣을 돈",cur>2&&pay?"월 "+man(pay):"-"],["해낸 단계",cur+" / "+(max+1)+"단계"]];
+ if(max===4&&cur>4)st4.push(["손실 한도",won(st.limit||recLimit())]);
+ $("stat35").innerHTML=st4.map(x=>'<div class="stat"><span class="sl">'+x[0]+'</span><b class="sv">'+x[1]+"</b></div>").join("");
+ const rows=[];const emer=sv&&pay?Math.max(0,sv-pay):0;
+ rows.push(["parking","파킹통장","비상금 통장"+(emer?" · 매달 "+man(emer)+"씩":"")+" · 조건 없는 금리부터 비교","3.2"]);
+ if(max>=2)rows.push(["savings",inc==="stable"?"정액적금":"자유적금",(pay?"월 "+man(pay)+" · ":"")+"12개월 · "+(inc==="stable"?"매달 같은 금액":"달마다 금액 자유롭게"),"3.3"]);
+ if(max>=3)rows.push(["isa","ISA",A("fear","mid")==="high"?"예금처럼 원금이 지켜지는 상품만 담기":"3년 이상 · 예금부터 담아 보기","3.4"]);
+ if(max===4)rows.push(["stock","소액 주식","손실 한도 "+won(st.limit||recLimit())+" 안에서만","4.1"]);
+ $("pick35").innerHTML=rows.map(r=>'<a class="prow" href="#'+r[3]+'" onclick="st.mode=\''+(r[3]==="4.1"?"change":"set")+'\';st.rev41='+(r[3]==="4.1")+'"><span class="pic'+(["isa","stock"].includes(r[0])?" y":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+PICON[r[0]]+'</svg></span><span class="ptxt"><b>'+r[1]+'</b><span class="pd">'+r[2]+'</span></span><span class="more">고르는 기준 ›</span></a>').join("")+'<p class="s" style="margin:10px 0 0">내 진단과 금액으로 만든 예시예요. 차근차근은 특정 은행이나 상품을 추천하지 않아요. 실제 상품은 은행 앱이나 금융감독원 \'금융상품 한눈에\'에서 비교해요.</p>';
  let d="";for(let i=0;i<=max;i++)d+='<div class="item"><span class="cb'+(i<cur?" on":"")+'">'+(i<cur?"✓":"")+"</span><span>"+i+"단계 · "+STG[i].name+"</span></div>";
- d+='<p class="s" style="margin:8px 0 0">매달 모을 금액: <b>'+(st.save?Number(String(st.save).replace(/[^0-9]/g,"")).toLocaleString("ko-KR")+"원":"로드맵 0단계에서 적은 금액")+"</b>"+(max===4&&cur>4?" · 손실 한도: <b>"+won(st.limit||recLimit())+"</b>":"")+"</p>";
  $("done35").innerHTML=d;
- const nx=["매달 정한 금액을 꾸준히 모아요."];if(max===4)nx.push("값이 내려가면 내가 정한 규칙을 따라요.");nx.push("실제 상품 조건은 금융회사에서 확인해요. 차근차근은 상품을 추천하지 않아요.");
+ const nx=["매달 정한 금액을 꾸준히 모아요."];if(max===4)nx.push("값이 내려가면 내가 정한 규칙을 따라요.");nx.push("실제 상품 조건은 금융회사에서 확인해요.");
  $("next35").innerHTML=nx.map(x=>"· "+x).join("<br>");
  $("rule35").innerHTML=max===4?'<div class="warn"><b>내가 정한 하락 대응 규칙</b><br>'+(st.rule||"정해 둔 손실 한도에 닿으면 더 사지 않아요")+"</div>":""}
 function setCur(n){st.cur=n;st.shown=true;renderRoads()}
