@@ -34,15 +34,14 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
 .ph{display:flex;align-items:center;justify-content:center;background:var(--gray);border-radius:var(--radius);color:var(--sub);font-size:13px;min-height:140px;margin:8px 0 16px}
 .illu{display:block;width:100%;height:auto;margin:8px 0 16px;border-radius:var(--radius)}
 .home{--main:#2A5199;--main-soft:#EEF4FE}
-.feat{list-style:none;margin:4px 0 14px;padding:6px 16px;border:1.5px solid #DCE7FB;border-radius:var(--radius);background:#fff}
-.feat li{display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:700;color:var(--text)}
-.fic{flex:none;width:36px;height:36px;border-radius:50%;background:#E3EDFD;display:inline-flex;align-items:center;justify-content:center}
-.fic.y{background:#FFF1CC}
-.fic svg{width:20px;height:20px;fill:none;stroke:#2A5199;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fic.y svg{stroke:#B7790A}
 .card.pick{padding:0}.card.pick a.whole{padding:14px 16px;border-radius:var(--radius)}.card.pick a.whole:active{background:var(--main-soft)}
 .card.pick .st{display:flex;justify-content:space-between;align-items:center}.go-arrow{color:var(--main);font-size:22px;line-height:1}
 .fit{margin:0;padding:8px 10px;border-radius:8px;background:var(--main-soft);font-size:13px;line-height:1.5;color:var(--text)}.fit b{color:var(--main);margin-right:4px}
+.type{border-radius:var(--radius);padding:16px;margin:12px 0}
+.type .st{margin:8px 0 6px}.type p.b{margin:0 0 4px;color:var(--sub);word-break:keep-all}.type .btn{margin-top:12px}
+.tpill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff}
+.type.t1{background:#EAF1FD}.type.t1 .tpill{background:var(--main)}
+.type.t2{background:#FFF4D6}.type.t2 .tpill{background:#7A5A00}.type.t2 .btn{background:#F2B705;color:#1D1D1F}
 .legal{margin:16px -20px 0;padding:12px 20px 16px;background:var(--gray);text-align:center;font-size:13px;color:var(--sub)}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 24px;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:14px;font-family:inherit;cursor:pointer;color:var(--text)}.chips button.on{border-color:var(--main);background:var(--main);color:#fff;font-weight:700}
@@ -87,17 +86,23 @@ p.b{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--text)}
   <p class="s" style="font-weight:700;color:var(--main);margin:0">막막할 땐, 차근차근</p>
   <h1 class="t" style="margin-bottom:4px">재테크, 어디서부터<br>시작할지 모르겠다면?</h1>
   <p class="st" style="font-size:17px;font-weight:700;color:var(--main);margin:0 0 10px">차근차근, 나에게 맞는 시작을 찾아봐요.</p>
-  <p class="b">어려운 금융 용어부터 나에게 맞는 재테크 방법까지. 지금 나의 상황에 맞춰 시작 순서를 알려드려요.</p>
-  <ul class="feat" aria-label="차근차근으로 할 수 있는 것">
-    <li><span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5Z M13 4h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13Z"/><path d="M7 8h2M7 11h2M16 8h1M16 11h1"/></svg></span>금융 기초 용어를 쉽게 이해하기</li>
-    <li><span class="fic y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/><path d="M8.5 12.5v-2M11 12.5v-4M13.5 12.5v-3"/></svg></span>나의 경제 상황과 재테크 성향 파악하기</li>
-    <li><span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/><path d="M17 4l3 3-3 3"/></svg></span>나에게 맞는 재테크 로드맵 확인하기</li>
-  </ul>
+  <div class="type t1">
+    <span class="tpill">TYPE 01</span>
+    <h2 class="st">나에게 맞는 로드맵 만들기</h2>
+    <p class="b">재테크를 어디서부터 시작해야 할지 모르겠다면?</p>
+    <p class="b">질문 3개에 답하면 여유자금과 수입, 손실에 대한 마음을 바탕으로 시작 순서를 알려드려요.</p>
+    <a class="btn" id="s1_0road" href="#2.1" onclick="return roadStart()">맞춤 로드맵 시작하기 →</a>
+  </div>
+  <div class="type t2">
+    <span class="tpill">TYPE 02</span>
+    <h2 class="st">궁금한 재테크 바로 알아보기</h2>
+    <p class="b">특정 재테크가 궁금하다면?</p>
+    <p class="b">파킹통장, 예금, 적금, ISA, 소액 주식 중 궁금한 것을 바로 골라 볼 수 있어요.</p>
+    <a class="btn" href="#5.0">금융 정보 알아보기 →</a>
+  </div>
   <div class="info">회원가입 없이 바로 시작 · 상품 판매 없음</div>
   <div class="info">기록은 이 기기에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우면 사라져요.</div>
   <div class="grow"></div>
-  <a class="btn" id="s1_0road" href="#2.1" onclick="return roadStart()">나에게 맞는 로드맵 만들기</a>
-  <a class="btn sub" href="#5.0" style="margin-top:10px">궁금한 재테크 바로 알아보기</a>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 <script>
@@ -470,7 +475,7 @@ function save44(){const o=document.querySelector('[data-q=rule] .on');if(!o)retu
  st.rule=o.dataset.v==="own"?$("own44").value.trim():o.textContent;st.cur=5;toast("저장됐어요");return goRoad()}
 function demo44(err){const b=document.querySelector('[data-q=rule] [data-v=own]');pick(b);$("own44").style.display="block";$("own44").value="";$("err44").style.display="none";if(err)save44()}
 function roadFor(){return A("money","5_20")==="u5"?"3.0a":(A("fear","mid")==="high"?"3.0b":"3.0")}
-function on10(){document.getElementById("s1_0road").textContent=hasRecord()?"내 로드맵 이어서 보기":"나에게 맞는 로드맵 만들기"}
+function on10(){document.getElementById("s1_0road").textContent=hasRecord()?"내 로드맵 이어서 보기 →":"맞춤 로드맵 시작하기 →"}
 const GLOSS=["원금","이자","파킹통장","적금","ISA","주식"];
 function on24(){$("gloss24").innerHTML=GLOSS.map((t,i)=>'<button class="opt" style="display:block" onclick="gl('+i+',this)"><span style="display:flex;justify-content:space-between;align-items:center;min-height:28px"><b>'+t+'</b><span class="mk">▾</span></span><span class="gd" style="display:none;font-weight:400"><span style="display:block;margin-top:6px">'+TERMS[t].d+'</span><span class="s" style="display:block;margin-top:4px">'+TERMS[t].e.replace(/<[^>]+>/g,"")+'</span></span></button>').join("")}
 function gl(i,b){const d=b.querySelector(".gd"),open=d.style.display==="none";d.style.display=open?"block":"none";b.querySelector(".mk").textContent=open?"▴":"▾";b.classList.toggle("on",open)}
