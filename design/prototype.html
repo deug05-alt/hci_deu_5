@@ -350,11 +350,10 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <div class="wrap">
   <div class="topbar"><a class="back" href="#2.3">← 이전 질문</a><a class="tbtn" href="#" onclick="return glossDone()">건너뛰기</a></div>
   <h1 class="t">로드맵을 보기 전에<br>알아 두면 좋은 말 6개</h1>
-  <p class="s" style="margin:0 0 14px">궁금한 말을 누르면 쉬운 설명이 펼쳐져요. 이미 알면 건너뛰어도 돼요.</p>
+  <p class="s" style="margin:0 0 14px">쉬운 설명을 한 번 읽어 보세요. 이미 알면 건너뛰어도 돼요.</p>
   <div id="gloss24"></div>
   <div class="grow"></div>
   <a class="btn" href="#" onclick="return glossDone()">내 로드맵 보기</a>
-  <div class="alt"><button onclick="glossAll(true)">모두 펼친 모습</button><button onclick="glossAll(false)">모두 접은 모습</button></div>
   <div class="legal">투자 권유가 아니라 정보·교육을 위한 서비스예요</div>
 </div>
 </section>
@@ -477,9 +476,7 @@ function demo44(err){const b=document.querySelector('[data-q=rule] [data-v=own]'
 function roadFor(){return A("money","5_20")==="u5"?"3.0a":(A("fear","mid")==="high"?"3.0b":"3.0")}
 function on10(){document.getElementById("s1_0road").textContent=hasRecord()?"내 로드맵 이어서 보기 →":"맞춤 로드맵 시작하기 →"}
 const GLOSS=["원금","이자","파킹통장","적금","ISA","주식"];
-function on24(){$("gloss24").innerHTML=GLOSS.map((t,i)=>'<button class="opt" style="display:block" onclick="gl('+i+',this)"><span style="display:flex;justify-content:space-between;align-items:center;min-height:28px"><b>'+t+'</b><span class="mk">▾</span></span><span class="gd" style="display:none;font-weight:400"><span style="display:block;margin-top:6px">'+TERMS[t].d+'</span><span class="s" style="display:block;margin-top:4px">'+TERMS[t].e.replace(/<[^>]+>/g,"")+'</span></span></button>').join("")}
-function gl(i,b){const d=b.querySelector(".gd"),open=d.style.display==="none";d.style.display=open?"block":"none";b.querySelector(".mk").textContent=open?"▴":"▾";b.classList.toggle("on",open)}
-function glossAll(o){document.querySelectorAll("#gloss24 .opt").forEach(b=>{const d=b.querySelector(".gd");if((d.style.display!=="none")!==o)gl(0,b)})}
+function on24(){$("gloss24").innerHTML=GLOSS.map(t=>'<div class="card"><h2 class="st" style="margin:0 0 4px">'+t+'</h2><p class="b" style="margin:0">'+TERMS[t].d+'</p><p class="s" style="margin:6px 0 0">'+TERMS[t].e+'</p></div>').join("")}
 function afterDiag(){if(!st.gloss){location.hash="#2.4";return false}return toRoad()}
 function glossDone(){st.gloss=true;return toRoad()}
 const ON={"2.4":on24,"1.0":on10,"3.0":renderRoads,"3.0a":renderRoads,"3.0b":renderRoads,"3.1":on31,"4.1":on41,"4.2":updateLimitText,"4.3":on43,"4.5":on45,"3.3":on33,"3.5":on35};
