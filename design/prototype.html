@@ -233,6 +233,7 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 #avoid62{background:#FFF0E6;color:#7A3A12}#avoid62 b{color:#C2410C}
 .havecard .hv:nth-of-type(1) .pic{background:#E3EDFD}.hvrec{background:#EAF7F0}.hvrec b{color:#1E7A50}
 .termhint{background:#F3EEFF;color:#5B3FA8}
+.amtin{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:text}.amtin input{width:38px;border:0;outline:0;font:inherit;font-size:16px;font-weight:700;text-align:right;background:transparent}.amtin span{font-size:14px;font-weight:700}.amtin:focus-within{border-color:var(--main)}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -592,6 +593,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="typecard" id="type61"></div>
   <h2 class="st" style="margin:16px 0 8px">나는 이런 사람</h2>
   <ul class="me" id="me61"></ul>
+  <div id="have62"></div>
   <div class="grow"></div>
   <div class="stickbar"><a class="btn" href="#6.2">나에게 맞는 재테크 방향 보기 →</a></div>
 </div>
@@ -604,7 +606,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <p class="s" style="margin:0 0 12px" id="sub62"></p>
   <h2 class="st" style="margin:6px 0 8px">남는 돈, 이렇게 나눠 봐요</h2>
   <div class="card" id="split62"></div>
-  <div id="have62"></div>
   <h2 class="st" style="margin:14px 0 8px">우선 할 일 3가지</h2>
   <ol class="prio" id="prio62"></ol>
   <h2 class="st" style="margin:14px 0 8px">나에게 맞는 방법</h2>
@@ -850,7 +851,7 @@ function on61(){const t=TYPES[myType()],l=leftAmt(),e=A("emer","none"),g=A("goal
  $("bar61").innerHTML=stepBar(2);
  $("type61").innerHTML='<span class="tlabel">나의 재테크 시작 유형</span><img class="tmc" src="'+TM[t[2]]+'" alt="'+t[0]+' 마스코트"><b class="tname">'+t[0]+'</b><p class="tdesc">'+t[1]+'</p><div class="ttags">'+typeTags(h).map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
  const me=[l>0?"한 달에 <b>"+man(l)+"</b>이 남아요":"한 달에 남는 돈이 <b>거의 없어요</b>",{none:"비상금이 <b>아직 없어요</b>",month:"비상금이 <b>한 달 생활비 정도</b> 있어요",more:"비상금이 <b>넉넉한 편</b>이에요"}[e],(g==="etc"?"내 목표: <b>"+(st.a.goalEtc||"직접 정한 목표")+"</b>":{emer:"<b>비상금</b>부터 만들고 싶어요",lump:"<b>목돈</b>을 모으고 싶어요",invest:"<b>투자</b>를 경험해 보고 싶어요"}[g])];
- $("me61").innerHTML=me.map(x=>"<li>"+x+"</li>").join("")}
+ $("me61").innerHTML=me.map(x=>"<li>"+x+"</li>").join("");renderHave62(calcSplit())}
 const SPLIT={guard:{emer:.4,save:.4,inv:0},step:{emer:.4,save:.3,inv:0},flex:{emer:.4,save:.3,inv:0},brave:{emer:.3,save:.3,inv:.1},bal:{emer:.3,save:.4,inv:0}};
 function calcSplit(){const l=leftAmt(),r={...SPLIT[myType()]},e=A("emer","none");
  if(e==="month"){r.emer-=.1;r.save+=.1}else if(e==="more"){r.save+=r.emer-.1;r.emer=.1}
@@ -859,6 +860,7 @@ function calcSplit(){const l=leftAmt(),r={...SPLIT[myType()]},e=A("emer","none")
  if(st.adj&&st.adj.left===l)o={left:l,emer:st.adj.emer,save:st.adj.save,inv:st.adj.inv};
  if(l>0&&o.emer+o.save===0)o.save=Math.min(10000,l);o.free=Math.max(0,l-o.emer-o.save-o.inv);st.save=String(o.emer+o.save);st.pay=String(o.save);st.emerAmt=o.emer;return o}
 function adjSplit(k,d){const o=calcSplit();const v=Math.max(0,o[k]+d*10000);if(d>0&&o.free<10000){toast("생활 여유가 없어서 더 늘릴 수 없어요");return}o[k]=v;st.adj={left:o.left,emer:o.emer,save:o.save,inv:o.inv};on62()}
+function setSplit(k,v){const o=calcSplit();const want=Math.max(0,num(v)*10000),room=o.free+o[k];const nv=Math.min(want,room);o[k]=nv;st.adj={left:o.left,emer:o.emer,save:o.save,inv:o.inv};if(want>room)toast("남는 돈 안에서 "+man(nv)+"까지 넣을 수 있어요");on62()}
 function resetSplit(){st.adj=null;on62();toast("추천 금액으로 되돌렸어요")}
 const REC={guard:["parking","deposit","savings"],step:["parking","savings"],flex:["parking","savings"],brave:["parking","savings","isa","stock"],bal:["parking","savings","isa"]};
 const PNAME={parking:"파킹통장",deposit:"예금",savings:"적금",isa:"ISA",stock:"소액 주식"};
@@ -870,9 +872,8 @@ function picHtml(k){return '<span class="pic'+(["isa","stock"].includes(k)?" y":
 function isHad(k){return PHAVE[k]&&st.a.have.has(PHAVE[k])}
 function on62(){const t=myType(),o=calcSplit(),view=A("view","one"),recs=REC[t];$("bar62").innerHTML=stepBar(3);$("sub62").textContent=TYPES[t][0]+"에게 맞춘 방향이에요.";
  if(o.left>0){const parts=[["emer","비상금 (파킹통장)",o.emer],["save","적금",o.save]].concat(o.inv||myType()==="brave"?[["inv","소액 투자",o.inv]]:[]).concat([["free","생활 여유",o.free]]);
-  $("split62").innerHTML='<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.filter(x=>x[2]>0).map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+(x[0]==="free"?'<b>'+man(x[2])+'</b>':'<span class="stp"><button aria-label="'+x[1]+' 1만 원 줄이기" onclick="adjSplit(\''+x[0]+'\',-1)">−</button><b>'+man(x[2])+'</b><button aria-label="'+x[1]+' 1만 원 늘리기" onclick="adjSplit(\''+x[0]+'\',1)">+</button></span>')+'</li>').join("")+'</ul><p class="s" style="margin:6px 0 0">−/+로 1만 원씩 바꿀 수 있어요. 남는 만큼은 생활 여유가 돼요.'+(st.adj?' <button class="tbtn" onclick="resetSplit()">추천 금액으로</button>':"")+'</p>'}
+  $("split62").innerHTML='<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.filter(x=>x[2]>0).map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+(x[0]==="free"?'<b>'+man(x[2])+'</b>':'<span class="stp"><button aria-label="'+x[1]+' 1만 원 줄이기" onclick="adjSplit(\''+x[0]+'\',-1)">−</button><label class="amtin"><input inputmode="numeric" aria-label="'+x[1]+' 금액(만 원)" value="'+x[2]/10000+'" onfocus="this.select()" onchange="setSplit(\''+x[0]+'\',this.value)" onkeydown="if(event.key===\'Enter\')this.blur()"><span>만 원</span></label><button aria-label="'+x[1]+' 1만 원 늘리기" onclick="adjSplit(\''+x[0]+'\',1)">+</button></span>')+'</li>').join("")+'</ul>'+(st.adj?'<p class="s" style="margin:6px 0 0"><button class="tbtn" onclick="resetSplit()">추천 금액으로 되돌리기</button></p>':"")}
  else $("split62").innerHTML='<p class="b" style="margin:0"><b>지금은 남는 돈이 없어요.</b> 줄일 수 있는 지출을 먼저 살펴보고, 매달 1만 원처럼 아주 작게 시작해 봐요.</p>';
- renderHave62(o);
  const e=A("emer","none"),h=st.a.have,pr=[];
  pr.push(e==="none"?["비상금 한 달 생활비만큼 모으기 (파킹통장)",0]:["비상금 지키기",1]);
  pr.push(h.has("saving")?["하고 있는 예금·적금 꾸준히 이어 가기",1]:["적금으로 매달 "+man(o.save||10000)+"씩 모으기",0]);
@@ -893,7 +894,7 @@ function renderHave62(o){const h=st.a.have,inc=A("income","stable"),t=myType(),e
  const gaps=[];if(A("emer","none")==="none"&&!h.has("parking"))gaps.push("비상금 (파킹통장)");if(!h.has("saving")&&o.save)gaps.push("적금");
  let x='<h2 class="st" style="margin:14px 0 8px">지금 하고 있는 재테크</h2><div class="card havecard">';
  x+=held.map(k=>{const r=R[k];return '<div class="hv">'+picHtml(r.ic)+'<div class="ptxt"><b>'+r.n+(amt(k)?' <span class="hvamt">'+amt(k)+"</span>":"")+'</b><span class="pd">'+r.keep+"</span>"+(r.rec?'<span class="hvrec"><b>나에게 맞는 상품</b> '+r.rec+"</span>":"")+(r.lk?'<a class="tbtn" href="#'+r.lk+'" onclick="st.from=\'info\'">고르는 기준 보기 ›</a>':"")+"</div></div>"}).join("");
- x+='<div class="hvleft"><b>남는 돈 '+man(Math.max(0,o.left))+'은 비어 있는 것부터</b><span>'+(o.left<=0?"지금은 남는 돈이 없어요. 하고 있는 것을 그대로 이어 가는 것만으로 충분해요.":gaps.length?gaps.join(" → ")+" 순서로 채워요. 위 '남는 돈 나눠 쓰기'에 반영했어요.":"이미 기본은 다 갖췄어요. 남는 돈은 지금 하는 적금을 늘리거나 생활 여유로 둬요.")+'</span></div><p class="s" style="margin:8px 0 0">회사 이름 없이 내 조건으로 만든 추천이에요. 차근차근은 특정 상품을 추천하지 않아요.</p></div>';
+ x+='<div class="hvleft"><b>남는 돈 '+man(Math.max(0,o.left))+'은 비어 있는 것부터</b><span>'+(o.left<=0?"지금은 남는 돈이 없어요. 하고 있는 것을 그대로 이어 가는 것만으로 충분해요.":gaps.length?gaps.join(" → ")+" 순서로 채워요. 다음 화면 '남는 돈 나눠 쓰기'에 반영해 둘게요.":"이미 기본은 다 갖췄어요. 남는 돈은 지금 하는 적금을 늘리거나 생활 여유로 둬요.")+'</span></div><p class="s" style="margin:8px 0 0">회사 이름 없이 내 조건으로 만든 추천이에요. 차근차근은 특정 상품을 추천하지 않아요.</p></div>';
  el.innerHTML=x}
 function toRoad(){calcSplit();location.hash="#3.0";return false}
 function goRoad(){location.hash=st.from==="info"?"#5.0":"#3.0";return false}
