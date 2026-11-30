@@ -193,7 +193,7 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .stepbar li span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:24px;padding:0 8px;border-radius:12px;background:var(--gray);color:#5A606A;font-size:13px;font-weight:700}
 .stepbar li.done span{background:var(--main);color:#fff}.stepbar li.now span{background:var(--main-soft);color:var(--main);box-shadow:0 0 0 1.5px var(--main)}.stepbar li.now{color:var(--main);font-weight:700}
 .me{list-style:none;margin:0;padding:12px 16px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06)}.me li{padding:6px 0 6px 22px;position:relative;font-size:15px;line-height:1.5}.me li::before{content:"✓";position:absolute;left:0;color:var(--main);font-weight:700}.me b{color:var(--main)}
-.sbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin-bottom:10px}.sbar i,.dotc{background:#9DBCEB}.sbar i.emer,.dotc.emer{background:var(--main)}.sbar i.save,.dotc.save{background:#78ACF8}.sbar i.inv,.dotc.inv{background:var(--accent)}.sbar i.free,.dotc.free{background:#D3DAE6}
+.sbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin-bottom:10px}.sbar i,.dotc{background:#9DBCEB}.sbar i.emer,.dotc.emer{background:#2E9E6B}.sbar i.save,.dotc.save{background:#4A86E8}.sbar i.inv,.dotc.inv{background:var(--accent)}.sbar i.free,.dotc.free{background:#F29BB2}
 .sleg{list-style:none;margin:0;padding:0}.sleg li{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.sleg b{margin-left:auto}.dotc{width:10px;height:10px;border-radius:3px;flex:none}
 .prio{margin:0;padding:12px 16px 12px 34px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06)}.prio li{padding:5px 0;font-size:15px;line-height:1.5}.prio li.had{color:var(--sub)}.hadtag{font-size:13px;font-weight:700;color:#1E5E34;background:#E8F5EC;border-radius:10px;padding:1px 8px;white-space:nowrap}
 .recone{display:flex;align-items:center;gap:12px}.recone .ptxt b{font-size:18px}
@@ -223,6 +223,16 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .termhint{display:flex;align-items:center;min-height:44px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:#6B4F00;font-size:14px;font-weight:700;text-decoration:none}
 @media (max-width:500px) and (max-height:620px){.hero3{min-height:110px;padding:8px 12px;gap:4px}.hrow2{height:54px}.htx h1.t.hl,.htx .hsub{font-size:13px;line-height:1.35}.home .type{padding:10px 12px}.home .tpts li{font-size:13px}.home .type .btn{min-height:44px;margin-top:6px}}
 .havecard{display:flex;flex-direction:column;gap:12px}.hv{display:flex;gap:12px;align-items:flex-start}.hv .ptxt{gap:4px}.hvamt{font-size:13px;color:var(--main);margin-left:4px}.hvrec{font-size:14px;line-height:1.5;background:var(--main-soft);border-radius:10px;padding:8px 10px}.hvrec b{color:var(--main);margin-right:4px}.hv .tbtn{align-self:flex-start}.hvleft{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:14px;line-height:1.5}.hvleft b{color:#6B4F00}
+/* 2026-11-30 재테크 방향 색 */
+.stp{margin-left:auto;display:inline-flex;align-items:center;gap:4px}.stp b{min-width:58px;text-align:center}.sleg li{min-height:44px}.sleg li b{margin-left:auto}.stp b{margin-left:0}
+.stp button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;color:var(--text);cursor:pointer;font-family:inherit}
+#split62{border-top:4px solid #2E9E6B}
+.prio{list-style:none;padding:12px 16px;counter-reset:pr}.prio li{counter-increment:pr;position:relative;padding:8px 0 8px 38px}.prio li::before{content:counter(pr);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;background:#2E9E6B}
+.prio li:nth-child(2)::before{background:#4A86E8}.prio li:nth-child(3)::before{background:#E0A100}
+#rec62 .card{background:linear-gradient(160deg,#FFF6DA,#FFFFFF 70%);box-shadow:0 0 0 1.5px #F7DC8A,0 6px 18px rgba(25,45,90,.06)}
+#avoid62{background:#FFF0E6;color:#7A3A12}#avoid62 b{color:#C2410C}
+.havecard .hv:nth-of-type(1) .pic{background:#E3EDFD}.hvrec{background:#EAF7F0}.hvrec b{color:#1E7A50}
+.termhint{background:#F3EEFF;color:#5B3FA8}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -824,7 +834,7 @@ function pickQ(b){const g=b.parentElement,k=g.dataset.q;
  const n=b.closest(".screen").querySelector("[data-next]");n.setAttribute("aria-disabled",g.classList.contains("multi")?st.a.have.size===0:false);if(k==="have")showHamt();if(k==="goal"){$("goaletc").style.display=st.a.goal==="etc"?"flex":"none";if(st.a.goal==="etc")$("goal27").focus()}}
 function diagNext(i){const n=document.querySelector(".screen.on [data-next]");if(n.getAttribute("aria-disabled")==="true")return false;
  if(i<9){location.hash="#2."+(i+1);return false}
- st.a.money=moneyBand();st.diagDone=true;location.hash="#6.1";return false}
+ st.a.money=moneyBand();st.diagDone=true;st.adj=null;location.hash="#6.1";return false}
 function glossDone(){st.gloss=true;location.hash="#6.1";return false}
 function hasRecord(){return !!st.diagDone}
 function roadStart(){if(!hasRecord())return true;location.hash="#3.0";return false}
@@ -841,9 +851,15 @@ function on61(){const t=TYPES[myType()],l=leftAmt(),e=A("emer","none"),g=A("goal
  $("type61").innerHTML='<span class="tlabel">나의 재테크 시작 유형</span><img class="tmc" src="'+TM[t[2]]+'" alt="'+t[0]+' 마스코트"><b class="tname">'+t[0]+'</b><p class="tdesc">'+t[1]+'</p><div class="ttags">'+typeTags(h).map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
  const me=[l>0?"한 달에 <b>"+man(l)+"</b>이 남아요":"한 달에 남는 돈이 <b>거의 없어요</b>",{none:"비상금이 <b>아직 없어요</b>",month:"비상금이 <b>한 달 생활비 정도</b> 있어요",more:"비상금이 <b>넉넉한 편</b>이에요"}[e],(g==="etc"?"내 목표: <b>"+(st.a.goalEtc||"직접 정한 목표")+"</b>":{emer:"<b>비상금</b>부터 만들고 싶어요",lump:"<b>목돈</b>을 모으고 싶어요",invest:"<b>투자</b>를 경험해 보고 싶어요"}[g])];
  $("me61").innerHTML=me.map(x=>"<li>"+x+"</li>").join("")}
-const SPLIT={guard:{emer:.3,save:.4,inv:0},step:{emer:.5,save:.3,inv:0},flex:{emer:.4,save:.3,inv:0},brave:{emer:.2,save:.4,inv:.1},bal:{emer:.3,save:.4,inv:0}};
-function calcSplit(){const l=leftAmt(),r={...SPLIT[myType()]};if(A("emer","none")==="more"){r.save+=r.emer-.1;r.emer=.1}else if(st.a.have.has("saving")){const m=r.save/2;r.save-=m;r.emer+=m}if(st.a.have.has("invest")&&r.inv){r.save+=r.inv;r.inv=0}
- const f=x=>Math.floor(l*x/10000)*10000,o={left:l,emer:f(r.emer),save:f(r.save),inv:f(r.inv)};if(l>0&&o.emer+o.save===0)o.save=Math.min(10000,l);o.free=Math.max(0,l-o.emer-o.save-o.inv);st.save=String(o.emer+o.save);st.pay=String(o.save);st.emerAmt=o.emer;return o}
+const SPLIT={guard:{emer:.4,save:.4,inv:0},step:{emer:.4,save:.3,inv:0},flex:{emer:.4,save:.3,inv:0},brave:{emer:.3,save:.3,inv:.1},bal:{emer:.3,save:.4,inv:0}};
+function calcSplit(){const l=leftAmt(),r={...SPLIT[myType()]},e=A("emer","none");
+ if(e==="month"){r.emer-=.1;r.save+=.1}else if(e==="more"){r.save+=r.emer-.1;r.emer=.1}
+ r.emer=Math.min(.5,Math.max(.1,r.emer));r.save=Math.min(.5,Math.max(.1,r.save));
+ const f=x=>Math.floor(l*x/10000)*10000;let o={left:l,emer:f(r.emer),save:f(r.save),inv:f(r.inv)};
+ if(st.adj&&st.adj.left===l)o={left:l,emer:st.adj.emer,save:st.adj.save,inv:st.adj.inv};
+ if(l>0&&o.emer+o.save===0)o.save=Math.min(10000,l);o.free=Math.max(0,l-o.emer-o.save-o.inv);st.save=String(o.emer+o.save);st.pay=String(o.save);st.emerAmt=o.emer;return o}
+function adjSplit(k,d){const o=calcSplit();const v=Math.max(0,o[k]+d*10000);if(d>0&&o.free<10000){toast("생활 여유가 없어서 더 늘릴 수 없어요");return}o[k]=v;st.adj={left:o.left,emer:o.emer,save:o.save,inv:o.inv};on62()}
+function resetSplit(){st.adj=null;on62();toast("추천 금액으로 되돌렸어요")}
 const REC={guard:["parking","deposit","savings"],step:["parking","savings"],flex:["parking","savings"],brave:["parking","savings","isa","stock"],bal:["parking","savings","isa"]};
 const PNAME={parking:"파킹통장",deposit:"예금",savings:"적금",isa:"ISA",stock:"소액 주식"};
 const PLINK={parking:"3.2",deposit:"5.1",savings:"3.3",isa:"3.4",stock:"5.2"};
@@ -853,8 +869,8 @@ const PICO=Object.assign({deposit:'<path d="M3 10l9-5 9 5"/><path d="M5 10v8M9.5
 function picHtml(k){return '<span class="pic'+(["isa","stock"].includes(k)?" y":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+PICO[k]+"</svg></span>"}
 function isHad(k){return PHAVE[k]&&st.a.have.has(PHAVE[k])}
 function on62(){const t=myType(),o=calcSplit(),view=A("view","one"),recs=REC[t];$("bar62").innerHTML=stepBar(3);$("sub62").textContent=TYPES[t][0]+"에게 맞춘 방향이에요.";
- if(o.left>0){const parts=[["emer","비상금 (파킹통장)",o.emer],["save","적금",o.save],["inv","소액 투자",o.inv],["free","생활 여유",o.free]].filter(x=>x[2]>0);
-  $("split62").innerHTML='<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+'<b>'+man(x[2])+'</b></li>').join("")+'</ul><p class="s" style="margin:6px 0 0">금액은 로드맵에서 바꿀 수 있어요.</p>'}
+ if(o.left>0){const parts=[["emer","비상금 (파킹통장)",o.emer],["save","적금",o.save]].concat(o.inv||myType()==="brave"?[["inv","소액 투자",o.inv]]:[]).concat([["free","생활 여유",o.free]]);
+  $("split62").innerHTML='<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.filter(x=>x[2]>0).map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+(x[0]==="free"?'<b>'+man(x[2])+'</b>':'<span class="stp"><button aria-label="'+x[1]+' 1만 원 줄이기" onclick="adjSplit(\''+x[0]+'\',-1)">−</button><b>'+man(x[2])+'</b><button aria-label="'+x[1]+' 1만 원 늘리기" onclick="adjSplit(\''+x[0]+'\',1)">+</button></span>')+'</li>').join("")+'</ul><p class="s" style="margin:6px 0 0">−/+로 1만 원씩 바꿀 수 있어요. 남는 만큼은 생활 여유가 돼요.'+(st.adj?' <button class="tbtn" onclick="resetSplit()">추천 금액으로</button>':"")+'</p>'}
  else $("split62").innerHTML='<p class="b" style="margin:0"><b>지금은 남는 돈이 없어요.</b> 줄일 수 있는 지출을 먼저 살펴보고, 매달 1만 원처럼 아주 작게 시작해 봐요.</p>';
  renderHave62(o);
  const e=A("emer","none"),h=st.a.have,pr=[];
