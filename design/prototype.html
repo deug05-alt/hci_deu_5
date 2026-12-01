@@ -286,6 +286,7 @@ a.r63{text-decoration:none;color:inherit;min-height:48px}a.r63rule{display:flex;
 .prl,.goalbox,.badge{margin-left:0!important}.rstep .prl{margin-top:10px}
 .myrule{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#EAF1FD,#E6F5EC);box-shadow:0 0 0 1.5px #C9DAF8}.myrule img{height:64px;width:auto;flex:none}
 .mrb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mrt{font-size:15px;font-weight:800;color:var(--main)}.mrr{display:flex;justify-content:space-between;gap:8px;font-size:14px}.mrr span{color:var(--sub);white-space:nowrap}.mrr b{text-align:right;word-break:keep-all}
+.sb2{display:flex;gap:8px}.sb2 .dbtn{flex:1;min-width:0}.sb2 .homeb{flex:none;width:auto;display:flex;align-items:center;gap:4px;padding:0 14px;white-space:nowrap}.homeb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -338,7 +339,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="pwarn"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="#FFB14E"/><path d="M12 9v5M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>이자가 적금보다 낮을 수 있어요</span></div>
   <p class="s" style="margin:12px 0 0">숫자는 이해를 돕는 예시예요. 실제 상품은 은행·증권 앱이나 금융감독원 '금융상품 한눈에'에서 비교해요.</p>
   <div class="grow"></div>
-  <div class="stickbar"><a class="btn dbtn" href="#" onclick="return doneProd('parking')">목록으로 돌아가기</a></div>
+  <div class="stickbar sb2"><a class="btn sub homeb" href="#1.0" onclick="st.ret=null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음으로</a><a class="btn dbtn" href="#" onclick="return doneProd('parking')">목록으로 돌아가기</a></div>
 </div>
 </section>
 
@@ -366,7 +367,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 </div>
 </section>
 
-<section class="screen" id="4.2" data-name="4단계 열기 전 필수 안내">
+<section class="screen" id="4.2" data-name="소액 주식 시작 전 필수 안내">
 <div class="wrap">
   <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">시작하기 전에<br>꼭 알아 두세요</h1>
@@ -376,11 +377,11 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="info">투자 결정의 책임은 본인에게 있어요.</div>
   <button class="opt" id="agree42" onclick="this.classList.toggle('on');this.textContent=(this.classList.contains('on')?'☑':'☐')+' 위 내용을 읽고 이해했어요';document.getElementById('go42').setAttribute('aria-disabled',!this.classList.contains('on'))">☐ 위 내용을 읽고 이해했어요</button>
   <div class="grow"></div>
-  <a class="btn" id="go42" aria-disabled="true" href="#4.3">4단계 시작하기</a>
+  <a class="btn" id="go42" aria-disabled="true" href="#4.3">확인했어요, 투자 금액 정하기 →</a>
 </div>
 </section>
 
-<section class="screen" id="4.3" data-name="4단계 투자 금액 입력">
+<section class="screen" id="4.3" data-name="소액 주식 투자 금액 입력">
 <div class="wrap">
   <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">얼마로 시작해 볼까요?</h1>
@@ -394,7 +395,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 </div>
 </section>
 
-<section class="screen" id="4.4" data-name="4단계 하락 대응 규칙">
+<section class="screen" id="4.4" data-name="소액 주식 하락 대응 규칙">
 <div class="wrap">
   <div class="topbar"><a class="back" href="#4.3">← 뒤로</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">값이 내려갔을 때<br>어떻게 할지 미리 정해요</h1>
@@ -442,7 +443,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="pwarn"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="#FFB14E"/><path d="M12 9v5M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>중간에 해지하면 이자 혜택이 줄 수 있어요</span></div>
   <p class="s" style="margin:12px 0 0">숫자는 이해를 돕는 예시예요. 실제 상품은 은행·증권 앱이나 금융감독원 '금융상품 한눈에'에서 비교해요.</p>
   <div class="grow"></div>
-  <div class="stickbar"><a class="btn dbtn" id="go33" href="#" onclick="return doneProd('savings')">목록으로 돌아가기</a></div>
+  <div class="stickbar sb2"><a class="btn sub homeb" href="#1.0" onclick="st.ret=null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음으로</a><a class="btn dbtn" id="go33" href="#" onclick="return doneProd('savings')">목록으로 돌아가기</a></div>
 </div>
 </section>
 
@@ -458,7 +459,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="pwarn"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="#FFB14E"/><path d="M12 9v5M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>담는 상품에 따라 원금이 줄 수 있어요</span></div>
   <p class="s" style="margin:12px 0 0">숫자는 이해를 돕는 예시예요. 실제 상품은 은행·증권 앱이나 금융감독원 '금융상품 한눈에'에서 비교해요.</p>
   <div class="grow"></div>
-  <div class="stickbar"><a class="btn dbtn" id="go34" href="#" onclick="return doneProd('isa')">목록으로 돌아가기</a></div>
+  <div class="stickbar sb2"><a class="btn sub homeb" href="#1.0" onclick="st.ret=null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음으로</a><a class="btn dbtn" id="go34" href="#" onclick="return doneProd('isa')">목록으로 돌아가기</a></div>
 </div>
 </section>
 
@@ -657,7 +658,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="pwarn"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="#FFB14E"/><path d="M12 9v5M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>기간 전에 깨면 약속한 이자를 다 받지 못해요</span></div>
   <p class="s" style="margin:12px 0 0">숫자는 이해를 돕는 예시예요. 실제 상품은 은행·증권 앱이나 금융감독원 '금융상품 한눈에'에서 비교해요.</p>
   <div class="grow"></div>
-  <div class="stickbar"><a class="btn dbtn" href="#" onclick="return doneProd('deposit')">목록으로 돌아가기</a></div>
+  <div class="stickbar sb2"><a class="btn sub homeb" href="#1.0" onclick="st.ret=null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음으로</a><a class="btn dbtn" href="#" onclick="return doneProd('deposit')">목록으로 돌아가기</a></div>
 </div>
 </section>
 <section class="screen" id="5.2" data-name="금융 정보: 소액 주식">
@@ -674,7 +675,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <a class="btn" id="mk52" href="#4.1" onclick="st.mode='set';st.rev41=false" style="margin-top:10px">내 규칙 만들기 →</a>
   <p class="s" style="margin:12px 0 0">숫자는 이해를 돕는 예시예요. 실제 상품은 은행·증권 앱이나 금융감독원 '금융상품 한눈에'에서 비교해요.</p>
   <div class="grow"></div>
-  <div class="stickbar"><a class="btn sub dbtn" href="#" onclick="return doneProd('stock')">목록으로 돌아가기</a></div>
+  <div class="stickbar sb2"><a class="btn sub homeb" href="#1.0" onclick="st.ret=null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음으로</a><a class="btn sub dbtn" href="#" onclick="return doneProd('stock')">목록으로 돌아가기</a></div>
 </div>
 </section>
 <section class="screen" id="6.3" data-name="내 결과">
@@ -945,7 +946,7 @@ const FROM={road:["#3.0","← 로드맵","알아봤어요 ✓"],info:["#5.3","�
 const FR=()=>FROM[st.from]||FROM.info;
 function goRoad(){location.hash=FR()[0];return false}
 function doneProd(k){if(st.from==="road"){const first=!st.seen.has(k);st.seen.add(k);if(first)toast(PNAME[k]+"을(를) 알아봤어요");location.hash="#3.0"}else location.hash=FR()[0];return false}
-function onDetail(){document.querySelectorAll(".screen.on img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]});const sec=document.querySelector(".screen.on"),road=st.from==="road";const b=sec.querySelector(".topbar .back");if(b)b.textContent=FR()[1];sec.querySelectorAll(".dbtn").forEach(x=>x.textContent=FR()[2]);if(sec.id==="3.4"&&!road)$("go34").removeAttribute("aria-disabled");
+function onDetail(){document.querySelectorAll(".screen.on img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]});const sec=document.querySelector(".screen.on"),road=st.from==="road";const b=sec.querySelector(".topbar .back");if(b)b.textContent=FR()[1];sec.querySelectorAll(".dbtn").forEach(x=>x.textContent=FR()[2]);sec.querySelectorAll(".homeb").forEach(x=>x.style.display=road?"none":"");if(sec.id==="3.4"&&!road)$("go34").removeAttribute("aria-disabled");
  if(sec.id==="3.3"){$("sum33").textContent=st.diagDone?TYPES[myType()][0]+" · "+LBL.income[A("income","stable")]:"";$("flex33").style.display=A("income","stable")==="stable"?"none":"block"}
  if(sec.id==="5.2"){$("rule52").innerHTML=st.rule?'<div class="myrule"><img src="'+MC.laptop+'" alt=""><div class="mrb"><span class="mrt">내가 만든 규칙</span><div class="mrr"><span>손실 한도</span><b>'+won(st.limit)+'</b></div>'+(st.invest?'<div class="mrr"><span>투자 금액</span><b>'+won(st.invest)+'</b></div>':"")+'<div class="mrr"><span>내려가면?</span><b>'+ruleTxt()+'</b></div></div></div>':"";$("mk52").textContent=st.rule?"내 규칙 다시 만들기 →":"내 규칙 만들기 →"}}
 function on53(){$("unsure53").textContent=st.resultDone?"잘 모르겠다면, 내 결과 다시 보기 →":hasRecord()?"잘 모르겠다면, 내 로드맵 이어서 보기 →":"잘 모르겠다면, 맞춤 로드맵 시작하기 →"}
