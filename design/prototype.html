@@ -287,6 +287,7 @@ a.r63{text-decoration:none;color:inherit;min-height:48px}a.r63rule{display:flex;
 .myrule{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#EAF1FD,#E6F5EC);box-shadow:0 0 0 1.5px #C9DAF8}.myrule img{height:64px;width:auto;flex:none}
 .mrb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mrt{font-size:15px;font-weight:800;color:var(--main)}.mrr{display:flex;justify-content:space-between;gap:8px;font-size:14px}.mrr span{color:var(--sub);white-space:nowrap}.mrr b{text-align:right;word-break:keep-all}
 .sb2{display:flex;gap:8px}.sb2 .dbtn{flex:1;min-width:0}.sb2 .homeb{flex:none;width:auto;display:flex;align-items:center;gap:4px;padding:0 14px;white-space:nowrap}.homeb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav{display:flex;gap:8px}.bnav .btn{flex:1;min-width:0}.bnav .prevb{flex:none;width:auto;padding:0 18px;white-space:nowrap}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -345,7 +346,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="4.1" data-name="손실 한도 설정">
 <div class="wrap">
-  <div class="topbar"><a class="back" id="back41" href="#" onclick="return limitBack()">← 로드맵</a><span>소액 주식 · 내 규칙 만들기</span></div>
+  <div class="topbar"><a class="back" id="back41" href="#" onclick="return limitBack()">← 로드맵</a><span>내 규칙 만들기 · 1 / 4</span></div>
   <h1 class="t">이만큼까지는<br>잃어도 괜찮다 싶은 금액은요?</h1>
   <p class="s">이 금액(손실 한도) 안에서만 다음 단계를 열어 드려요.</p>
   <div style="font-size:30px;font-weight:700;text-align:center;margin:16px 0 4px" id="limitVal">60,000원</div>
@@ -369,7 +370,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="4.2" data-name="소액 주식 시작 전 필수 안내">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>소액 주식 · 내 규칙 만들기</span></div>
+  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>내 규칙 만들기 · 2 / 4</span></div>
   <h1 class="t">시작하기 전에<br>꼭 알아 두세요</h1>
   <div class="warn"><b>주식은 원금이 줄 수 있어요.</b> 투자한 돈의 일부 또는 전부를 잃을 수도 있어요.</div>
   <div class="info"><b>내 손실 한도는 <span class="limitText">60,000원</span>이에요.</b> 이 금액 안에서만 시작해요.</div>
@@ -377,13 +378,13 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="info">투자 결정의 책임은 본인에게 있어요.</div>
   <button class="opt" id="agree42" onclick="this.classList.toggle('on');this.textContent=(this.classList.contains('on')?'☑':'☐')+' 위 내용을 읽고 이해했어요';document.getElementById('go42').setAttribute('aria-disabled',!this.classList.contains('on'))">☐ 위 내용을 읽고 이해했어요</button>
   <div class="grow"></div>
-  <a class="btn" id="go42" aria-disabled="true" href="#4.3">확인했어요, 투자 금액 정하기 →</a>
+  <div class="bnav"><a class="btn sub prevb" href="#4.1" onclick="st.mode='set';st.rev41=false">← 이전</a><a class="btn" id="go42" aria-disabled="true" href="#4.3">투자 금액 정하기 →</a></div>
 </div>
 </section>
 
 <section class="screen" id="4.3" data-name="소액 주식 투자 금액 입력">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>소액 주식 · 내 규칙 만들기</span></div>
+  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>내 규칙 만들기 · 3 / 4</span></div>
   <h1 class="t">얼마로 시작해 볼까요?</h1>
   <p class="s">내 손실 한도: <b class="limitText">60,000원</b></p>
   <input id="amt43" inputmode="numeric" placeholder="금액을 입력해 주세요" oninput="check43()" style="width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:var(--radius);font-size:22px;font-weight:700;text-align:center;font-family:inherit;margin:8px 0 10px">
@@ -391,13 +392,13 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div id="quick43"></div>
   <div style="text-align:right"><a class="tbtn" href="#4.1" onclick="st.mode='change'">한도 바꾸기</a></div>
   <div class="grow"></div>
-  <a class="btn" id="go43" aria-disabled="true" href="#4.4" onclick="st.invest=+String($('amt43').value).replace(/[^0-9]/g,'')">다음</a>
+  <div class="bnav"><a class="btn sub prevb" href="#4.2">← 이전</a><a class="btn" id="go43" aria-disabled="true" href="#4.4" onclick="st.invest=+String($('amt43').value).replace(/[^0-9]/g,'')">다음</a></div>
 </div>
 </section>
 
 <section class="screen" id="4.4" data-name="소액 주식 하락 대응 규칙">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#4.3">← 뒤로</a><span>소액 주식 · 내 규칙 만들기</span></div>
+  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>내 규칙 만들기 · 4 / 4</span></div>
   <h1 class="t">값이 내려갔을 때<br>어떻게 할지 미리 정해요</h1>
   <p class="s" style="margin:0 0 14px">미리 정해 두면 흔들릴 때 덜 불안해요. 사고팔지는 내가 정해요.</p>
   <div data-q="rule">
@@ -409,7 +410,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div class="warn" id="err44" style="display:none"><b>내 규칙을 적어 주세요.</b> 칸이 비어 있으면 저장할 수 없어요.</div>
   <div class="info">내가 정한 규칙이에요. 차근차근은 사고팔 시점을 알려 주지 않아요.</div>
   <div class="grow"></div>
-  <a class="btn" data-next aria-disabled="true" href="#" onclick="return save44()">내 규칙으로 저장</a>
+  <div class="bnav"><a class="btn sub prevb" href="#4.3">← 이전</a><a class="btn" data-next aria-disabled="true" href="#" onclick="return save44()">내 규칙으로 저장</a></div>
 </div>
 </section>
 
