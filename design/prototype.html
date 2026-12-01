@@ -271,6 +271,11 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .gskip{font-size:14px;font-weight:700;color:var(--sub);text-decoration:none;padding:8px 4px}
 .home .type.two .tbtns{display:flex;gap:8px}.home .type.two .tbtns .btn{width:auto;flex:1 1 0;min-width:0;padding:0 8px;white-space:nowrap}.home .type.two .tbtns .btn.sub{flex:0 0 auto;padding:0 16px;background:#fff}
 .btn.home53{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:48px;background:transparent;color:var(--sub);box-shadow:none;border:1.5px solid var(--line)}.home53 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.guide41{margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #C9DAF8}
+.g41h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--main)}.g41h img{height:40px;width:auto}
+.g41l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:g}.g41l li{counter-increment:g;position:relative;padding:8px 10px 8px 40px;border-radius:12px;background:var(--main-soft);display:flex;flex-direction:column;gap:2px}
+.g41l li::before{content:counter(g);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}.g41l b{font-size:14.5px}.g41l span{font-size:13.5px;color:var(--sub);line-height:1.4}
+.g41a{display:flex;align-items:center;min-height:44px;margin-top:4px;font-size:14px;font-weight:700;color:var(--main);text-decoration:none}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -311,22 +316,6 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 </div>
 </section>
 
-<section class="screen" id="3.1" data-name="용어 사전">
-<div class="wrap" style="position:relative">
-  <h1 class="t">내 시작 로드맵</h1>
-  <div class="card now"><h2 class="st">지금 보고 있던 단계</h2><p class="s">용어를 닫으면 보던 화면으로 돌아가요.</p></div>
-  <div class="grow"></div>
-  <div style="position:absolute;inset:0;background:rgba(0,0,0,.35)"></div>
-  <div class="sheet">
-    <h2 class="st" id="termName">파킹통장</h2>
-    <p class="b" id="termDesc"></p>
-    <div class="info" id="termEx"></div>
-    <div class="warn" id="termWarn"></div>
-    <a class="btn sub" href="#" onclick="return goBack()">닫기</a>
-  </div>
-</div>
-</section>
-
 <section class="screen" id="3.2" data-name="금융 정보: 파킹통장">
 <div class="wrap">
   <div class="topbar"><a class="back" href="#" onclick="return goRoad()">← 로드맵</a><span>금융 정보 · 파킹통장</span></div>
@@ -345,14 +334,23 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="4.1" data-name="손실 한도 설정">
 <div class="wrap">
-  <div class="topbar"><a class="back" id="back41" href="#" onclick="return limitBack()">← 로드맵</a><span>4단계 · 소액 주식 준비하기 · 시작 전</span></div>
+  <div class="topbar"><a class="back" id="back41" href="#" onclick="return limitBack()">← 로드맵</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">이만큼까지는<br>잃어도 괜찮다 싶은 금액은요?</h1>
-  <div class="info">앞에서는 불안한 느낌을 물었어요. 여기서는 실제로 잃어도 괜찮은 금액을 정해요.</div>
-  <p class="s">이 금액(<span class="term" onclick="term('손실 한도')">손실 한도</span>) 안에서만 다음 단계를 열어 드려요.</p>
+  <p class="s">이 금액(손실 한도) 안에서만 다음 단계를 열어 드려요.</p>
   <div style="font-size:30px;font-weight:700;text-align:center;margin:16px 0 4px" id="limitVal">60,000원</div>
   <input type="range" id="limitRange" min="0" max="500000" step="10000" style="width:100%;height:44px;accent-color:var(--main)" oninput="limitInput()">
   <div class="s" style="display:flex;justify-content:space-between"><span>0원</span><span>50만 원</span></div>
   <div class="info" id="limitWhy" style="margin-top:12px"></div>
+  <div class="guide41" id="guide41" style="display:none">
+    <div class="g41h"><img data-mc="laptop" alt="">진단 없이 바로 왔다면, 이렇게 정해 봐요</div>
+    <ol class="g41l">
+      <li><b>쓸 돈은 먼저 빼요</b><span>생활비, 비상금, 적금으로 넣을 돈은 빼고 생각해요</span></li>
+      <li><b>남는 돈 중 작게</b><span>처음에는 3만~5만 원처럼 작은 금액이 좋아요</span></li>
+      <li><b>다 잃어도 괜찮은지</b><span>이 돈이 0원이 돼도 생활이 흔들리지 않으면 돼요</span></li>
+    </ol>
+    <p class="s" style="margin:8px 0 0">지금 보이는 3만 원은 처음 시작하는 사람을 위한 기본값이에요.</p>
+    <a class="tbtn g41a" href="#2.1" onclick="return roadStart()">내 상황에 맞는 금액을 추천받고 싶다면, 맞춤 진단 ›</a>
+  </div>
   <div class="grow"></div>
   <a class="btn" href="#" onclick="return limitNext()">다음</a>
 </div>
@@ -360,10 +358,10 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="4.2" data-name="4단계 열기 전 필수 안내">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>4단계 · 소액 주식 준비하기</span></div>
+  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">시작하기 전에<br>꼭 알아 두세요</h1>
-  <div class="warn"><b><span class="term" onclick="term('주식')">주식</span>은 <span class="term" onclick="term('원금')">원금</span>이 줄 수 있어요.</b> 투자한 돈의 일부 또는 전부를 잃을 수도 있어요.</div>
-  <div class="info"><b>내 <span class="term" onclick="term('손실 한도')">손실 한도</span>는 <span class="limitText">60,000원</span>이에요.</b> 이 금액 안에서만 시작해요.</div>
+  <div class="warn"><b>주식은 원금이 줄 수 있어요.</b> 투자한 돈의 일부 또는 전부를 잃을 수도 있어요.</div>
+  <div class="info"><b>내 손실 한도는 <span class="limitText">60,000원</span>이에요.</b> 이 금액 안에서만 시작해요.</div>
   <div class="info">차근차근은 특정 종목이나 상품을 추천하지 않아요.</div>
   <div class="info">투자 결정의 책임은 본인에게 있어요.</div>
   <button class="opt" id="agree42" onclick="this.classList.toggle('on');this.textContent=(this.classList.contains('on')?'☑':'☐')+' 위 내용을 읽고 이해했어요';document.getElementById('go42').setAttribute('aria-disabled',!this.classList.contains('on'))">☐ 위 내용을 읽고 이해했어요</button>
@@ -374,7 +372,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="4.3" data-name="4단계 투자 금액 입력">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>4단계 · 소액 주식 준비하기</span></div>
+  <div class="topbar"><a class="back" href="#5.2">← 소액 주식</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">얼마로 시작해 볼까요?</h1>
   <p class="s">내 손실 한도: <b class="limitText">60,000원</b></p>
   <input id="amt43" inputmode="numeric" placeholder="금액을 입력해 주세요" oninput="check43()" style="width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:var(--radius);font-size:22px;font-weight:700;text-align:center;font-family:inherit;margin:8px 0 10px">
@@ -388,7 +386,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 
 <section class="screen" id="4.4" data-name="4단계 하락 대응 규칙">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#4.3">← 뒤로</a><span>4단계 · 소액 주식 준비하기</span></div>
+  <div class="topbar"><a class="back" href="#4.3">← 뒤로</a><span>소액 주식 · 내 규칙 만들기</span></div>
   <h1 class="t">값이 내려갔을 때<br>어떻게 할지 미리 정해요</h1>
   <p class="s" style="margin:0 0 14px">미리 정해 두면 흔들릴 때 덜 불안해요. 사고팔지는 내가 정해요.</p>
   <div data-q="rule">
@@ -442,7 +440,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <div class="wrap">
   <div class="topbar"><a class="back" href="#" onclick="return goRoad()">← 로드맵</a><span>금융 정보 · ISA</span></div>
   <div class="phero"><img class="pmc" data-mc="book" alt=""><div class="pbub"><b>ISA, 이렇게 골라요</b><span>혜택과 조건을 먼저 확인해요</span></div></div>
-  <div class="pwhat"><b><span class="term" onclick="term('ISA')">ISA</span>란?</b> 여러 상품을 한 계좌에 담고 세금 혜택을 받아요</div>
+  <div class="pwhat"><b>ISA란?</b> 여러 상품을 한 계좌에 담고 세금 혜택을 받아요</div>
   <div class="ccards"><div class="ccard"><div class="chd"><span class="cnum">1</span>세금 혜택</div><svg class="ill" viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="14" width="50" height="54" rx="8" fill="#EEF1F6"/><text x="31" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#55555C" font-family="system-ui,sans-serif">일반</text><rect x="16" y="38" width="30" height="22" rx="4" fill="#C2410C" opacity=".85"/><text x="31" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">세금</text><rect x="64" y="14" width="50" height="54" rx="8" fill="#E3EDFD"/><text x="89" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#24508F" font-family="system-ui,sans-serif">ISA</text><rect x="74" y="52" width="30" height="8" rx="3" fill="#2E9E6B"/><text x="89" y="46" text-anchor="middle" font-size="10" font-weight="800" fill="#1E6B45" font-family="system-ui,sans-serif">덜 내요</text></svg><p class="cline ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2A5199"/><path d="M7 12l3.5 3.5L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이자에 붙는 세금을 덜 내요</span></p></div><div class="ccard"><div class="chd"><span class="cnum">2</span>가입 조건</div><p class="cline tip" style="margin-top:10px"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4" stroke="#B07D00" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="#FFD36E" stroke="#B07D00" stroke-width="1.6"/></svg><span>두 질문에 답하면 가입할 수 있는지 알려 줘요</span></p><div class="isaq"><div class="isaqi"><b>질문 1. 만 19세 이상이고, 국내에 살고 있나요?</b><p class="s" style="margin:0 0 4px">만 15~19세는 지난해 일해서 번 소득(근로소득)이 있으면 가능해요.</p><div class="chips" data-c="c1"><button data-ok="1" onclick="chip(this)">네</button><button data-ok="0" onclick="chip(this)">아니요</button><button data-ok="?" onclick="chip(this)">잘 모르겠어요</button></div><p class="s cnote" style="display:none;margin:8px 0 0">실제로 가입할 수 있는지는 금융회사에서 확인해요.</p></div><div class="isaqi"><b>질문 2. 최근 3년 안에 이자·배당으로 1년에 2,000만 원 넘게 번 적이 있나요?</b><p class="s" style="margin:0 0 4px">그런 해가 있었다면 세금을 따로 계산해서(금융소득종합과세) ISA에 가입할 수 없어요. 대부분의 사회초년생은 '없어요'예요.</p><div class="chips" data-c="c2"><button data-ok="1" onclick="chip(this)">없어요</button><button data-ok="0" onclick="chip(this)">있어요</button><button data-ok="?" onclick="chip(this)">잘 모르겠어요</button></div><p class="s cnote" style="display:none;margin:8px 0 0">실제로 가입할 수 있는지는 금융회사에서 확인해요.</p></div><div class="res34" id="res34" style="display:none"></div></div><p class="s" style="margin:8px 0 0">한 사람당 하나만 만들 수 있어요. 2026년 11월 기준이에요.</p></div><div class="ccard"><div class="chd"><span class="cnum">3</span>3년 유지</div><svg class="ill" viewBox="0 0 120 80" aria-hidden="true"><rect x="20" y="14" width="80" height="58" rx="10" fill="#fff" stroke="#2A5199" stroke-width="3"/><rect x="20" y="14" width="80" height="16" rx="8" fill="#4A86E8"/><text x="60" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#2A5199" font-family="system-ui,sans-serif">3년</text></svg><p class="cline tip"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4" stroke="#B07D00" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="#FFD36E" stroke="#B07D00" stroke-width="1.6"/></svg><span>3년 이상 둬야 혜택을 받아요</span></p></div></div>
   <div class="sguide"><div class="sgh"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#F2B705"/></svg>나라면 어떻게?</div><div class="sgr pk"><span class="sgq">세금을 아끼고 싶다면</span><span class="sga">→ ISA</span></div><div class="sgr pu"><span class="sgq">원금이 걱정되면</span><span class="sga">→ 예금만 담기</span></div><div class="sgr gr"><span class="sgq">3년 안에 쓸 돈이면</span><span class="sga">→ 예금·적금</span></div></div>
   <h2 class="st" style="margin:16px 0 8px">이렇게 시작해요</h2>
@@ -707,8 +705,6 @@ function toRoad(){const r=roadFor();st.pay="";st.cur=0;st.checked.clear();st.lim
 function resetDetail(){st.flow={in:"",out:""};st.open={};document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".cnote").forEach(n=>n.style.display="none");$("res34").style.display="none";$("go34").setAttribute("aria-disabled","true");const a=$("agree42");a.classList.remove("on");a.textContent="☐ 위 내용을 읽고 이해했어요";$("go42").setAttribute("aria-disabled","true");$("amt43").value="";document.querySelectorAll("[data-q=rule] .opt,[data-q=fear2] .opt").forEach(b=>b.classList.remove("on"));document.querySelectorAll("#\\34 \\.4 [data-next],#\\34 \\.5 [data-next]").forEach(b=>b.setAttribute("aria-disabled","true"))}
 function goRoad(){location.hash="#"+st.road;return false}
 function goBack(){location.hash="#"+(st.prev||st.road);return false}
-const TERM_ITEM={"파킹통장":"s1i0","적금":"s2i0"};
-function term(n){st.term=n;const k=TERM_ITEM[n];if(k&&!st.checked.has(k)){st.checked.add(k);if(k==="s1i0")advance()}location.hash="#3.1"}
 
 /* 로드맵 */
 const STG=[
@@ -789,14 +785,13 @@ const TERMS={
  "원금":{d:"처음에 넣은 돈이에요.",e:"<b>예시</b> 3만 원을 넣었다면 원금은 3만 원이에요",w:"<b>주의</b> 주식은 원금보다 줄어들 수 있어요"},
  "주식":{d:"회사의 작은 몫을 사는 거예요. 값이 오르기도 하고 내리기도 해요.",e:"<b>예시</b> 산 뒤 값이 내려가면 넣은 돈보다 줄어요",w:"<b>주의</b> 차근차근은 특정 종목을 추천하지 않아요"},
  "ISA":{d:"세금 혜택이 있는 계좌예요.",e:"<b>예시</b> 자세한 조건은 3단계 상세에서 확인해요",w:"<b>주의</b> 담는 상품에 따라 원금이 줄 수 있어요"}};
-function on31(){const t=TERMS[st.term];$("termName").textContent=st.term;$("termDesc").textContent=t.d;$("termEx").innerHTML=t.e;$("termWarn").innerHTML=t.w}
 
 /* 4단계 */
-function recLimit(){return floor1(BASE[A("money","5_20")]*FEAR[A("fear","mid")])}
+function recLimit(){if(!st.diagDone)return 30000;return floor1(BASE[A("money","5_20")]*FEAR[A("fear","mid")])}
 function updateLimitText(){if(st.limit==null)st.limit=recLimit();document.querySelectorAll(".limitText").forEach(e=>e.textContent=won(st.limit))}
 function on41(){$("back41").textContent=st.mode==="change"&&!st.rev41?"← 뒤로":"← 로드맵";updateLimitText();const r=$("limitRange");r.value=st.limit;limitInput();
  const m=A("money","5_20"),f=A("fear","mid");
- $("limitWhy").textContent=st.mode==="change"?"지금 한도는 "+won(st.limit)+"이에요. 내리면 바로 적용되고, 올리면 한 번 더 확인해요.":"모을 수 있는 금액("+LBL.money[m]+")과 불안 정도를 기준으로 추천한 값이에요("+BASE[m]/10000+"만 원 × "+FEAR[f]*100+"%). 직접 바꿀 수 있어요."}
+ const dir=!st.diagDone&&st.mode!=="change";$("guide41").style.display=dir?"":"none";$("limitWhy").style.display=dir?"none":"";document.querySelectorAll("#guide41 img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]});$("limitWhy").textContent=st.mode==="change"?"지금 한도는 "+won(st.limit)+"이에요. 내리면 바로 적용되고, 올리면 한 번 더 확인해요.":"모을 수 있는 금액("+LBL.money[m]+")과 불안 정도를 기준으로 추천한 값이에요("+BASE[m]/10000+"만 원 × "+FEAR[f]*100+"%). 직접 바꿀 수 있어요."}
 function limitInput(){$("limitVal").textContent=won($("limitRange").value)}
 function limitNext(){st.rev41=false;const v=+$("limitRange").value;
  if(st.mode==="change"){if(v<st.limit){st.limit=v;toast("한도를 낮췄어요");location.hash="#4.3"}else if(v>st.limit){st.pending=v;location.hash="#4.5"}else location.hash="#4.3"}
@@ -975,7 +970,7 @@ function renderRoad3(){if(!st.diagDone){$("road3").innerHTML='<h1 class="t">나�
  h+="</div>";
  h+='<p class="s" style="margin:14px 0 10px">진행 상황은 이 기기에만 저장돼요.</p>'+(st.goal?'<div class="stickbar"><a class="btn" href="#6.3">내 결과 보기 →</a></div>':"");
  $("road3").innerHTML=h;if(!st.goal)updGoal()}
-const ON={"1.0":on10,"2.1":onQ,"2.2":onQ,"2.3":onQ,"2.4":onQ,"2.5":onQ,"2.6":onQ,"2.7":onQ,"2.8":onQ,"2.9":onQ,"6.1":on61,"6.2":on62,"3.0":renderRoad3,"6.3":on63,"3.1":on31,"3.2":onDetail,"3.3":onDetail,"3.4":onDetail,"5.0":on50,"5.3":on53,"5.1":onDetail,"5.2":onDetail,"4.1":on41b,"4.2":updateLimitText,"4.3":on43,"4.5":on45};
+const ON={"1.0":on10,"2.1":onQ,"2.2":onQ,"2.3":onQ,"2.4":onQ,"2.5":onQ,"2.6":onQ,"2.7":onQ,"2.8":onQ,"2.9":onQ,"6.1":on61,"6.2":on62,"3.0":renderRoad3,"6.3":on63,"3.2":onDetail,"3.3":onDetail,"3.4":onDetail,"5.0":on50,"5.3":on53,"5.1":onDetail,"5.2":onDetail,"4.1":on41b,"4.2":updateLimitText,"4.3":on43,"4.5":on45};
 
 function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S[0];if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");const cur=S.find(s=>s.classList.contains("on"));if(cur&&cur!==t)st.prev=cur.id;if(["3.0","3.0a","3.0b"].includes(t.id))st.road=t.id;S.forEach(s=>s.classList.toggle("on",s===t));L.classList.remove("on");if(ON[t.id])ON[t.id]();window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
