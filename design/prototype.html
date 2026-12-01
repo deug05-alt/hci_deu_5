@@ -283,6 +283,9 @@ a.r63{text-decoration:none;color:inherit;min-height:48px}a.r63rule{display:flex;
 .phone{width:80px;height:118px}.plist b{font-size:10px;overflow:visible;text-align:center}.pamt b{font-size:10px}.pamt span,.pamt em{font-size:9px}.pa{width:22px;height:22px}.pa.hi svg{width:22px;height:22px}
 .prli{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0}.prl{margin-bottom:8px}
 .cdesc{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--text);text-align:center;word-break:keep-all}
+.prl,.goalbox,.badge{margin-left:0!important}.rstep .prl{margin-top:10px}
+.myrule{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#EAF1FD,#E6F5EC);box-shadow:0 0 0 1.5px #C9DAF8}.myrule img{height:64px;width:auto;flex:none}
+.mrb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mrt{font-size:15px;font-weight:800;color:var(--main)}.mrr{display:flex;justify-content:space-between;gap:8px;font-size:14px}.mrr span{color:var(--sub);white-space:nowrap}.mrr b{text-align:right;word-break:keep-all}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -387,7 +390,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <div id="quick43"></div>
   <div style="text-align:right"><a class="tbtn" href="#4.1" onclick="st.mode='change'">한도 바꾸기</a></div>
   <div class="grow"></div>
-  <a class="btn" id="go43" aria-disabled="true" href="#4.4">다음</a>
+  <a class="btn" id="go43" aria-disabled="true" href="#4.4" onclick="st.invest=+String($('amt43').value).replace(/[^0-9]/g,'')">다음</a>
 </div>
 </section>
 
@@ -660,6 +663,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <section class="screen" id="5.2" data-name="금융 정보: 소액 주식">
 <div class="wrap">
   <div class="topbar"><a class="back" href="#" onclick="return goRoad()">← 금융 정보</a><span>금융 정보 · 소액 주식</span></div>
+  <div id="rule52"></div>
   <div class="phero"><img class="pmc" data-mc="book" alt=""><div class="pbub"><b>소액 주식, 이렇게 골라요</b><span>차근차근 방식으로 시작해요</span></div></div>
   <div class="pwhat"><b>소액 주식이란?</b> 회사의 작은 몫을 사는 거예요. 값이 오르내려요</div>
   <div class="ccards"><div class="ccard"><div class="chd"><span class="cnum">1</span>손실 한도</div><svg class="ill" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 4l34 12v20c0 20-15 33-34 40C41 69 26 56 26 36V16z" fill="#E2F4EA" stroke="#2E9E6B" stroke-width="3"/><text x="60" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="#1E6B45" font-family="system-ui,sans-serif">손실 한도</text><path d="M44 37h32" stroke="#2E9E6B" stroke-width="3" stroke-linecap="round"/><text x="60" y="54" text-anchor="middle" font-size="12" font-weight="900" fill="#1E6B45" font-family="system-ui,sans-serif">3만 원</text></svg><p class="cdesc">주식은 값이 내려가 넣은 돈보다 줄 수 있어요. 잃어도 생활이 괜찮은 금액을 먼저 정해요.</p><p class="cline ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2A5199"/><path d="M7 12l3.5 3.5L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>한도를 넘으면 더 사지 않아요</span></p></div><div class="ccard"><div class="chd"><span class="cnum">2</span>나눠 담기</div><svg class="ill" viewBox="0 0 120 80" aria-hidden="true"><path d="M18 36h84l-9 34H27z" fill="#FFF1CC" stroke="#E0A100" stroke-width="3" stroke-linejoin="round"/><path d="M38 36l22-24 22 24" stroke="#E0A100" stroke-width="3" fill="none"/><circle cx="42" cy="50" r="7" fill="#4A86E8"/><circle cx="60" cy="50" r="7" fill="#2E9E6B"/><circle cx="78" cy="50" r="7" fill="#F29BB2"/><text x="60" y="66" text-anchor="middle" font-size="10" font-weight="900" fill="#7A5A00" font-family="system-ui,sans-serif">ETF</text></svg><p class="cdesc">한 회사에만 넣으면 그 회사 값에 따라 크게 흔들려요. 여러 회사를 한 번에 담은 ETF로 나눠요.</p><p class="cline tip"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4" stroke="#B07D00" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="#FFD36E" stroke="#B07D00" stroke-width="1.6"/></svg><span>처음엔 나눠 담긴 상품부터 봐요</span></p></div><div class="ccard"><div class="chd"><span class="cnum">3</span>내 규칙</div><svg class="ill" viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="8" width="60" height="68" rx="8" fill="#fff" stroke="#2A5199" stroke-width="3"/><rect x="47" y="3" width="26" height="10" rx="4" fill="#4A86E8"/><text x="60" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24508F" font-family="system-ui,sans-serif">내 규칙</text><g stroke="#4A86E8" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M40 39l3 3 6-6M55 39h25M40 56l3 3 6-6M55 56h25"/></g></svg><p class="cdesc">값이 떨어질 때 급하게 팔거나 더 사지 않도록, 할 일을 미리 정해 둬요.</p><p class="cline ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2A5199"/><path d="M7 12l3.5 3.5L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>아래에서 내 규칙을 만들어 봐요</span></p></div></div>
@@ -667,8 +671,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <h2 class="st" style="margin:16px 0 8px">이렇게 시작해요</h2>
   <div class="steps3"><div class="stp3"><span class="snum3">1</span><div class="phone"><div class="pscr"><div class="papps"><span class="pa hi"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5" stroke="#fff" stroke-width="2" fill="none"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M4 19h16" stroke="#fff" stroke-width="2"/></svg></span><span class="pa g"></span><span class="pa y"></span><span class="pa p"></span></div></div></div><b>증권 앱 열기</b><p>증권 앱을 열어요</p></div><div class="stp3"><span class="snum3">2</span><div class="phone"><div class="pscr"><div class="plist"><i></i><b>ETF ›</b><i></i><i></i></div></div></div><b>계좌 만들기</b><p>주식 계좌를 만들어요</p></div><div class="stp3"><span class="snum3">3</span><div class="phone"><div class="pscr"><div class="pamt"><span>금액</span><b>30,000원</b><em>사기</em></div></div></div><b>조금 사기</b><p>한도 안에서 사요</p></div></div>
   <div class="pwarn"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="#FFB14E"/><path d="M12 9v5M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>원금이 줄 수 있고, 예금자 보호가 안 돼요</span></div>
-  <div id="rule52"></div>
-  <a class="btn" href="#4.1" onclick="st.mode='set';st.rev41=false" style="margin-top:10px">내 규칙 만들기 →</a>
+  <a class="btn" id="mk52" href="#4.1" onclick="st.mode='set';st.rev41=false" style="margin-top:10px">내 규칙 만들기 →</a>
   <p class="s" style="margin:12px 0 0">숫자는 이해를 돕는 예시예요. 실제 상품은 은행·증권 앱이나 금융감독원 '금융상품 한눈에'에서 비교해요.</p>
   <div class="grow"></div>
   <div class="stickbar"><a class="btn sub dbtn" href="#" onclick="return doneProd('stock')">목록으로 돌아가기</a></div>
@@ -676,7 +679,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 </section>
 <section class="screen" id="6.3" data-name="내 결과">
 <div class="wrap">
-  <div class="topbar"><a class="back" href="#3.0">← 로드맵</a><span></span></div>
+  <div class="topbar"><a class="back" id="back63" href="#3.0">← 로드맵</a><span></span></div>
   <div class="typecard" id="cele63"></div>
   <h2 class="st" style="margin:16px 0 8px">내 돈 계획</h2>
   <div class="card" id="plan63"></div>
@@ -942,7 +945,7 @@ function goRoad(){location.hash=FR()[0];return false}
 function doneProd(k){if(st.from==="road"){const first=!st.seen.has(k);st.seen.add(k);if(first)toast(PNAME[k]+"을(를) 알아봤어요");location.hash="#3.0"}else location.hash=FR()[0];return false}
 function onDetail(){document.querySelectorAll(".screen.on img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]});const sec=document.querySelector(".screen.on"),road=st.from==="road";const b=sec.querySelector(".topbar .back");if(b)b.textContent=FR()[1];sec.querySelectorAll(".dbtn").forEach(x=>x.textContent=FR()[2]);if(sec.id==="3.4"&&!road)$("go34").removeAttribute("aria-disabled");
  if(sec.id==="3.3"){$("sum33").textContent=st.diagDone?TYPES[myType()][0]+" · "+LBL.income[A("income","stable")]:"";$("flex33").style.display=A("income","stable")==="stable"?"none":"block"}
- if(sec.id==="5.2")$("rule52").innerHTML=st.rule?'<div class="info" style="margin:10px 0 0"><b>내가 만든 규칙</b><br>손실 한도 '+won(st.limit)+' · '+st.rule+'</div>':""}
+ if(sec.id==="5.2"){$("rule52").innerHTML=st.rule?'<div class="myrule"><img src="'+MC.laptop+'" alt=""><div class="mrb"><span class="mrt">내가 만든 규칙</span><div class="mrr"><span>손실 한도</span><b>'+won(st.limit)+'</b></div><div class="mrr"><span>내려가면</span><b>'+st.rule+'</b></div>'+(st.invest?'<div class="mrr"><span>투자 금액</span><b>'+won(st.invest)+'</b></div>':"")+'</div></div>':"";$("mk52").textContent=st.rule?"내 규칙 다시 만들기 →":"내 규칙 만들기 →"}}
 function on53(){$("unsure53").textContent=st.resultDone?"잘 모르겠다면, 내 결과 다시 보기 →":hasRecord()?"잘 모르겠다면, 내 로드맵 이어서 보기 →":"잘 모르겠다면, 맞춤 로드맵 시작하기 →"}
 const RETN={"6.1":"← 내 유형","6.2":"← 재테크 방향","3.0":"← 로드맵","2.9":"← 이전 질문"};
 function on50(){const pv=st.prev;if(pv&&!["3.1","3.2","3.3","3.4","5.1","5.2","5.3","4.1","4.2","4.3","4.4","4.5"].includes(pv))st.ret=pv==="1.0"?null:pv;const bk=$("back50");bk.href=st.ret?"#"+st.ret:"#1.0";bk.textContent=st.ret?RETN[st.ret]||"← 돌아가기":"← 처음으로";st.openGloss=false;$("gloss50").innerHTML=GLOSS.map(t=>'<div class="gcard"><span class="pic'+(GICON[t][1]?" y":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+GICON[t][0]+'</svg></span><div><b>'+t+'</b><p>'+TERMS[t].d+'</p><p class="gex">'+TERMS[t].e+'</p></div></div>').join("");document.querySelectorAll(".screen.on img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]})}
@@ -962,7 +965,7 @@ function practice(t,o){return '<ul class="recl prl">'+PRAC[t][1].map(x=>'<li><di
 function setGoal(){const m=num($("gm3").value)*10000,p=+((document.querySelector("#road3 .chips .on")||{}).dataset||{}).p||6;if(!(m>0)){toast("매달 넣을 금액을 적어 주세요");return}st.goal={m:m,p:p};toast("첫 목표를 정했어요!");renderRoad3()}
 function pickP(b){b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");updGoal()}
 function updGoal(){const m=num($("gm3").value)*10000,pb=document.querySelector("#road3 .chips .on"),p=pb?+pb.dataset.p:6;$("gres3").innerHTML=m>0?"매달 "+man(m)+"씩 "+p+"개월이면 <b>"+man(m*p)+"</b>":"금액을 적으면 목표가 계산돼요"}
-function on63(){st.resultDone=true;const t=myType(),T=TYPES[t],o=calcSplit(),h=[...st.a.have].filter(x=>x!=="nothing"),recs=REC[t];
+function on63(){st.resultDone=true;const pv=st.prev;if(pv==="5.3")st.resFrom="5.3";else if(!["3.2","3.3","3.4","5.1","5.2","4.1","4.2","4.3","4.4","4.5"].includes(pv))st.resFrom=null;$("back63").href=st.resFrom?"#5.3":"#3.0";$("back63").textContent=st.resFrom?"← 금융 상품":"← 로드맵";const t=myType(),T=TYPES[t],o=calcSplit(),h=[...st.a.have].filter(x=>x!=="nothing"),recs=REC[t];
  $("cele63").innerHTML='<span class="tlabel">로드맵을 다 마쳤어요!</span><img class="tmc" src="'+MC.sign+'" alt="차근차근과 함께해요!"><b class="tname">'+T[0]+'</b><p class="tdesc">'+T[1]+'</p><div class="ttags">'+typeTags(h).map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
  const parts=[["emer","비상금",o.emer],["save","적금",o.save],["inv","소액 투자",o.inv],["free","생활 여유",o.free]].filter(x=>x[2]>0);
  let p=o.left>0?'<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+"<b>"+man(x[2])+"</b></li>").join("")+"</ul>":'<p class="b" style="margin:0">남는 돈 없이 아주 작게 시작해요.</p>';
