@@ -269,6 +269,8 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .gcards{display:flex;flex-direction:column;gap:8px}.gcard{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(25,45,90,.04),0 6px 18px rgba(25,45,90,.06)}
 .gcard .pic{flex:none}.gcard b{font-size:16px;color:var(--main)}.gcard p{margin:2px 0 0;font-size:14.5px;line-height:1.45}.gcard .gex{color:var(--sub);font-size:13.5px}
 .gskip{font-size:14px;font-weight:700;color:var(--sub);text-decoration:none;padding:8px 4px}
+.home .type.two .tbtns{display:flex;gap:8px}.home .type.two .tbtns .btn{width:auto;flex:1 1 0;min-width:0;padding:0 8px;white-space:nowrap}.home .type.two .tbtns .btn.sub{flex:0 0 auto;padding:0 16px;background:#fff}
+.btn.home53{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:48px;background:transparent;color:var(--sub);box-shadow:none;border:1.5px solid var(--line)}.home53 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -285,7 +287,7 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
     <div class="thead"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/><path d="M17 4l3 3-3 3"/></svg></span><div><span class="tpill">TYPE 01</span><h2 class="st">나에게 맞는 로드맵 만들기</h2></div></div>
     <ul class="tpts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>질문 9개, 2분이면 끝</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>내 상황에 맞는 시작 순서</li></ul>
     </div>
-    <a class="btn" id="s1_0road" href="#2.1" onclick="return roadStart()">맞춤 로드맵 시작하기 →</a>
+    <div class="tbtns"><a class="btn" id="s1_0road" href="#2.1" onclick="return roadStart()">맞춤 로드맵 시작하기 →</a><a class="btn sub" id="s1_0re" href="#2.1" onclick="return restartDiag()" style="display:none">진단 다시 하기</a></div>
   </div>
   <div class="type t2">
     <div class="tleft">
@@ -472,7 +474,8 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
   <a class="pick2" href="#3.3" onclick="st.from='info'"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 14h2M13 14h2"/></svg></span><span class="ptxt"><b>적금</b><span class="pd">매달 조금씩 넣어 목돈 만들기</span><span class="pf">이런 분께 · 모으는 습관을 만들고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
   <a class="pick2" href="#3.4" onclick="st.from='info'"><span class="pic y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 14.5l5-5M9.6 9.6h.01M14.4 14.4h.01"/></svg></span><span class="ptxt"><b>ISA</b><span class="pd">세금 혜택을 받는 계좌</span><span class="pf">이런 분께 · 세금을 아끼며 모으고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
   <a class="pick2" href="#5.2" onclick="st.from='info'"><span class="pic y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M15 7h3v3"/></svg></span><span class="ptxt"><b>소액 주식</b><span class="pd">값이 오르내리는 주식을 적은 돈으로</span><span class="pf">이런 분께 · 투자를 조금씩 경험하고 싶은 분</span></span><span class="go-arrow" aria-hidden="true">›</span></a>
-  <a class="btn sub" href="#2.1" onclick="return roadStart()" style="margin-top:6px">잘 모르겠다면, 맞춤 로드맵 시작하기 →</a>
+  <a class="btn sub" id="unsure53" href="#2.1" onclick="return roadStart()" style="margin-top:6px">잘 모르겠다면, 맞춤 로드맵 시작하기 →</a>
+  <a class="btn ghost home53" href="#1.0" onclick="st.ret=null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음 화면으로</a>
 </div>
 </section>
 <section class="screen" id="2.1" data-name="진단 1 한 달에 들어오는 돈은 얼마예요?">
@@ -866,8 +869,9 @@ function diagNext(i){const n=document.querySelector(".screen.on [data-next]");if
  st.a.money=moneyBand();st.diagDone=true;st.adj=null;location.hash="#6.1";return false}
 function glossDone(){st.gloss=true;location.hash="#6.1";return false}
 function hasRecord(){return !!st.diagDone}
-function roadStart(){if(!hasRecord())return true;location.hash="#3.0";return false}
-function on10(){$("s1_0road").textContent=hasRecord()?"내 로드맵 이어서 보기 →":"맞춤 로드맵 시작하기 →"}
+function roadStart(){if(!hasRecord())return true;location.hash=st.resultDone?"#6.3":"#3.0";return false}
+function on10(){const d=!!st.resultDone;$("s1_0road").textContent=d?"내 결과 보기 →":hasRecord()?"내 로드맵 이어서 보기 →":"맞춤 로드맵 시작하기 →";$("s1_0road").href=d?"#6.3":"#2.1";$("s1_0re").style.display=d?"":"none";document.querySelector(".type.t1").classList.toggle("two",d)}
+function restartDiag(){if(!confirm("지금까지의 진단과 결과가 지워지고, 첫 질문부터 다시 시작해요. 다시 할까요?"))return false;history.replaceState(null,"",location.pathname+location.search+"#2.1");location.reload();return false}
 function onQ(){if(document.querySelector(".screen.on").id==="2.6")setTimeout(showHamt);if(document.querySelector(".screen.on").id==="2.7")setTimeout(()=>$("goaletc").style.display=st.a.goal==="etc"?"flex":"none");const id=document.querySelector(".screen.on").id,n=document.querySelector(".screen.on [data-next]");
  if(id==="2.1"||id==="2.2"){const k=id==="2.1"?"in":"out",inp=$("q_"+k);if(st.flow[k]!==""&&st.flow[k]!=null){inp.value=num(st.flow[k])/10000;numQ(k,inp.value)}}
  else{const g=document.querySelector(".screen.on [data-q]");if(!g)return;const k=g.dataset.q;let ok=false;g.querySelectorAll(".opt").forEach(b=>{const on=k==="have"?st.a.have.has(b.dataset.v):st.a[k]===b.dataset.v;b.classList.toggle("on",on);ok=ok||on});n.setAttribute("aria-disabled",!ok)}}
@@ -935,6 +939,7 @@ function doneProd(k){if(st.from==="road"){const first=!st.seen.has(k);st.seen.ad
 function onDetail(){document.querySelectorAll(".screen.on img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]});const sec=document.querySelector(".screen.on"),road=st.from==="road";const b=sec.querySelector(".topbar .back");if(b)b.textContent=road?"← 로드맵":"← 금융 상품";sec.querySelectorAll(".dbtn").forEach(x=>x.textContent=road?"알아봤어요 ✓":"목록으로 돌아가기");
  if(sec.id==="3.3"){$("sum33").textContent=st.diagDone?TYPES[myType()][0]+" · "+LBL.income[A("income","stable")]:"";$("flex33").style.display=A("income","stable")==="stable"?"none":"block"}
  if(sec.id==="5.2")$("rule52").innerHTML=st.rule?'<div class="info" style="margin:10px 0 0"><b>내가 만든 규칙</b><br>손실 한도 '+won(st.limit)+' · '+st.rule+'</div>':""}
+function on53(){$("unsure53").textContent=st.resultDone?"잘 모르겠다면, 내 결과 다시 보기 →":hasRecord()?"잘 모르겠다면, 내 로드맵 이어서 보기 →":"잘 모르겠다면, 맞춤 로드맵 시작하기 →"}
 const RETN={"6.1":"← 내 유형","6.2":"← 재테크 방향","3.0":"← 로드맵","2.9":"← 이전 질문"};
 function on50(){const pv=st.prev;if(pv&&!["3.1","3.2","3.3","3.4","5.1","5.2","5.3","4.1","4.2","4.3","4.4","4.5"].includes(pv))st.ret=pv==="1.0"?null:pv;const bk=$("back50");bk.href=st.ret?"#"+st.ret:"#1.0";bk.textContent=st.ret?RETN[st.ret]||"← 돌아가기":"← 처음으로";st.openGloss=false;$("gloss50").innerHTML=GLOSS.map(t=>'<div class="gcard"><span class="pic'+(GICON[t][1]?" y":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+GICON[t][0]+'</svg></span><div><b>'+t+'</b><p>'+TERMS[t].d+'</p><p class="gex">'+TERMS[t].e+'</p></div></div>').join("");document.querySelectorAll(".screen.on img[data-mc]").forEach(i=>{if(!i.src)i.src=MC[i.dataset.mc]})}
 function save44(){const o=document.querySelector('[data-q=rule] .on');if(!o)return false;
@@ -945,7 +950,7 @@ function on41b(){on41();$("back41").textContent=st.mode==="change"&&!st.rev41?"�
 function setGoal(){const m=num($("gm3").value)*10000,p=+(document.querySelector("#road3 .chips .on")||{}).dataset?.p||6;if(!(m>0)){toast("매달 넣을 금액을 적어 주세요");return}st.goal={m:m,p:p};toast("첫 목표를 정했어요!");renderRoad3()}
 function pickP(b){b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");updGoal()}
 function updGoal(){const m=num($("gm3").value)*10000,pb=document.querySelector("#road3 .chips .on"),p=pb?+pb.dataset.p:6;$("gres3").innerHTML=m>0?"매달 "+man(m)+"씩 "+p+"개월이면 <b>"+man(m*p)+"</b>":"금액을 적으면 목표가 계산돼요"}
-function on63(){const t=myType(),T=TYPES[t],o=calcSplit(),h=[...st.a.have].filter(x=>x!=="nothing"),recs=REC[t];
+function on63(){st.resultDone=true;const t=myType(),T=TYPES[t],o=calcSplit(),h=[...st.a.have].filter(x=>x!=="nothing"),recs=REC[t];
  $("cele63").innerHTML='<span class="tlabel">로드맵을 다 마쳤어요!</span><img class="tmc" src="'+MC.sign+'" alt="차근차근과 함께해요!"><b class="tname">'+T[0]+'</b><p class="tdesc">'+T[1]+'</p><div class="ttags">'+typeTags(h).map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
  const parts=[["emer","비상금",o.emer],["save","적금",o.save],["inv","소액 투자",o.inv],["free","생활 여유",o.free]].filter(x=>x[2]>0);
  let p=o.left>0?'<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+"<b>"+man(x[2])+"</b></li>").join("")+"</ul>":'<p class="b" style="margin:0">남는 돈 없이 아주 작게 시작해요.</p>';
@@ -970,7 +975,7 @@ function renderRoad3(){if(!st.diagDone){$("road3").innerHTML='<h1 class="t">나�
  h+="</div>";
  h+='<p class="s" style="margin:14px 0 10px">진행 상황은 이 기기에만 저장돼요.</p>'+(st.goal?'<div class="stickbar"><a class="btn" href="#6.3">내 결과 보기 →</a></div>':"");
  $("road3").innerHTML=h;if(!st.goal)updGoal()}
-const ON={"1.0":on10,"2.1":onQ,"2.2":onQ,"2.3":onQ,"2.4":onQ,"2.5":onQ,"2.6":onQ,"2.7":onQ,"2.8":onQ,"2.9":onQ,"6.1":on61,"6.2":on62,"3.0":renderRoad3,"6.3":on63,"3.1":on31,"3.2":onDetail,"3.3":onDetail,"3.4":onDetail,"5.0":on50,"5.1":onDetail,"5.2":onDetail,"4.1":on41b,"4.2":updateLimitText,"4.3":on43,"4.5":on45};
+const ON={"1.0":on10,"2.1":onQ,"2.2":onQ,"2.3":onQ,"2.4":onQ,"2.5":onQ,"2.6":onQ,"2.7":onQ,"2.8":onQ,"2.9":onQ,"6.1":on61,"6.2":on62,"3.0":renderRoad3,"6.3":on63,"3.1":on31,"3.2":onDetail,"3.3":onDetail,"3.4":onDetail,"5.0":on50,"5.3":on53,"5.1":onDetail,"5.2":onDetail,"4.1":on41b,"4.2":updateLimitText,"4.3":on43,"4.5":on45};
 
 function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S[0];if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");const cur=S.find(s=>s.classList.contains("on"));if(cur&&cur!==t)st.prev=cur.id;if(["3.0","3.0a","3.0b"].includes(t.id))st.road=t.id;S.forEach(s=>s.classList.toggle("on",s===t));L.classList.remove("on");if(ON[t.id])ON[t.id]();window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
