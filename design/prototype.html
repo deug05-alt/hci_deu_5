@@ -300,7 +300,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
 <div class="wrap">
   <div class="topbar"><a class="back" href="#" onclick="return goRoad()">← 로드맵</a><span>금융 정보 · 파킹통장</span></div>
   <h1 class="t">파킹통장 알아보기</h1>
-  <div class="card"><h2 class="st" style="margin:0 0 4px"><span class="term" onclick="term('파킹통장')">파킹통장</span>이란?</h2><p class="b" style="margin:0">주차장에 차를 잠깐 세워 두듯, 돈을 잠깐 넣어 두어도 이자를 주는 통장이에요. 언제든 꺼낼 수 있어요.</p><p class="s" style="margin:6px 0 0"><b>주의</b> 이자가 적금보다 낮을 수 있어요.</p></div>
+  <div class="card"><h2 class="st" style="margin:0 0 4px">파킹통장이란?</h2><p class="b" style="margin:0">주차장에 차를 잠깐 세워 두듯, 돈을 잠깐 넣어 두어도 이자를 주는 통장이에요. 언제든 꺼낼 수 있어요.</p><p class="s" style="margin:6px 0 0"><b>주의</b> 이자가 적금보다 낮을 수 있어요.</p></div>
   <div class="card">
     <h2 class="st" style="margin:0 0 8px">이렇게 골라요</h2>
     <ol class="crit"><li><b>금리</b> 1년에 몇 %의 이자를 주는지 봐요.</li><li><b>우대 조건</b> 높은 금리를 받으려면 채워야 하는 조건(예: 월급 받는 통장으로 쓰기)이 있는지 봐요.</li><li><b>예금자 보호</b> 은행이 어려워져도 1억 원까지 돌려받을 수 있는 통장인지 봐요.</li></ol>
@@ -312,7 +312,7 @@ function roadStart(){if(!hasRecord())return true;location.hash="#"+roadFor();ret
     <p class="s" style="margin:6px 0 0">실제 상품은 쓰고 있는 은행 앱이나 금융감독원 '금융상품 한눈에'에서 비교할 수 있어요. 차근차근은 특정 은행이나 상품을 추천하지 않아요.</p>
   </div>
   <h2 class="st" style="margin:6px 0 8px">비상금 소액 옮겨 보기</h2>
-  <div class="info"><b>은행 앱에서 이렇게 해 보세요</b><br>① 쓰고 있는 은행 앱을 열어요<br>② 이자를 주는 입출금 통장(<span class="term" onclick="term('파킹통장')">파킹통장</span>)을 골라요<br>③ 부담 없는 금액을 옮겨 보세요</div>
+  <div class="info"><b>은행 앱에서 이렇게 해 보세요</b><br>① 쓰고 있는 은행 앱을 열어요<br>② 이자를 주는 입출금 통장(파킹통장)을 골라요<br>③ 부담 없는 금액을 옮겨 보세요</div>
   <div class="ph">화면 순서 그림 자리</div>
   <div class="warn"><b>소액이라 부담 없어요.</b> 언제든 다시 꺼낼 수 있어요.</div>
   <div class="grow"></div>
@@ -913,8 +913,8 @@ function doneProd(k){if(st.from==="road"){const first=!st.seen.has(k);st.seen.ad
 function onDetail(){const sec=document.querySelector(".screen.on"),road=st.from==="road";const b=sec.querySelector(".topbar .back");if(b)b.textContent=road?"← 로드맵":"← 금융 정보";sec.querySelectorAll(".dbtn").forEach(x=>x.textContent=road?"알아봤어요 ✓":"목록으로 돌아가기");
  if(sec.id==="3.3"){$("sum33").textContent=st.diagDone?TYPES[myType()][0]+" · "+LBL.income[A("income","stable")]:"";$("flex33").style.display=A("income","stable")==="stable"?"none":"block"}
  if(sec.id==="5.2")$("rule52").innerHTML=st.rule?'<div class="info" style="margin:10px 0 0"><b>내가 만든 규칙</b><br>손실 한도 '+won(st.limit)+' · '+st.rule+'</div>':""}
-const RETN={"6.1":"← 내 유형","6.2":"← 재테크 방향","3.0":"← 로드맵"};
-function on50(){const bk=$("back50");bk.href=st.ret?"#"+st.ret:"#1.0";bk.textContent=st.ret?RETN[st.ret]||"← 돌아가기":"← 처음으로";setTimeout(()=>{if(st.openGloss){st.openGloss=false;const b=$("glossbox");if(b.classList.contains("closed"))fold(b.querySelector(".fold-h"));b.scrollIntoView({block:"start"})}});$("gloss50").innerHTML=GLOSS.map(t=>'<div class="card fold closed"><button class="fold-h" onclick="fold(this)" aria-expanded="false"><span class="gterm">'+'<span class="pic'+(GICON[t][1]?" y":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+GICON[t][0]+'</svg></span><span class="st">'+t+'</span></span><span class="fi">펼치기 ▾</span></button><div class="fold-b"><p class="b" style="margin:0">'+TERMS[t].d+'</p><p class="s" style="margin:6px 0 0">'+TERMS[t].e+"</p></div></div>").join("")}
+const RETN={"6.1":"← 내 유형","6.2":"← 재테크 방향","3.0":"← 로드맵","2.9":"← 이전 질문"};
+function on50(){const pv=st.prev;if(pv&&!["3.1","3.2","3.3","3.4","5.1","5.2","4.1","4.2","4.3","4.4","4.5"].includes(pv))st.ret=pv==="1.0"?null:pv;const bk=$("back50");bk.href=st.ret?"#"+st.ret:"#1.0";bk.textContent=st.ret?RETN[st.ret]||"← 돌아가기":"← 처음으로";setTimeout(()=>{if(st.openGloss){st.openGloss=false;const b=$("glossbox");if(b.classList.contains("closed"))fold(b.querySelector(".fold-h"));b.scrollIntoView({block:"start"})}});$("gloss50").innerHTML=GLOSS.map(t=>'<div class="card fold closed"><button class="fold-h" onclick="fold(this)" aria-expanded="false"><span class="gterm">'+'<span class="pic'+(GICON[t][1]?" y":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+GICON[t][0]+'</svg></span><span class="st">'+t+'</span></span><span class="fi">펼치기 ▾</span></button><div class="fold-b"><p class="b" style="margin:0">'+TERMS[t].d+'</p><p class="s" style="margin:6px 0 0">'+TERMS[t].e+"</p></div></div>").join("")}
 function save44(){const o=document.querySelector('[data-q=rule] .on');if(!o)return false;
  if(o.dataset.v==="own"&&!$("own44").value.trim()){$("err44").style.display="block";toast("내 규칙을 적어 주세요");$("own44").focus();return false}
  st.rule=o.dataset.v==="own"?$("own44").value.trim():o.textContent;st.seen.add("stock");toast("내 규칙을 만들었어요");location.hash="#5.2";return false}
@@ -925,8 +925,8 @@ function pickP(b){b.parentElement.querySelectorAll("button").forEach(x=>x.classL
 function updGoal(){const m=num($("gm3").value)*10000,pb=document.querySelector("#road3 .chips .on"),p=pb?+pb.dataset.p:6;$("gres3").innerHTML=m>0?"매달 "+man(m)+"씩 "+p+"개월이면 <b>"+man(m*p)+"</b>":"금액을 적으면 목표가 계산돼요"}
 function renderRoad3(){if(!st.diagDone){$("road3").innerHTML='<h1 class="t">나의 실천 로드맵</h1><p class="b">진단을 먼저 하면 나에게 맞는 로드맵을 만들어 드려요.</p><a class="btn" href="#2.1">진단 시작하기</a>';return}
  const t=myType(),o=calcSplit(),recs=REC[t],done2=recs.every(k=>st.seen.has(k)||isHad(k)),cur=!done2?2:!st.goal?3:4;
- let h=stepBar(4)+'<h1 class="t">나의 실천 로드맵</h1><p class="s" style="margin:0 0 12px">'+TYPES[t][0]+' · 하나씩 차근차근 해 봐요</p>';
- h+='<div class="rstep done"><div class="rhead"><span class="rnum">✓</span><span class="rt"><span class="snum">첫 번째</span>내 상황 확인하기</span><a class="more" href="#6.2">방향 다시 보기 ›</a></div><p class="s" style="margin:6px 0 0 38px">'+(o.left>0?"남는 돈 "+man(o.left)+" · 비상금 "+man(o.emer)+" · 적금 "+man(o.save)+(o.inv?" · 투자 "+man(o.inv):""):"남는 돈이 없어요 · 아주 작게 시작해요")+"</p></div>";
+ let h='<div class="topbar"><a class="back" href="#6.2">← 재테크 방향</a><span></span></div>'+stepBar(4)+'<h1 class="t">나의 실천 로드맵</h1><p class="s" style="margin:0 0 12px">'+TYPES[t][0]+' · 하나씩 차근차근 해 봐요</p>';
+ h+='<div class="rstep done"><div class="rhead"><span class="rnum">✓</span><span class="rt"><span class="snum">첫 번째</span>내 상황 확인하기</span></div><p class="s" style="margin:6px 0 0 38px">'+(o.left>0?"남는 돈 "+man(o.left)+" · 비상금 "+man(o.emer)+" · 적금 "+man(o.save)+(o.inv?" · 투자 "+man(o.inv):""):"남는 돈이 없어요 · 아주 작게 시작해요")+"</p></div>";
  const m=MASC[cur===2?1:2];
  h+='<div class="rstep '+(cur===2?"now":"done")+'"><div class="rhead"><span class="rnum">'+(done2?"✓":"2")+'</span><span class="rt"><span class="snum">두 번째'+(cur===2?' <span class="nowtag">지금 할 일</span>':"")+'</span>나에게 맞는 방법 알아보기</span></div>';
  if(cur===2)h+='<div class="nowtop" style="margin:10px 0 4px 38px"><img class="nowmc" src="'+MC.book+'" alt="" style="height:52px"><span class="bubble">추천 상품을 하나씩 알아봐요!</span></div>';
