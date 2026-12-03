@@ -1,0 +1,213 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서비스 플로우</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#fafaf8;color:#222}h1{font-size:22px}h2{font-size:17px;margin:32px 0 6px}.box{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;overflow-x:auto}.lg{font-size:13px;color:#555}.lg span{display:inline-block;margin-right:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script></head><body>
+<h1>차근차근 서비스 플로우</h1>
+<p class="lg"><span><i style="background:#e8f1ff;border:1px solid #4a7fd6"></i>와이어프레임 있음</span><span><i style="background:#fff4e0;border:1px dashed #d68a1a"></i>와이어프레임 없음</span><span><i style="background:#ffecec;border:1px dashed #c44"></i>새 화면</span></p>
+<h2>전체 서비스 플로우</h2>
+<p class="lg">굵은 화살표는 핵심 플로우(기본 흐름)예요. 점선은 갈림길이나 돌아오는 길이에요. 한도 바꾸기는 투자 금액 입력(4.3)에서 한도 설정(4.1)으로 가서, 내리면 바로 적용되고 올리면 재진단(4.5)을 거쳐요.</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  subgraph G1["1 시작"]
+    S1_0["시작 화면 1.0"]
+  end
+  subgraph G2["2 진단"]
+    S2_1["진단 1 여유자금 2.1"]
+    S2_2["진단 2 손실 불안 2.2"]
+    S2_3["진단 3 수입 안정성 2.3"]
+  end
+  subgraph G3["3 로드맵"]
+    S3_0["로드맵 3.0"]
+    S3_0A["로드맵 여유자금 적음 3.0a"]
+    S3_0B["로드맵 불안 큼 3.0b"]
+    S3_1["용어 사전 3.1"]
+    S3_2["1단계 상세 3.2"]
+    S3_3["2단계 상세 3.3"]
+    N3_4["3단계 상세 3.4"]
+  end
+  subgraph G4["4 4단계"]
+    S4_1["손실 한도 설정 4.1"]
+    S4_2["필수 안내 4.2"]
+    S4_3["투자 금액 입력 4.3"]
+    S4_4["하락 대응 규칙 4.4"]
+    S4_5["한도 올리기 재진단 4.5"]
+  end
+  S1_0 ==>|"시작하기"| S2_1
+  S1_0 -.->|"기록이 있으면 이어서 하기"| S3_0
+  S2_1 ==> S2_2
+  S2_2 ==> S2_3
+  S2_2 -.->|"이전 질문"| S2_1
+  S2_3 -.->|"이전 질문"| S2_2
+  S2_3 ==> N2_4["기초 용어 미리 보기 2.4 새 화면"]
+  N2_4 ==> S3_0
+  N2_4 -->|"여유자금 5만 원 미만"| S3_0A
+  N2_4 -->|"손실 불안 큼"| S3_0B
+  N2_4 -.->|"이전 질문"| S2_3
+  S3_0 -.-> S3_1
+  S3_0A -.-> S3_1
+  S3_0B -.-> S3_1
+  S3_1 -.->|"닫기"| S3_0
+  S3_0 ==>|"비상금 소액 옮겨 보기"| S3_2
+  S3_0A -.-> S3_2
+  S3_0B -.-> S3_2
+  S3_2 ==>|"다 했어요"| S3_0
+  S3_0 -.->|"상황이 바뀌었어요"| S2_1
+  S3_0 --> S3_3
+  S3_3 --> S3_0
+  S3_0B --> S3_3
+  S3_0A --> S3_3
+  S3_3 --> S3_0B
+  S3_0 --> N3_4
+  S3_0B --> N3_4
+  N3_4 --> S3_0
+  S3_0A -.->|"상황이 바뀌었어요"| S2_1
+  S3_0B -.->|"상황이 바뀌었어요"| S2_1
+  S3_0 ==>|"4단계 카드"| S4_1
+  S4_1 ==> S4_2
+  S4_1 -.-> S3_1
+  S4_2 -.-> S3_1
+  S4_2 ==> S4_3
+  S4_3 ==> S4_4
+  S4_3 -.->|"한도 초과는 머무름"| S4_3
+  S4_3 -.->|"한도 바꾸기"| S4_1
+  S4_1 -.->|"내리면 바로 적용"| S4_3
+  S4_1 -.->|"올리면 재진단"| S4_5
+  S4_5 -.->|"확인하고 한도 바꾸기"| S4_3
+  S4_4 ==>|"저장"| N3_5["로드맵 완료 결과 3.5 새 화면"]
+  N3_5 ==>|"내 로드맵 보기"| S3_0
+  S3_0A -->|"0~2단계 모두 마침"| N3_5
+  S3_0B -->|"0~3단계 모두 마침"| N3_5
+  S4_1 -.->|"뒤로 가기"| S3_0
+  S4_2 -.->|"뒤로 가기"| S3_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S1_0,S2_1,S2_2,S2_3,S3_0,S3_0A,S3_0B,S3_1,S3_2,S3_3,S4_1,S4_2,S4_3,S4_4,S4_5,N3_4 has
+  class N3_5 new
+  class N2_4 new
+</pre></div>
+<h2>플로우 1: 기본 흐름 진단 → 로드맵 → 4단계 (핵심)</h2>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S1_0["시작 화면 1.0"] -->|"시작하기"| S2_1["진단 1 여유자금 2.1"]
+  S1_0 -.->|"기록이 있으면 이어서 하기"| S3_0
+  S2_1 -->|"다음"| S2_2["진단 2 손실 불안 2.2"]
+  S2_2 -->|"다음"| S2_3["진단 3 수입 안정성 2.3"]
+  S2_2 -.->|"이전 질문"| S2_1
+  S2_3 -->|"다음"| N2_4["기초 용어 미리 보기 2.4 새 화면"]
+  N2_4 -->|"내 로드맵 보기 또는 건너뛰기"| S3_0["맞춤 로드맵 3.0"]
+  S2_3 -.->|"이전 질문"| S2_2
+  S3_0 -.->|"밑줄 친 용어 누름"| S3_1["용어 사전 3.1"]
+  S3_1 -.->|"닫기"| S3_0
+  S3_0 -->|"항목 체크 단계를 마치면 다음 단계 열림"| S3_0
+  S3_0 -.->|"이미 했어요 단계 전체 체크"| S3_0
+  S3_0 -->|"1단계 비상금 소액 옮겨 보기 항목 누름"| S3_2["1단계 상세와 행동 지원 3.2"]
+  S3_2 -->|"다 했어요"| S3_0
+  S3_0 -.->|"상황이 바뀌었어요"| S2_1
+  S3_0 -->|"3단계까지 마치고 4단계 카드 누름"| S4_1["손실 한도 설정 4.1"]
+  S4_1 -->|"다음"| S4_2["4단계 열기 전 필수 안내 4.2"]
+  S4_1 -.->|"밑줄 용어 누름"| S3_1
+  S4_2 -.->|"밑줄 용어 누름"| S3_1
+  S4_1 -.->|"뒤로 가기"| S3_0
+  S4_2 -.->|"뒤로 가기"| S3_0
+  S4_2 -->|"확인 체크 후 4단계 시작하기"| S4_3["4단계 투자 금액 입력 4.3"]
+  S4_3 -.->|"한도 초과 입력은 막고 이유 안내"| S4_3
+  S4_3 -.->|"한도 바꾸기"| S4_1
+  S4_1 -.->|"내리면 바로 적용"| S4_3
+  S4_1 -.->|"올리면 재진단"| S4_5["한도 올리기 재진단 4.5"]
+  S4_5 -.->|"확인하고 한도 바꾸기"| S4_3
+  S4_3 -->|"금액 정함"| S4_4["4단계 하락 대응 규칙 4.4"]
+  S4_4 -->|"내 규칙으로 저장"| N3_5["로드맵 완료 결과 3.5 새 화면"]
+  N3_5 -->|"내 로드맵 보기"| S3_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S1_0,S2_1,S2_2,S2_3,S3_0,S3_1,S3_2,S4_1,S4_2,S4_3,S4_4,S4_5 has
+  class N3_5 new
+  class N2_4 new
+</pre></div>
+<h2>플로우 2: 여유자금이 적은 경우 시나리오 A</h2>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S1_0["시작 화면 1.0"] -->|"시작하기"| S2_1["진단 1 여유자금 2.1"]
+  S1_0 -.->|"기록이 있으면 이어서 하기"| S3_0A
+  S2_1 -->|"5만 원 미만을 고르고 다음"| S2_2["진단 2 손실 불안 2.2"]
+  S2_2 -->|"다음"| S2_3["진단 3 수입 안정성 2.3"]
+  S2_2 -.->|"이전 질문"| S2_1
+  S2_3 -->|"다음"| N2_4["기초 용어 미리 보기 2.4 새 화면"]
+  N2_4 -->|"내 로드맵 보기 또는 건너뛰기"| S3_0A["로드맵 여유자금 5만 원 미만 3.0a"]
+  S2_3 -.->|"이전 질문"| S2_2
+  S3_0A -.->|"밑줄 친 용어 누름"| S3_1["용어 사전 3.1"]
+  S3_1 -.->|"닫기"| S3_0A
+  S3_0A -->|"0·1단계 항목 체크로 2단계 열림"| S3_0A
+  S3_0A -.->|"상황이 바뀌었어요"| S2_1
+  S3_0A -->|"0~2단계 모두 마침"| N3_5["로드맵 완료 결과 3.5 새 화면"]
+  N3_5 -->|"내 로드맵 보기"| S3_0A
+  S3_0A -->|"열린 2단계 카드 누름"| S3_3["2단계 상세 3.3"]
+  S3_3 -->|"적금 알아보고 납입 금액 정해 체크"| S3_0A
+  S3_0A -.->|"1단계 비상금 소액 옮겨 보기 항목 누름"| S3_2["1단계 상세와 행동 지원 3.2"]
+  S3_2 -.->|"다 했어요"| S3_0A
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S1_0,S2_1,S2_2,S2_3,S3_0A,S3_1,S3_2,S3_3 has
+  class N3_5 new
+  class N2_4 new
+</pre></div>
+<h2>플로우 3: 수입이 달라지는 경우 시나리오 B</h2>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S1_0["시작 화면 1.0"] -->|"시작하기"| S2_1["진단 1 여유자금 2.1"]
+  S1_0 -.->|"기록이 있으면 이어서 하기"| S3_0
+  S2_1 -->|"다음"| S2_2["진단 2 손실 불안 2.2"]
+  S2_2 -->|"다음"| S2_3["진단 3 수입 안정성 2.3"]
+  S2_2 -.->|"이전 질문"| S2_1
+  S2_3 -->|"달마다 차이가 있어요를 고르고 다음"| N2_4["기초 용어 미리 보기 2.4 새 화면"]
+  N2_4 -->|"내 로드맵 보기 또는 건너뛰기"| S3_0["맞춤 로드맵 3.0"]
+  S2_3 -.->|"이전 질문"| S2_2
+  S3_0 -.->|"밑줄 친 용어 누름"| S3_1["용어 사전 3.1"]
+  S3_1 -.->|"닫기"| S3_0
+  S3_0 -.->|"1단계 비상금 소액 옮겨 보기 항목 누름"| S3_2["1단계 상세와 행동 지원 3.2"]
+  S3_2 -.->|"다 했어요"| S3_0
+  S3_0 -->|"0단계 1단계 체크 2단계 열림"| S3_0
+  S3_0 -->|"열린 2단계 카드 누름"| S3_3["2단계 상세 3.3"]
+  S3_3 -->|"유연한 상품 안내 읽고 납입 금액 정하기 체크"| S3_0
+  S3_0 -->|"열린 3단계 카드 누름"| N3_4["3단계 상세 3.4"]
+  N3_4 -->|"ISA 알아보고 써도 되는지 확인해 체크"| S3_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S1_0,S2_1,S2_2,S2_3,S3_0,S3_1,S3_2,S3_3,N3_4 has
+  class N2_4 new
+</pre></div>
+<h2>플로우 4: 손실 불안이 큰 경우 시나리오 C</h2>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S1_0["시작 화면 1.0"] -->|"시작하기"| S2_1["진단 1 여유자금 2.1"]
+  S1_0 -.->|"기록이 있으면 이어서 하기"| S3_0B
+  S2_1 -->|"다음"| S2_2["진단 2 손실 불안 2.2"]
+  S2_2 -->|"조금만 줄어도 잠이 안 와요를 고르고 다음"| S2_3["진단 3 수입 안정성 2.3"]
+  S2_2 -.->|"이전 질문"| S2_1
+  S2_3 -->|"다음"| N2_4["기초 용어 미리 보기 2.4 새 화면"]
+  N2_4 -->|"내 로드맵 보기 또는 건너뛰기"| S3_0B["로드맵 손실 불안이 큰 경우 3.0b"]
+  S2_3 -.->|"이전 질문"| S2_2
+  S3_0B -.->|"밑줄 친 용어 누름"| S3_1["용어 사전 3.1"]
+  S3_1 -.->|"닫기"| S3_0B
+  S3_0B -.->|"1단계 비상금 소액 옮겨 보기 항목 누름"| S3_2["1단계 상세와 행동 지원 3.2"]
+  S3_2 -.->|"다 했어요"| S3_0B
+  S3_0B -->|"열린 2단계 카드 누름"| S3_3["2단계 상세 3.3"]
+  S3_3 -->|"적금 알아보고 납입 금액 정해 체크"| S3_0B
+  S3_0B -->|"열린 3단계 카드 누름"| N3_4["3단계 상세 3.4"]
+  N3_4 -->|"ISA 확인하고 체크"| S3_0B
+  S3_0B -->|"0~3단계 모두 마침"| N3_5["로드맵 완료 결과 3.5 새 화면"]
+  N3_5 -->|"내 로드맵 보기"| S3_0B
+  S3_0B -.->|"상황이 바뀌었어요"| S2_1
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S1_0,S2_1,S2_2,S2_3,S3_0B,S3_1,S3_2,S3_3,N3_4 has
+  class N3_5 new
+  class N2_4 new
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true,theme:"neutral",flowchart:{htmlLabels:true}})</script>
+</body></html>
