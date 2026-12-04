@@ -240,6 +240,7 @@ h1.t{font-size:clamp(19px,5.8vw,22px)}
 .hvw{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#B4500F}.hvw svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hvleft{flex-direction:row;align-items:center;gap:8px}.hvleft svg{flex:none;width:20px;height:20px;fill:none;stroke:#B07D00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hvleft b{color:#6B4F00}
 .hvhead{font-size:14px;font-weight:700;color:var(--sub)}#have62 .havecard{margin-top:10px}
+.next63{padding:14px 16px;margin:4px 0 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px var(--accent),0 8px 22px rgba(42,81,153,.10)}.next63 .nhd{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#6B4F00}.next63 .nmain{display:block;margin:6px 0 4px;font-size:18px;line-height:1.4;font-weight:800;color:var(--text);word-break:keep-all}.next63 .nsub{font-size:13px;color:var(--sub);margin:0 0 8px}.next63 .prl{margin:4px 0 0}.next63 .ntitle{font-size:14px;font-weight:700;color:var(--main);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .goal63{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(160deg,#EAF1FD,#FFF4D6)}.goal63 img{height:56px;width:auto}.goal63 div{display:flex;flex-direction:column}.goal63 b{color:var(--main);font-size:16px}.r63{display:flex;align-items:center;gap:10px;min-height:52px}.r63 .ptxt{flex:1}
 /* 2026-12-01 금융 상품 화면 그림 카드 */
 .phero{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.pmc{height:74px;width:auto;flex:none}
@@ -688,9 +689,12 @@ a.myrule{text-decoration:none;color:inherit;margin:0}
 <section class="screen" id="6.3" data-name="내 결과">
 <div class="wrap">
   <div class="topbar"><a class="back" id="back63" href="#3.0">← 로드맵</a><span></span></div>
-  <div class="typecard" id="cele63"></div>
+  <h1 class="t" id="lab63" style="margin:0 0 10px"></h1>
+  <div class="next63" id="next63"></div>
   <h2 class="st" style="margin:16px 0 8px">나에게 맞는 방법</h2>
   <div class="card now" id="done63"></div>
+  <h2 class="st" style="margin:16px 0 8px">내 유형</h2>
+  <div class="typecard" id="cele63"></div>
   <h2 class="st" style="margin:16px 0 8px">내 돈 계획</h2>
   <div class="card" id="plan63"></div>
   <div id="rule63"></div>
@@ -886,12 +890,16 @@ const PRAC={guard:["원금을 지키며 꾸준히",[["cal","월급날 다음 날
  brave:["모으고, 한도 안에서 도전",[["coin","목표 금액이 먼저","적금으로 정한 금액을 채워요"],["shld","투자는 한도 안에서","정한 손실 한도를 넘지 않아요"],["cal","매달 같은 날, 같은 금액","값이 오르내려도 나눠 사요"]]],
  bal:["저축과 투자를 나눠서",[["cal","적금 먼저, 투자는 다음","월급날 순서를 정해 두어요"],["bask","비율 정해 두기","적금과 ISA를 나눠 넣어요"],["chk","3개월마다 점검","목표에 맞게 가고 있는지 봐요"]]]};
 const PIC={cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',shld:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',coin:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',up:'<path d="M5 17l5-5 3 3 6-7"/><path d="M15 8h4v4"/>',down:'<path d="M4 18h16"/><path d="M6 8h3v10H6zM15 12h3v6h-3z"/>',plus:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',bask:'<path d="M4 10h16l-2 9H6z"/><path d="M9 10l3-5 3 5"/>',chk:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'};
+function nextAct(k,o){const g=st.goal?st.goal.m:o.save,w=x=>x>0?" "+man(x):"";return {parking:"은행 앱에서 파킹통장 만들고 비상금"+w(o.emer)+" 옮기기",deposit:"모은 돈을 은행 앱에서 예금에 맡기기",savings:"은행 앱에서 적금 만들고 매달"+w(g)+" 자동이체 걸기",isa:"은행·증권 앱에서 ISA 계좌 만들기",stock:"손실 한도를 정하고 증권 앱에서 계좌 만들기"}[k]}
+function nextCard(t,o,recs){const k=!isHad("parking")&&recs.includes("parking")?"parking":st.goal&&recs.includes("savings")&&!isHad("savings")?"savings":recs.find(x=>!isHad(x))||"savings";return '<div class="nhd"><span class="nowtag">다음에 할 일</span>앱을 닫고 이것부터 해요</div><b class="nmain">'+nextAct(k,o)+'</b><a class="tbtn" href="#'+PLINK[k]+'" onclick="st.from=\'result\'">'+PNAME[k]+' 고르는 법 보기 ›</a><p class="ntitle">그다음엔 이렇게 이어 가요 · '+PRAC[t][0]+'</p>'+practice(t,o)}
 function practice(t,o){return '<ul class="recl prl">'+PRAC[t][1].map(x=>'<li><div class="prli"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true">'+PIC[x[0]]+'</svg></span><span class="ptxt"><b>'+x[1]+'</b><span class="pd">'+x[2]+'</span></span></div></li>').join("")+'</ul>'}
 function setGoal(){const m=num($("gm3").value)*10000,p=+((document.querySelector("#road3 .chips .on")||{}).dataset||{}).p||6;if(!(m>0)){toast("매달 넣을 금액을 적어 주세요");return}st.goal={m:m,p:p};toast("첫 목표를 정했어요!");renderRoad3()}
 function pickP(b){b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");updGoal()}
 function updGoal(){const m=num($("gm3").value)*10000,pb=document.querySelector("#road3 .chips .on"),p=pb?+pb.dataset.p:6;$("gres3").innerHTML=m>0?"매달 "+man(m)+"씩 "+p+"개월이면 <b>"+man(m*p)+"</b>":"금액을 적으면 목표가 계산돼요"}
 function on63(){st.resultDone=true;const pv=st.prev;if(pv==="5.3")st.resFrom="5.3";else if(!["3.2","3.3","3.4","5.1","5.2","4.1","4.2","4.3","4.4","4.5"].includes(pv))st.resFrom=null;const rf=!!st.resFrom;$("back63").parentElement.style.display=rf?"none":"";$("home63").className=rf?"btn sub homeb":"btn";$("home63").innerHTML=rf?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h4v-6h4v6h4V10"/></svg>처음 화면으로':"처음 화면으로";const g=$("go53r");if(rf&&!g)$("sb63").insertAdjacentHTML("beforeend",'<a class="btn" id="go53r" href="#5.3" style="flex:1">금융 상품으로 돌아가기</a>');else if(!rf&&g)g.remove();const t=myType(),T=TYPES[t],o=calcSplit(),h=[...st.a.have].filter(x=>x!=="nothing"),recs=REC[t];
- $("cele63").innerHTML='<span class="tlabel">로드맵을 다 마쳤어요!</span><img class="tmc" src="'+MC.sign+'" alt="차근차근과 함께해요!"><b class="tname">'+T[0]+'</b><p class="tdesc">'+T[1]+'</p><div class="ttags">'+typeTags(h).map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
+ const done2=recs.every(k=>st.seen.has(k)||isHad(k)),lab=st.goal&&done2?"로드맵을 다 마쳤어요!":st.goal?"첫 목표를 정했어요!":"지금까지 만든 내 결과예요";
+ $("lab63").textContent=lab;$("next63").innerHTML=nextCard(t,o,recs);
+ $("cele63").innerHTML='<img class="tmc" src="'+MC.sign+'" alt="차근차근과 함께해요!"><b class="tname">'+T[0]+'</b><p class="tdesc">'+T[1]+'</p><div class="ttags">'+typeTags(h).map(x=>"<span>#"+x.replace(/ /g,"")+"</span>").join("")+"</div>";
  const parts=[["emer","비상금",o.emer],["save","적금",o.save],["inv","소액 투자",o.inv],["free","생활 여유",o.free]].filter(x=>x[2]>0);
  let p=o.left>0?'<p class="b" style="margin:0 0 8px">한 달에 남는 돈 <b>'+man(o.left)+'</b></p><div class="sbar">'+parts.map(x=>'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>').join("")+'</div><ul class="sleg">'+parts.map(x=>'<li><span class="dotc '+x[0]+'"></span>'+x[1]+"<b>"+man(x[2])+"</b></li>").join("")+"</ul>":'<p class="b" style="margin:0">남는 돈 없이 아주 작게 시작해요.</p>';
  if(st.goal)p+='<div class="goal63"><img src="'+MC.coin+'" alt=""><div><span class="s">나의 첫 목표</span><b>매달 '+man(st.goal.m)+' × '+st.goal.p+'개월 = '+man(st.goal.m*st.goal.p)+"</b></div></div>";
@@ -909,7 +917,7 @@ function renderRoad3(){if(!st.diagDone){$("road3").innerHTML='<h1 class="t">나�
  if(cur===2)h+='<div class="nowtop" style="margin:10px 0 4px 38px"><img class="nowmc" src="'+MC.book+'" alt="" style="height:52px"><span class="bubble">추천 상품을 하나씩 알아봐요!</span></div>';
  h+='<ul class="recl">'+recs.map(k=>{const had=isHad(k),seen=st.seen.has(k);return '<li><a href="#'+PLINK[k]+'" onclick="st.from=\'road\'">'+picHtml(k)+'<span class="ptxt"><b>'+PNAME[k]+'</b><span class="pd">'+why(k)+'</span></span><span class="'+(had||seen?"okt":"more")+'">'+(had?"하고 있어요":seen?"✓ 봤어요":"알아보기 ›")+"</span></a></li>"}).join("")+'</ul><a class="tbtn" href="#5.0" onclick="st.from=\'info\';st.ret=\'3.0\'" style="margin-left:38px">금융 정보 더 알아보기 ›</a></div>';
  h+='<div class="rstep '+(cur===3?"now":cur===4?"done":"")+'"><div class="rhead"><span class="rnum">'+(st.goal?"✓":"3")+'</span><span class="rt"><span class="snum">세 번째'+(cur===3?' <span class="nowtag">지금 할 일</span>':"")+'</span>작은 목표 실천하기</span></div>';
- if(cur>=3)h+=practice(t,o);
+ h+=practice(t,o);
  if(st.goal)h+='<div class="badge"><img src="'+MC.coin+'" alt=""><div><b>첫 목표를 정했어요!</b><span>매달 '+man(st.goal.m)+'씩 '+st.goal.p+'개월 → '+man(st.goal.m*st.goal.p)+'</span><button class="tbtn" onclick="st.goal=null;renderRoad3()">목표 바꾸기</button></div></div>';
  else h+='<div class="goalbox"><label class="s">매달 넣을 금액</label><div class="numin small"><input id="gm3" inputmode="numeric" value="'+(o.save?o.save/10000:1)+'" oninput="updGoal()"><span>만 원</span></div><label class="s">기간</label><div class="chips">'+[3,6,12].map(p=>'<button data-p="'+p+'"'+(p===PRD[t]?' class="on"':"")+' onclick="pickP(this)">'+(p===12?"1년":p+"개월")+"</button>").join("")+'</div><p class="b" id="gres3" style="margin:8px 0"></p><button class="btn" onclick="setGoal()">이 목표로 정하기</button></div>';
  h+="</div>";
