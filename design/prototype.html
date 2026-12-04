@@ -828,7 +828,7 @@ function calcSplit(){const l=leftAmt(),r={...SPLIT[myType()]},e=A("emer","none")
 function adjSplit(k,d){const o=calcSplit();const v=Math.max(0,o[k]+d*10000);if(d>0&&o.free<10000){toast("생활 여유가 없어서 더 늘릴 수 없어요");return}o[k]=v;st.adj={left:o.left,emer:o.emer,save:o.save,inv:o.inv};on62()}
 function setSplit(k,v){const o=calcSplit();const want=Math.max(0,num(v)*10000),room=o.free+o[k];const nv=Math.min(want,room);o[k]=nv;st.adj={left:o.left,emer:o.emer,save:o.save,inv:o.inv};if(want>room)toast("남는 돈 안에서 "+man(nv)+"까지 넣을 수 있어요");on62()}
 function resetSplit(){st.adj=null;on62();toast("추천 금액으로 되돌렸어요")}
-const REC={guard:["parking","deposit","savings"],step:["parking","savings"],flex:["parking","savings"],brave:["parking","savings","isa","stock"],bal:["parking","savings","isa"]};
+const REC={guard:["parking","savings","deposit"],step:["parking","savings"],flex:["parking","savings"],brave:["parking","savings","isa","stock"],bal:["parking","savings","isa"]};
 const PNAME={parking:"파킹통장",deposit:"예금",savings:"적금",isa:"ISA",stock:"소액 주식"};
 const PLINK={parking:"3.2",deposit:"5.1",savings:"3.3",isa:"3.4",stock:"5.2"};
 const PHAVE={parking:"parking",deposit:"saving",savings:"saving",stock:"invest"};
@@ -843,7 +843,7 @@ function on62(){const t=myType(),o=calcSplit(),view=A("view","one"),recs=REC[t];
  const e=A("emer","none"),h=st.a.have,pr=[];
  pr.push(e==="none"?["비상금 한 달 생활비만큼 모으기 (파킹통장)",0]:["비상금 지키기",1]);
  pr.push(h.has("saving")?["하고 있는 예금·적금 꾸준히 이어 가기",1]:["적금으로 매달 "+man(o.save||10000)+"씩 모으기",0]);
- pr.push(t==="brave"?["손실 한도를 정하고 소액 투자 경험하기",0]:t==="guard"?["원금이 지켜지는 예금부터 알아보기",0]:["목표 금액과 기간 정하기",0]);
+ pr.push(t==="brave"?["손실 한도를 정하고 소액 투자 경험하기",0]:t==="guard"?["모은 돈은 원금이 지켜지는 예금에 맡기기",0]:["목표 금액과 기간 정하기",0]);
  $("prio62").innerHTML=pr.map(x=>'<li class="'+(x[1]?"had":"")+'">'+x[0]+(x[1]?' <span class="hadtag">이미 하고 있어요</span>':"")+"</li>").join("");
  const AV={guard:"원금이 줄 수 있는 상품(주식·코인)은 지금 서두르지 않아도 돼요.",step:"한 번에 큰 금액을 넣기보다 작은 금액을 매달 꾸준히 넣는 게 먼저예요.",flex:"수입이 적은 달에 깨지 않도록, 금액을 바꿀 수 있는 자유적금이 안전해요.",brave:"비상금 없이 투자부터 시작하지 않아요. 정한 한도를 넘기지 않아요.",bal:"여러 상품을 한 번에 시작하기보다 하나씩 차근차근 해요."};
  $("avoid62").innerHTML="<b>피해야 할 것</b><br>"+AV[t]+(h.has("invest")&&A("fear","mid")==="high"?"<br>지금 하고 있는 주식·코인 금액이 잃어도 괜찮은 만큼인지 확인해 봐요.":"")}
@@ -853,7 +853,7 @@ function renderRec(){const t=myType(),view=A("view","one"),recs=REC[t];
  if(view==="compare"){const C={parking:["언제든","낮은 편","지켜져요"],deposit:["기간 끝에","중간","지켜져요"],savings:["기간 끝에","더 높은 편","지켜져요"],isa:["3년 뒤","담은 상품 따라","담은 상품 따라"],stock:["언제든","오르내려요","줄 수 있어요"]};
   $("rec62").innerHTML='<div class="card" style="overflow-x:auto"><table class="cmp cmp3"><thead><tr><th></th>'+recs.map(k=>"<th>"+picHtml(k)+PNAME[k]+"</th>").join("")+'</tr></thead><tbody>'+[["꺼내기",0],["이자·수익",1],["원금",2]].map(r=>"<tr><th>"+r[0]+"</th>"+recs.map(k=>"<td>"+C[k][r[1]]+"</td>").join("")+"</tr>").join("")+'</tbody></table><p class="s" style="margin:8px 0 0">각 상품의 자세한 설명은 로드맵에서 볼 수 있어요.</p></div>'}
  else{const k=recs.find(x=>!isHad(x))||recs[0];$("rec62").innerHTML='<div class="card recone">'+picHtml(k)+'<div class="ptxt"><span class="s">지금 나에게 가장 먼저</span><b>'+PNAME[k]+'</b><span class="pd">'+why(k)+'</span></div></div><p class="s" style="margin:6px 0 0">그다음: '+recs.filter(x=>x!==k).map(x=>PNAME[x]).join(" → ")+"</p>"}
- const tm=A("term","know");$("rec62").insertAdjacentHTML("beforeend",tm!=="know"?'<a class="termhint" href="#5.0" onclick="st.from=\'info\';st.openGloss=true;st.ret=document.querySelector(\'.screen.on\').id">'+(tm==="low"?"용어가 낯설다면":"헷갈리는 용어가 있다면")+" \'금융 정보 알아보기\'의 기초 금융 용어 6개를 먼저 봐요 ›</a>":"");}
+ const tm=A("term","know");$("rec62").insertAdjacentHTML("beforeend",tm!=="know"?'<a class="termhint" href="#5.0" onclick="st.from=\'info\';st.openGloss=true;st.ret=document.querySelector(\'.screen.on\').id">'+(tm==="low"?"용어가 낯설다면":"헷갈리는 용어가 있다면")+" \'금융 정보 알아보기\'의 기초 금융 용어 7개를 먼저 봐요 ›</a>":"");}
 function renderHave62(o){const h=st.a.have,inc=A("income","stable"),t=myType(),el=$("have62");
  const held=["saving","invest","parking","etc"].filter(k=>h.has(k));if(!held.some(k=>k==="saving"||k==="invest")){el.innerHTML="";return}
  const amt=k=>st.a.hamt[k]&&st.a.hamt[k].amt?"월 "+man(st.a.hamt[k].amt):"";
