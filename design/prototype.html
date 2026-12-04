@@ -632,6 +632,7 @@ a.myrule{text-decoration:none;color:inherit;margin:0}
   <div class="typecard" id="type61"></div>
   <h2 class="st" style="margin:16px 0 8px">나는 이런 사람</h2>
   <ul class="me" id="me61"></ul>
+  <div id="term61"></div>
   <h2 class="st" style="margin:16px 0 8px">나에게 맞는 방법</h2>
   <div id="rec62"></div>
   <div id="have62"></div>
@@ -853,7 +854,7 @@ function renderRec(){const t=myType(),view=A("view","one"),recs=REC[t];
  if(view==="compare"){const C={parking:["언제든","낮은 편","지켜져요"],deposit:["기간 끝에","중간","지켜져요"],savings:["기간 끝에","더 높은 편","지켜져요"],isa:["3년 뒤","담은 상품 따라","담은 상품 따라"],stock:["언제든","오르내려요","줄 수 있어요"]};
   $("rec62").innerHTML='<div class="card" style="overflow-x:auto"><table class="cmp cmp3"><thead><tr><th></th>'+recs.map(k=>"<th>"+picHtml(k)+PNAME[k]+"</th>").join("")+'</tr></thead><tbody>'+[["꺼내기",0],["이자·수익",1],["원금",2]].map(r=>"<tr><th>"+r[0]+"</th>"+recs.map(k=>"<td>"+C[k][r[1]]+"</td>").join("")+"</tr>").join("")+'</tbody></table><p class="s" style="margin:8px 0 0">각 상품의 자세한 설명은 로드맵에서 볼 수 있어요.</p></div>'}
  else{const k=recs.find(x=>!isHad(x))||recs[0];$("rec62").innerHTML='<div class="card recone">'+picHtml(k)+'<div class="ptxt"><span class="s">지금 나에게 가장 먼저</span><b>'+PNAME[k]+'</b><span class="pd">'+why(k)+'</span></div></div><p class="s" style="margin:6px 0 0">그다음: '+recs.filter(x=>x!==k).map(x=>PNAME[x]).join(" → ")+"</p>"}
- const tm=A("term","know");$("rec62").insertAdjacentHTML("beforeend",tm!=="know"?'<a class="termhint" href="#5.0" onclick="st.from=\'info\';st.openGloss=true;st.ret=document.querySelector(\'.screen.on\').id">'+(tm==="low"?"용어가 낯설다면":"헷갈리는 용어가 있다면")+" \'금융 정보 알아보기\'의 기초 금융 용어 7개를 먼저 봐요 ›</a>":"");}
+ const tm=A("term","know");$("term61").innerHTML=(tm!=="know"?'<a class="termhint" href="#5.0" onclick="st.from=\'info\';st.openGloss=true;st.ret=document.querySelector(\'.screen.on\').id">'+(tm==="low"?"용어가 낯설다면":"헷갈리는 용어가 있다면")+" \'금융 정보 알아보기\'의 기초 금융 용어 7개를 먼저 봐요 ›</a>":"");}
 function renderHave62(o){const h=st.a.have,inc=A("income","stable"),t=myType(),el=$("have62");
  const held=["saving","invest","parking","etc"].filter(k=>h.has(k));if(!held.some(k=>k==="saving"||k==="invest")){el.innerHTML="";return}
  const amt=k=>st.a.hamt[k]&&st.a.hamt[k].amt?"월 "+man(st.a.hamt[k].amt):"";
