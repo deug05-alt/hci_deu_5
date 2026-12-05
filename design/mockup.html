@@ -364,6 +364,20 @@ a.myrule{text-decoration:none;color:inherit;margin:0}
 .ans60{list-style:none;padding:4px 16px;margin:0}.ans60 li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--line)}.ans60 li:last-child{border-bottom:0}.ans60 .aq{font-size:13.5px;color:var(--sub)}.ans60 .aa{font-size:16px}
 h1,h2,.t,.st{text-wrap:balance}p,li,.pd,.bubble,.ptxt b,.b,.s{text-wrap:pretty}
 .rhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.rdel{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border:1px solid #F3C7C7;border-radius:999px;background:#fff;color:#B42318;font:inherit;font-size:13px;font-weight:600;cursor:pointer;flex:none}.rdel .mi{width:15px;height:15px}
+/* 홈(1.0): 화면 높이에 맞게 - 남는 높이는 위 카드와 간격이 나눠 갖고, 낮은 화면에서는 함께 줄어요 */
+.home{min-height:100vh;min-height:100dvh;padding-top:clamp(10px,2.4vh,24px)!important;padding-bottom:clamp(10px,2.4vh,24px)!important}
+.home .grow{display:none}
+.home .hero3{flex:1 1 0;min-height:118px;max-height:none;margin:0;padding:clamp(8px,2vh,24px) 16px;gap:clamp(4px,1.6vh,18px)}
+.home .hrow2{height:clamp(48px,20vh,220px);flex:0 1 auto;min-height:44px}
+.home .htx{width:auto;flex:none}
+.home .hero3+.type,.home .type{margin:clamp(8px,1.8vh,18px) 0 0}
+.home .mylink{margin-top:clamp(8px,1.8vh,18px);min-height:clamp(52px,7vh,68px)}
+.home .type{padding:clamp(10px,1.9vh,20px) 14px}
+.home .tpts{margin-top:clamp(4px,1.2vh,12px)}
+.home .tpts li{margin:clamp(1px,.4vh,5px) 0}
+.home .type .btn{min-height:clamp(44px,6vh,54px);margin-top:clamp(6px,1.4vh,14px)}
+.home .htx h1.t.hl,.home .htx .hsub{font-size:clamp(13px,2vh,16px)}
+@media (max-height:600px){.home .hero3{min-height:96px}.home .tpts li{line-height:1.35}.home .thead .st{font-size:15px;margin-top:2px}.home .tpill{padding:1px 8px}.home .mylink{min-height:48px;padding:8px 14px}}
 </style></head><body>
 <div class="device">
 <section class="screen" id="1.0">
