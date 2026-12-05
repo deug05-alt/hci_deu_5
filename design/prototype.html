@@ -799,7 +799,7 @@ h1,h2,.t,.st{text-wrap:balance}p,li,.pd,.bubble,.ptxt b,.b,.s{text-wrap:pretty}
   <p class="s" style="margin:0 0 14px">내 목표를 잘 이어 가고 있는지 확인해요.</p>
   <div id="my70"></div>
   <div class="grow"></div>
-  <a class="btn sub" href="#1.0" style="margin-top:20px">처음 화면으로 돌아가기</a>
+  <a class="btn sub" href="#1.0" style="margin-top:20px">처음 화면으로</a>
 </div>
 </section>
 <!-- 화면 끝 -->
@@ -1057,7 +1057,7 @@ function on63(){st.resultDone=true;const pv=st.prev;if(pv==="5.3"||pv==="7.0")st
  const amt=k=>st.a.hamt[k]&&st.a.hamt[k].amt?" 월 "+man(st.a.hamt[k].amt):"";
  if(h.length)d+='<p class="b" style="margin:10px 0 0"><b>이미 하고 있는 것</b> '+h.map(k=>HAVE_L[k]+amt(k)).join(", ")+"</p>";
  $("done63").innerHTML=d}
-function renderRoad3(){if(!st.diagDone){$("road3").innerHTML='<h1 class="t">나의 실천 로드맵</h1><p class="b">진단을 먼저 하면 나에게 맞는 로드맵을 만들어 드려요.</p><a class="btn" href="#2.1">진단 시작하기</a>';return}
+function renderRoad3(){if(!st.diagDone){$("road3").innerHTML='<h1 class="t">나의 실천 로드맵</h1><p class="b">진단을 먼저 하면 나에게 맞는 로드맵을 만들어 드려요.</p><a class="btn" href="#2.1">맞춤 로드맵 시작하기 →</a>';return}
  const t=myType(),o=calcSplit(),recs=myRecs(t),done2=recs.every(k=>st.seen.has(k)||isHad(k)),cur=!done2?2:!st.goal?3:4;
  let h='<div class="topbar"><a class="back" href="#6.2">← 재테크 방향</a><span></span></div>'+myBar()+stepBar(4)+'<h1 class="t">나의 실천 로드맵</h1><p class="s" style="margin:0 0 12px">'+TYPES[t][0]+' · 하나씩 차근차근 해 봐요</p>';
  h+='<div class="rstep done"><div class="rhead"><span class="rnum">✓</span><span class="rt"><span class="snum">첫 번째</span>내 상황 확인하기</span></div><p class="s" style="margin:6px 0 0 38px">'+(o.left>0?"남는 돈 "+man(o.left)+splitParts(o).filter(x=>x[0]!=="free"&&x[2]>0).map(x=>" · "+x[3]+" "+man(x[2])).join(""):"남는 돈이 없어요 · 아주 작게 시작해요")+"</p></div>";
@@ -1097,7 +1097,7 @@ function myEdit(){st.editMy=true;st.myView=false;if(st.goal){st.goalPrev=st.goal
 function myLeave(){st.editMy=false;st.myView=false;if(st.goalPrev&&!st.goal){st.goal=st.goalPrev;st.goalPrev=null}}
 function on70(){myLeave();const g=myG(),box=$("my70");myInit();
  let h=myRes();
- if(!g){h+='<div class="mempty"><img src="'+MC.book+'" alt=""><b>아직 정한 목표가 없어요</b><p class="s">'+(st.diagDone?"로드맵 세 번째 단계에서 첫 목표를 정하면, 여기서 목표를 얼마나 이어 가고 있는지 확인할 수 있어요.":"맞춤 로드맵에서 첫 목표를 정하면, 다시 들어와 목표를 얼마나 이어 가고 있는지 여기서 확인할 수 있어요.")+"</p>"+(st.diagDone?'<a class="btn" href="#3.0">내 로드맵 이어서 보기 →</a>':'<a class="btn" href="#2.1" onclick="st.diagFrom=null;return roadStart()">맞춤 로드맵 시작하기 →</a>')+'<a class="btn sub" href="#5.0" onclick="st.ret=null" style="margin-top:8px">금융 정보 알아보기</a></div>'}
+ if(!g){h+='<div class="mempty"><img src="'+MC.book+'" alt=""><b>아직 정한 목표가 없어요</b><p class="s">'+(st.diagDone?"로드맵 세 번째 단계에서 첫 목표를 정하면, 여기서 목표를 얼마나 이어 가고 있는지 확인할 수 있어요.":"맞춤 로드맵에서 첫 목표를 정하면, 다시 들어와 목표를 얼마나 이어 가고 있는지 여기서 확인할 수 있어요.")+"</p>"+(st.diagDone?'<a class="btn" href="#3.0">내 로드맵 이어서 보기 →</a>':'<a class="btn" href="#2.1" onclick="st.diagFrom=null;return roadStart()">맞춤 로드맵 시작하기 →</a>')+'<a class="btn sub" href="#5.0" onclick="st.ret=null" style="margin-top:8px">금융 정보 알아보기 →</a></div>'}
  else{
  if(!g.paid||g.paid.length!==g.p){const d=new Date();g.paid=Array(g.p).fill(0);g.start=[d.getFullYear(),d.getMonth()];st.mySel=0}
  if(st.mySel==null||st.mySel>=g.p)st.mySel=Math.max(0,g.paid.findIndex(x=>!x));
